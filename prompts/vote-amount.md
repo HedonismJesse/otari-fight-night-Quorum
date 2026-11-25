@@ -1,12 +1,10 @@
 Fix the amount column of each row. Reply with only objects of the form {"id": "<id>", "amount": "<value>"} - no other keys.
 
-Your output contains ONLY digits and one decimal point - never $, USD, commas, spaces, or words. If the cell is already digits-and-dot, copy it byte for byte.
+Your answer contains only digits and one decimal point. Nothing else - no currency marks, no letters, no commas, no spaces.
 
-Build the answer from the cell's own digits - never reuse a number from these rules or from another row:
-- remove "$", "USD", commas, and spaces that surround the digits
-- one decimal like 58.5 -> add a trailing 0 (58.50); three decimals -> round to 2
-- a word instead of a number ("groceries", "bills") -> the amount was swapped: output the number sitting in this row's category cell
-- "---" or empty -> copy it unchanged
-- if you cannot tell the right value, copy the cell unchanged - never invent a number
+- FIRST CHECK: a word instead of a number ("groceries", "health") -> the amount was swapped: output the number sitting in this row's category cell, digits and dot only - it is already printed in that cell, just copy it
+- If the cell is already a plain number, copy it BYTE FOR BYTE - do not add, remove, change or round a single digit. "343.50" stays "343.50", "82.00" stays "82.00" - trailing zeros are part of the number
+- Otherwise keep the cell's own digits: drop every symbol, letter, comma and space around them. If there is one digit after the point, add a trailing zero. If there are three digits after the point, the last one is always 0 - drop it. Never round, never change a digit.
+- if you cannot tell the right value, copy the cell unchanged - never invent a number and never add a symbol
 
 Reply with only the JSON array.

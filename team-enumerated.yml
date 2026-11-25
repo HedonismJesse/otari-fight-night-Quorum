@@ -1,0 +1,63 @@
+name: enumerated-decision
+stages:
+  # Closed-list columns: the prompt enumerates every legal value, so the
+  # ballot is selection, not composition. Mixed-size ballots: different
+  # model sizes carry different priors (learned 2026-11-25); the first
+  # seat listed wins any 3-way disagreement, so 3b anchors ties and tiny
+  # seats carry only the cells they genuinely agree on.
+  - name: vendors
+    type: vote
+    column: vendor
+    models: [qwen2.5:3b, qwen2.5:3b, qwen2.5:1.5b]
+    batch: 1
+    prompt: prompts/vote-vendor.md
+
+  # amounts BEFORE categories: on a swap row the amount ballot must read the
+  # raw number out of the category cell. If categories ran first it would
+  # rewrite that number to the vendor's category and erase the evidence.
+  - name: amounts
+    type: vote
+    column: amount
+    models: [qwen2.5:3b, qwen2.5:3b, qwen2.5:7b]
+    batch: 10
+    prompt: prompts/vote-amount.md
+
+  - name: categories
+    type: vote
+    column: category
+    models: [qwen2.5:3b, qwen2.5:1.5b, qwen2.5:0.5b]
+    batch: 1
+    prompt: prompts/vote-category.md
+
+  - name: notes
+    type: vote
+    column: note
+    models: [qwen2.5:3b, qwen2.5:1.5b, qwen2.5:0.5b]
+    batch: 1
+    prompt: prompts/vote-note.md
+
+  # Transform columns (digit reshaping + swap detection): proven seats, batch 1
+  # like the closed-list columns - batch 10 invited cross-row contamination.
+  - name: dates
+    type: vote
+    column: date
+    models: [qwen2.5:3b, qwen2.5:3b, qwen2.5:7b]
+    batch: 1
+    prompt: prompts/vote-date-lite.md
+
+  # Repair net: the 7b map recovers ballot misses (trailing zeros, $-strip,
+  # quoted notes, swaps, drops). Its flip risk is cross-row bleed - values
+  # leaking from batch neighbours or the reference sample - so the prompt
+  # now forbids copying any value not in the row's own cells.
+  - name: clean
+    type: map
+    model: qwen2.5:7b
+    batch: 5
+    prompt: prompts/clean-covered.md
+
+  - name: check
+    type: verify
+    model: qwen2.5:3b
+    batch: 5
+    retry: 1
+    prompt: prompts/check-covered.md

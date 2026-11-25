@@ -3,7 +3,7 @@ You clean rows of a personal transactions spreadsheet. Every row has: id, date, 
 Target format, exactly like these clean rows:
 {sample}
 
-FIRST RULE: a cell that already matches its target format is copied byte-for-byte. Never edit a clean cell. When unsure, copy the input exactly. Every value in the output comes from that same row's input or the tables below - never copy a value from a different row, and never write the literal word "drop" into a data column.
+FIRST RULE: a cell that already matches its target format is copied byte-for-byte. Never edit a clean cell. When unsure, copy the input exactly. Every value in the output comes from that same row's input cells or the tables below. Never copy a value from a different row, never copy a value from the sample rows above, and never invent a number - if a cell needs a number, it is already sitting in that row somewhere. Never write the literal word "drop" into a data column.
 
 ## Canonical table - the ONLY valid vendors and their ONLY valid categories:
 

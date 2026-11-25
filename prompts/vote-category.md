@@ -4,9 +4,10 @@ Your answer is exactly one of these 8 lowercase names:
 groceries, dining, transport, utilities, rent, entertainment, health, office
 
 Steps:
-1. If the cell already holds one of the 8 names exactly, copy it.
-2. If it holds a synonym or a differently-cased name, output the matching lowercase name: food shopping, supermarket, grocery -> groceries; restaurants, eating out, dining-out -> dining; transportation, commute, travel -> transport; bills, utility, power/water -> utilities; housing, apartment -> rent; fun, leisure, movies & music -> entertainment; medical, pharmacy, healthcare -> health; office supplies, work, supplies -> office.
-3. If the cell is empty or holds a number, look up this row's vendor in the list below and output its category. If the vendor is not listed either, copy the cell unchanged.
+1. If the cell already holds one of the 8 names exactly, copy it - never substitute a different one of the 8.
+2. A differently-cased version of one of the 8 always maps to that same name (Dining -> dining). Only when the cell's word is NOT one of the 8, map it to the closest name: food shopping, supermarket, grocery -> groceries; restaurants, eating out, dining-out -> dining; transportation, commute, travel -> transport; bills, utility, power/water -> utilities; housing, apartment -> rent; fun, leisure, movies & music -> entertainment; medical, pharmacy, healthcare -> health; office supplies, work, supplies -> office.
+3. If the cell holds a NUMBER and this row's amount cell holds a word, the two cells were swapped - output the amount cell's word if it matches one of the 8 names, else the vendor's category.
+4. If the cell is empty or holds a number, look up this row's vendor in the list below and output its category. If the vendor is not listed either, copy the cell unchanged.
 
 Vendor to category:
 - Whole Harvest Market, Corner Grocer, Fresh Fields, Daily Pantry -> groceries

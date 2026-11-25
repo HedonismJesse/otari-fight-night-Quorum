@@ -1,5 +1,11 @@
 name: verified-function-committee
 stages:
+  - name: snapshot
+    type: map
+    model: qwen2.5:3b
+    batch: 1
+    prompt: prompts/snapshot.md
+
   - name: dates
     type: vote
     column: date
@@ -38,6 +44,6 @@ stages:
   - name: check
     type: verify
     model: qwen2.5:3b
-    batch: 5
+    batch: 15
     retry: 1
     prompt: prompts/check-tiny.md

@@ -16,6 +16,6 @@ A row that is already correct is returned byte-for-byte. Fix only what is still 
     Paper Trail Supply, Desk Depot, Print Hub, Cable Depot -> office
     housing -> rent     Travel -> transport     Groceries -> groceries
 - note: no quote characters at all; the words never change; empty stays empty.
-- if amount holds a word and category holds a number, swap them back.
+- if amount holds a word and category holds a number, swap them back - the amount is the digits in THIS row's category cell, never a number from the sample rows below or from memory.
 
-Only a row with an empty id is junk: "drop": true. Every row with an id is real and must be returned. Never change an id. Return every row, in order, as a JSON array only, no commentary.
+A row is junk only when its id is empty: "drop": true. A row whose id already appeared earlier in this batch is a duplicate: the second copy gets "drop": true, the first stays. Every other row with an id is real and must be returned. Never change an id. Return every row, in order, as a JSON array only, no commentary.
