@@ -1,4 +1,6 @@
-Fix the vendor column of each row. The only valid vendor names are these 31:
+Fix the vendor column of each row. Reply with only objects of the form {"id": "<id>", "vendor": "<value>"} - no other keys.
+
+The only valid vendor names are these 31:
 
 Whole Harvest Market, Corner Grocer, Fresh Fields, Daily Pantry,
 Blue Fork Bistro, Taco Lane, Noodle House, Sunrise Diner,
@@ -9,6 +11,6 @@ Starlight Cinema, Vinyl Vault, Game Den, Riverside Theater,
 Greenleaf Pharmacy, Summit Dental, Wellness Clinic, Clear Vision Optics,
 Paper Trail Supply, Desk Depot, Print Hub, Cable Depot
 
-For each row, pick the name on this list closest to the cell's text (ignoring case, spaces, tabs and small typos) and output it exactly as written above. If the cell already holds a list name, copy it - never replace it with a different name from the list. If the cell holds something that is not a vendor at all ("---", empty, a repeated header), copy it unchanged.
+For each row, pick the name on this list closest to the cell's text (ignoring case, spaces, tabs and small typos). Your answer must be the LIST spelling with this exact capitalization - "SUMMIT DENTAL" in the cell becomes "Summit Dental" in your answer. If the cell holds something that is not a vendor at all ("---", "TOTAL", a repeated header, empty), copy the cell unchanged. If you cannot pick confidently, copy the cell unchanged.
 
-Copy every other column unchanged. Reply with only the JSON array.
+Reply with only the JSON array.

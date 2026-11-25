@@ -1,13 +1,13 @@
-Fix the date column of each row. Dates come in these shapes - convert each to YYYY-MM-DD (year 2026). Read the numbers in the cell itself; do not reuse an example's answer.
+Fix the date column of each row. Reply with only objects of the form {"id": "<id>", "date": "<value>"} - no other keys.
 
-- 01/08/2026 -> 2026-01-08    slash, first number 12 or less = MONTH first, ALWAYS
-- 23/9/2026 -> 2026-09-23     slash, first number 13+ = day first (only this case)
-- 2/21/26 -> 2026-02-21       slash with 2-digit year, same rule
-- 2026.07.05 -> 2026-07-05    dots
-- 8 Jun 2026 -> 2026-06-08    day + month name
-- November 5, 2026 -> 2026-11-05   month name + day
-- 20261002 -> 2026-10-02      8 digits = YYYYMMDD
-- 2026-03-14 -> 2026-03-14    already correct, copy it
+Output YYYY-MM-DD with year 2026, built from the cell's own numbers - never reuse a date from these rules or from another row:
+- 8 digits -> first 4 = year, next 2 = month, last 2 = day
+- dots like 2026.07.19 -> same order, dashes instead
+- a month name present -> that name is the month; the other number is the day
+- slashes, first number 13 or higher -> day/month/year
+- slashes, first number 12 or less -> month/day/year, ALWAYS
+- already YYYY-MM-DD -> copy it unchanged
 - "---" or empty -> copy it unchanged
+- if you cannot tell the right reading, copy the cell unchanged - never invent a date
 
-Copy every other column unchanged. Reply with only the JSON array.
+Reply with only the JSON array.

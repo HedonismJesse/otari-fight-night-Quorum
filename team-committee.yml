@@ -1,0 +1,43 @@
+name: verified-function-committee
+stages:
+  - name: dates
+    type: vote
+    column: date
+    models: [qwen2.5:3b, qwen2.5:3b, qwen2.5:3b]
+    batch: 1
+    prompt: prompts/vote-date-lite.md
+
+  - name: vendors
+    type: vote
+    column: vendor
+    models: [qwen2.5:3b, qwen2.5:3b, qwen2.5:3b]
+    batch: 1
+    prompt: prompts/vote-vendor.md
+
+  - name: amounts
+    type: vote
+    column: amount
+    models: [qwen2.5:3b, qwen2.5:3b, qwen2.5:3b]
+    batch: 1
+    prompt: prompts/vote-amount.md
+
+  - name: categories
+    type: vote
+    column: category
+    models: [qwen2.5:3b, qwen2.5:3b, qwen2.5:3b]
+    batch: 1
+    prompt: prompts/vote-category.md
+
+  - name: notes
+    type: vote
+    column: note
+    models: [qwen2.5:3b, qwen2.5:3b, qwen2.5:3b]
+    batch: 1
+    prompt: prompts/vote-note.md
+
+  - name: check
+    type: verify
+    model: qwen2.5:3b
+    batch: 5
+    retry: 1
+    prompt: prompts/check-tiny.md
