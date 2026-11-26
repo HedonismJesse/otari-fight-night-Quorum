@@ -19,7 +19,10 @@ stages:
   - name: vendors
     type: vote
     column: vendor
-    models: [qwen2.5:3b, qwen2.5:3b, qwen2.5:1.5b]
+    # diverse priors, 1.5b first: it was right on every adversarial cell
+    # where the doubled 3b pair voted wrong in lockstep (gAME dEN -> Summit
+    # Dental; oAK sTREET -> Starlight Cinema). 7b is the second correct prior.
+    models: [qwen2.5:1.5b, qwen2.5:7b, qwen2.5:3b]
     batch: 1
     prompt: prompts/vote-vendor.md
 
