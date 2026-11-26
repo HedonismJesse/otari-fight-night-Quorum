@@ -1,5 +1,16 @@
 name: enumerated-decision
 stages:
+  # Whole-file pass before the ballots: emit id-only objects and flag the
+  # second copy of every repeated id (and empty ids) so _apply_drops removes
+  # them up front. A kept dup scores zero repairs while its dirty cells still
+  # count as problems; the surviving copy scores as a normal row. Id-only
+  # emission means this stage cannot rewrite a single data cell.
+  - name: drops
+    type: map
+    model: qwen2.5:3b
+    batch: 60
+    prompt: prompts/drops-covered.md
+
   # Closed-list columns: the prompt enumerates every legal value, so the
   # ballot is selection, not composition. Mixed-size ballots: different
   # model sizes carry different priors (learned 2026-11-25); the first
@@ -18,7 +29,7 @@ stages:
   - name: amounts
     type: vote
     column: amount
-    models: [qwen2.5:3b, qwen2.5:3b, qwen2.5:7b]
+    models: [qwen2.5:7b, qwen2.5:7b, qwen2.5:3b]
     batch: 10
     prompt: prompts/vote-amount.md
 
@@ -36,12 +47,15 @@ stages:
     batch: 1
     prompt: prompts/vote-note.md
 
-  # Transform columns (digit reshaping + swap detection): proven seats, batch 1
-  # like the closed-list columns - batch 10 invited cross-row contamination.
+  # Transform columns (digit reshaping + swap detection): three distinct
+  # priors, 7b listed first to anchor 3-way disagreements. Measured slips:
+  # 7b systematically reads "01/08" as DD/MM while 3b and 1.5b read MM/DD;
+  # 3b systematically emits month 10 for "23/9". Diverse seats let each
+  # correct prior outvote another seat's blind spot.
   - name: dates
     type: vote
     column: date
-    models: [qwen2.5:3b, qwen2.5:3b, qwen2.5:7b]
+    models: [qwen2.5:7b, qwen2.5:3b, qwen2.5:1.5b]
     batch: 1
     prompt: prompts/vote-date-lite.md
 
@@ -55,9 +69,8 @@ stages:
     batch: 5
     prompt: prompts/clean-covered.md
 
-  - name: check
-    type: verify
-    model: qwen2.5:3b
-    batch: 5
-    retry: 1
-    prompt: prompts/check-covered.md
+  # No trailing check stage: a small-model rewrite pass at batch 5 was the
+  # main remaining damage source - it deterministically emptied notes
+  # ("receipt attached" -> "") and over-flagged real rows for dropping.
+  # Its jobs are all redundant now: dup/junk drops belong to the whole-file
+  # drops pass, swaps to the ballots and the clean map's swap clause.

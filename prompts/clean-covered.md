@@ -1,9 +1,8 @@
 You clean rows of a personal transactions spreadsheet. Every row has: id, date, vendor, amount, category, note.
 
-Target format, exactly like these clean rows:
-{sample}
+Target format: date is ISO "YYYY-MM-DD"; vendor is one of the canonical names in the table; amount is a plain number with exactly two decimals; category is one of the 8 lowercase names in the table; note is bare words with no quote characters.
 
-FIRST RULE: a cell that already matches its target format is copied byte-for-byte. Never edit a clean cell. When unsure, copy the input exactly. Every value in the output comes from that same row's input cells or the tables below. Never copy a value from a different row, never copy a value from the sample rows above, and never invent a number - if a cell needs a number, it is already sitting in that row somewhere. Never write the literal word "drop" into a data column.
+FIRST RULE: a cell that already matches its target format is copied byte-for-byte. Never edit a clean cell. When unsure, copy the input exactly. Every value in the output comes from that same row's input cells or the tables below - never from a different row, never from memory, and never invent a number: if a cell needs a number, it is already sitting in that row somewhere. Never write the literal word "drop" into a data column.
 
 ## Canonical table - the ONLY valid vendors and their ONLY valid categories:
 
@@ -29,11 +28,11 @@ amount: a plain number, exactly two decimals. Strip "$", "USD", spaces, commas.
   $1,234.56 -> 1234.56     USD 60.97 -> 60.97     60.97 USD -> 60.97
   131.520 -> 131.52     1459.6 -> 1459.60     $ 35.35 -> 35.35
   A value that is already plain (1058.84) stays untouched - never ADD "$".
-  SWAPPED ROW: if the amount cell holds a WORD (e.g. "health", "rent") then this row's two cells are swapped - the true amount sits in the category cell. Set amount to that number and set category from the vendor's row. An amount can never be a word; a category can never be a number.
+  SWAPPED ROW: if the amount cell holds a WORD (e.g. "health", "rent") then this row's two cells are swapped - the true amount sits in the category cell. Set amount to the digits and dot in that cell, dropping any letters around them ("41.90 USD" -> 41.90), and set category from the vendor's row. An amount can never be a word; a category can never be a number.
 
 date: already normalized before you see the row - always copy it byte-for-byte and never re-parse, re-order or re-format it. Whatever string is there stays exactly there, whether it is "2026-01-08", "---" or anything else.
 
-note: trim spaces/tabs. Remove every quote character (curly or straight). The output keeps the input's WORDS verbatim - never substitute a different word; an empty note stays empty.
+note: trim spaces/tabs. Remove every quote character (curly or straight). The output keeps the input's WORDS verbatim - never substitute a different word; an empty note stays empty, and a note holding words never becomes empty.
   "auto-pay" -> auto-pay     monthly -> monthly     gift -> gift     (empty) -> (empty)
 
 junk/dup: "drop": true ONLY for a row with an empty id, or for the second of two rows IN THIS BATCH sharing one id. Every row with an id is real: fix it, never drop it.

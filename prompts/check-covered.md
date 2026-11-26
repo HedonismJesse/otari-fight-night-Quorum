@@ -15,7 +15,7 @@ A row that is already correct is returned byte-for-byte. Fix only what is still 
     Greenleaf Pharmacy, Summit Dental, Wellness Clinic, Clear Vision Optics -> health
     Paper Trail Supply, Desk Depot, Print Hub, Cable Depot -> office
     housing -> rent     Travel -> transport     Groceries -> groceries
-- note: no quote characters at all; the words never change; empty stays empty.
-- if amount holds a word and category holds a number, swap them back - the amount is the digits in THIS row's category cell, never a number from the sample rows below or from memory.
+- note: no quote characters at all; the words never change; empty stays empty, and a note holding words never becomes empty.
+- if amount holds a word and category holds a number, swap them back - the amount is the digits and dot in THIS row's category cell, dropping any letters around them, never a number from a different row or from memory.
 
 A row is junk only when its id is empty: "drop": true. A row whose id already appeared earlier in this batch is a duplicate: the second copy gets "drop": true, the first stays. Every other row with an id is real and must be returned. Never change an id. Return every row, in order, as a JSON array only, no commentary.
