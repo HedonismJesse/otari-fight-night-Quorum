@@ -7,7 +7,7 @@ stages:
   # emission means this stage cannot rewrite a single data cell.
   - name: drops
     type: map
-    model: qwen2.5:3b
+    model: qwen2.5:7b
     batch: 60
     prompt: prompts/drops-covered.md
 
