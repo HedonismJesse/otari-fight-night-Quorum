@@ -69,6 +69,17 @@ stages:
     batch: 5
     prompt: prompts/clean-covered.md
 
+  # Second independent detection draw: dup-flagging is variable pass to pass
+  # (direct reproduction caught 7/7 pairs where a live run caught ~3), and a
+  # kept dup scores zero repairs while its dirty cells still count as
+  # problems - the single biggest remaining lever. Pairs caught here already
+  # had their cells repaired by the ballots, so the survivor scores in full.
+  - name: drops-recheck
+    type: map
+    model: qwen2.5:7b
+    batch: 60
+    prompt: prompts/drops-covered.md
+
   # No trailing check stage: a small-model rewrite pass at batch 5 was the
   # main remaining damage source - it deterministically emptied notes
   # ("receipt attached" -> "") and over-flagged real rows for dropping.
