@@ -10,7 +10,7 @@ How to read the cell:
 - dots -> same order, dashes instead
 - a month name present -> that name is the month; the other number is the day
 - slashes, first number 13 or higher -> day/month/year
-- slashes, first number 12 or less -> month/day/year, ALWAYS - "03/11/2026" is March 11 -> 2026-03-11, never November 3; "12/09/2026" is December 9 -> 2026-12-09
+- slashes, first number 12 or less -> month/day/year, ALWAYS - this file writes day-first ONLY when the day is over 12, so a small first number can never be the day. "03/11/2026" is March 11 -> 2026-03-11, never November 3; "12/09/2026" is December 9 -> 2026-12-09
 - a cell that is not a date at all -> copy it unchanged
 - if you cannot tell the right reading, copy the cell unchanged - never invent a date and never reorder a clean one
 
