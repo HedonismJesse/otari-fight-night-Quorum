@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>enumerated-decision — local CSV repair</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">ed/</span><span class="word">enumerated-decision</span>
+  </div>
+  <div class="status-pills">
+    <span class="pill" id="pill-otari">otari …</span>
+    <span class="pill" id="pill-ollama">ollama …</span>
+    <span class="pill pill-live">100% local</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <h1>CSV repair, decided by ballot.</h1>
+    <p class="sub">Four small local models vote on every cell. No value is generated — each field is chosen
+      from an enumerated candidate set. Every stage reports its work to the card.</p>
+    <div class="stat-row">
+      <div class="stat"><b>98.8%</b><span>net repair, scored seed</span></div>
+      <div class="stat"><b>+69.4</b><span>points vs stock team</span></div>
+      <div class="stat"><b>0</b><span>clean cells broken</span></div>
+      <div class="stat"><b>8.0 GB</b><span>of model weights</span></div>
+    </div>
+  </section>
+
+  <section class="dropzone" id="dropzone">
+    <div class="dz-inner" id="dz-inner">
+      <div class="dz-icon">⇩</div>
+      <div class="dz-text"><b>Drop a CSV</b> or <u>browse</u> — every cell runs through the real pipeline</div>
+      <div class="dz-hint">messy vendors · swapped amounts · ambiguous dates · duplicate rows · junk</div>
+      <input type="file" id="file-input" accept=".csv,text/csv" hidden>
+    </div>
+  </section>
+
+  <section class="console hidden" id="console">
+    <div class="console-head">
+      <span id="console-title">running…</span>
+      <span class="console-meta" id="console-meta"></span>
+    </div>
+    <div class="stage-bar" id="stage-bar"></div>
+    <div class="feed" id="feed"></div>
+  </section>
+
+  <section class="result hidden" id="result">
+    <div class="result-head">
+      <h2 id="result-title">Cleaned</h2>
+      <div class="result-meta" id="result-meta"></div>
+      <a class="btn" id="download-btn" href="#">download clean.csv</a>
+    </div>
+    <div class="diff-summary" id="diff-summary"></div>
+    <div class="table-wrap"><table id="diff-table"></table></div>
+  </section>
+
+  <footer class="foot">
+    <span>team: <code id="foot-team">team-enumerated.yml</code></span>
+    <span>every request metered through Otari · weights served by local Ollama</span>
+  </footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

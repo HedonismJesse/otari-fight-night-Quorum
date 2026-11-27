@@ -1,0 +1,80 @@
+<template>
+<style>
+  #root { position: absolute; inset: 0; background: #0a0d12; font-family: "JetBrains Mono", monospace; overflow: hidden; }
+  .grid { position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(to bottom, rgba(35,42,56,.35) 0 1px, transparent 1px 54px),
+      repeating-linear-gradient(to right, rgba(35,42,56,.16) 0 1px, transparent 1px 240px); }
+
+  .dlbl { position: absolute; left: 110px; top: 100px; font-size: 28px; letter-spacing: .12em;
+    text-transform: uppercase; color: #8a93a6; }
+
+  #doc { position: absolute; left: 110px; top: 180px; width: 1080px;
+    border: 1px solid #232a38; background: #11151d; }
+  #doc .dhead { padding: 18px 30px; border-bottom: 1px solid #232a38; font-size: 28px;
+    color: #7d8497; letter-spacing: .1em; text-transform: uppercase; }
+  #doc .dhead b { color: #e8ecf3; }
+  .srow { display: flex; justify-content: space-between; padding: 15px 30px;
+    border-bottom: 1px solid #181d28; font-size: 28px; color: #8a93a6; opacity: 0; }
+  .srow:last-child { border-bottom: none; }
+  .srow .v { color: #e8ecf3; font-weight: 700; text-align: right; }
+  .srow.hot .v { color: #c8f04a; }
+
+  #end { position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; opacity: 0; }
+  #mark { font-size: 120px; font-weight: 700; color: #c8f04a; line-height: 1; }
+  #word { font-size: 46px; color: #e8ecf3; margin-top: 26px; letter-spacing: -0.02em; }
+  #tag { font-size: 28px; color: #8a93a6; margin-top: 18px; letter-spacing: .1em; }
+  #file { font-size: 24px; color: #7d8497; margin-top: 34px; }
+</style>
+
+<div id="root" data-composition-id="card" data-width="1920" data-height="1080">
+  <div class="grid" data-layout-ignore></div>
+
+  <div class="dlbl clip" data-start="0" data-duration="14">the receipt — fight-card.md, this machine, this seed</div>
+
+  <div id="doc" class="clip" data-start="0" data-duration="14">
+    <div class="dhead">Otari Fight Night — <b>enumerated-decision</b> vs stock · 50 rows · medium</div>
+    <div class="srow hot"><span>net repair</span><span class="v">98.8%</span></div>
+    <div class="srow hot"><span>delta vs stock team</span><span class="v">+69.4 points</span></div>
+    <div class="srow"><span>problems fixed</span><span class="v">84 / 85</span></div>
+    <div class="srow"><span>clean cells broken</span><span class="v">0</span></div>
+    <div class="srow"><span>duplicates kept</span><span class="v">0</span></div>
+    <div class="srow"><span>cells exactly right</span><span class="v">99.6%</span></div>
+    <div class="srow"><span>requests served locally</span><span class="v">100%</span></div>
+    <div class="srow"><span>model weights loaded</span><span class="v">8.0 GB</span></div>
+  </div>
+
+  <div id="end" class="clip" data-start="9.6" data-duration="4.4">
+    <div id="mark">ed/</div>
+    <div id="word">enumerated-decision</div>
+    <div id="tag">four local models · every cell a ballot</div>
+    <div id="file" data-layout-ignore>team-enumerated.yml · mozilla-ai jam sesh #1</div>
+  </div>
+</div>
+
+<script>
+  const tl = gsap.timeline({ paused: true });
+
+  tl.fromTo("#doc", { opacity: 0, y: 30, filter: "blur(8px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 0.2);
+
+  const rows = document.querySelectorAll("#doc .srow");
+  rows.forEach((el, i) => {
+    tl.fromTo(el, { opacity: 0, x: -16 },
+      { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.9 + i * 0.75);
+  });
+
+  // doc hands off to the end card
+  tl.to("#doc", { opacity: 0, y: -26, filter: "blur(8px)", duration: 0.5, ease: "power2.in" }, 9.0);
+  tl.fromTo("#end", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 9.7);
+  tl.fromTo("#mark", { opacity: 0, y: 26, filter: "blur(8px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power4.out" }, 9.9);
+  tl.fromTo("#word", { opacity: 0, y: 18 },
+    { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 10.3);
+  tl.fromTo("#tag", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 10.8);
+  tl.fromTo("#file", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 11.4);
+
+  window.__timelines["card"] = tl;
+</script>
+</template>

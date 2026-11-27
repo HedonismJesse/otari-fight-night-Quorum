@@ -1,0 +1,231 @@
+<template>
+<style>
+  #root { position: absolute; inset: 0; background: #0a0d12; font-family: "JetBrains Mono", monospace; overflow: hidden; }
+  .grid { position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(to bottom, rgba(35,42,56,.35) 0 1px, transparent 1px 54px),
+      repeating-linear-gradient(to right, rgba(35,42,56,.16) 0 1px, transparent 1px 240px); }
+  .lbl { position: absolute; left: 110px; top: 96px; font-size: 28px; letter-spacing: .12em;
+    text-transform: uppercase; color: #8a93a6; }
+  #counter { position: absolute; left: 104px; top: 140px; font-size: 168px; font-weight: 700;
+    color: #c8f04a; letter-spacing: -0.03em; line-height: 1; }
+  #counter .pct { font-size: 92px; }
+  #cunit { position: absolute; left: 112px; top: 330px; font-size: 28px; color: #8a93a6; letter-spacing: .1em; }
+
+  .cg { position: absolute; left: 110px; top: 470px; width: 1700px; }
+  .clabel { font-size: 28px; letter-spacing: .14em; text-transform: uppercase; color: #8a93a6;
+    margin-bottom: 26px; }
+  .clabel b { color: #e8ecf3; font-weight: 700; }
+  .row { display: flex; margin-bottom: 10px; }
+  .cell { position: relative; border: 1px solid #232a38; background: #11151d;
+    padding: 12px 20px; margin-right: -1px; font-size: 30px; color: #8a93a6; white-space: nowrap; }
+  .cell.id { color: #7d8497; min-width: 100px; text-align:center; }
+  .cell .after { position: absolute; left: 20px; top: 12px; opacity: 0; color: #e8ecf3; white-space: nowrap; }
+  .cell .before { white-space: nowrap; }
+  .cell.flip-target { color: #e8ecf3; }
+  .tag { font-size: 28px; color: #7d8497; letter-spacing: .1em; margin-left: 18px; align-self: center; }
+  .tag.drop { color: #f0a04a; }
+
+  #landline { position: absolute; left: 110px; top: 660px; font-size: 34px; color: #8a93a6; opacity: 0; width: 1700px; }
+  #landline b { color: #e8ecf3; }
+</style>
+
+<div id="root" data-composition-id="counter" data-width="1920" data-height="1080">
+  <div class="grid" data-layout-ignore></div>
+
+  <div class="lbl clip" data-start="0" data-duration="32">net repair — seed 777 · 58 messy rows · 85 problems</div>
+  <div id="counter" class="clip" data-start="0" data-duration="32"><span id="cnum">0.0</span><span class="pct">%</span></div>
+  <div id="cunit" class="clip" data-start="0" data-duration="32">cells decided by ballot — nothing generated</div>
+
+  <!-- hook: one row visibly mangled, two cells flip -->
+  <div class="cg clip" id="g-hook" data-start="0" data-duration="3.0">
+    <div class="clabel">a real row, as it arrived</div>
+    <div class="row">
+      <div class="cell id">T0029</div>
+      <div class="cell">2026-11-09</div>
+      <div class="cell">Clear Vision Optics</div>
+      <div class="cell" id="h-amt"><span class="before">$ 161.03</span><span class="after">161.03</span></div>
+      <div class="cell" id="h-cat"><span class="before">Healthcare</span><span class="after">health</span></div>
+      <div class="cell">receipt attached</div>
+    </div>
+  </div>
+
+  <!-- c1: duplicate pair collapses -->
+  <div class="cg clip" id="g-dup" data-start="3.0" data-duration="4.17">
+    <div class="clabel">problem class · <b>duplicate pair</b> — same id twice</div>
+    <div class="row" id="dup-r1">
+      <div class="cell id">T0016</div>
+      <div class="cell" id="d-date"><span class="before">2026.11.27</span><span class="after">2026-11-27</span></div>
+      <div class="cell">Cable Depot</div>
+      <div class="cell">5.76</div>
+      <div class="cell" id="d-cat"><span class="before">Supplies</span><span class="after">office</span></div>
+    </div>
+    <div class="row" id="dup-r2">
+      <div class="cell id">T0016</div>
+      <div class="cell">2026.11.27</div>
+      <div class="cell">Calbe Depot</div>
+      <div class="cell">5.76</div>
+      <div class="cell">Supplies</div>
+      <div class="tag drop" id="drop-tag">drop:true — second copy</div>
+    </div>
+  </div>
+
+  <!-- c2: swapped cells -->
+  <div class="cg clip" id="g-swap" data-start="7.17" data-duration="4.16">
+    <div class="clabel">problem class · <b>swapped cells</b> — the amount sat in category</div>
+    <div class="row">
+      <div class="cell id">T0017</div>
+      <div class="cell">2026-06-17</div>
+      <div class="cell">Cable Depot</div>
+      <div class="cell" id="s-amt"><span class="before">office supplies</span><span class="after">37.36</span></div>
+      <div class="cell" id="s-cat"><span class="before">37.36 USD</span><span class="after">office</span></div>
+      <div class="cell">shared with roommate</div>
+    </div>
+  </div>
+
+  <!-- c3: vendor names -->
+  <div class="cg clip" id="g-ven" data-start="11.33" data-duration="4.17">
+    <div class="clabel">problem class · <b>vendor names</b> — case, typos, whitespace</div>
+    <div class="row">
+      <div class="cell id">T0032</div>
+      <div class="cell" id="v1"><span class="before">gAME dEN</span><span class="after">Game Den</span></div>
+    </div>
+    <div class="row">
+      <div class="cell id">T0021</div>
+      <div class="cell" id="v2"><span class="before">&#9;oAK sTREET pROPERTY</span><span class="after">Oak Street Property</span></div>
+    </div>
+    <div class="row">
+      <div class="cell id">T0039</div>
+      <div class="cell" id="v3"><span class="before">Pritn Hub</span><span class="after">Print Hub</span></div>
+    </div>
+  </div>
+
+  <!-- c4: symbols + mojibake -->
+  <div class="cg clip" id="g-sym" data-start="15.5" data-duration="4.17">
+    <div class="clabel">problem class · <b>symbols &amp; mojibake</b> — currency marks, smart quotes</div>
+    <div class="row">
+      <div class="cell id">T0014</div>
+      <div class="cell" id="m1"><span class="before">$93.52</span><span class="after">93.52</span></div>
+    </div>
+    <div class="row">
+      <div class="cell id">T0044</div>
+      <div class="cell" id="m2"><span class="before">USD 7.88</span><span class="after">7.88</span></div>
+    </div>
+    <div class="row">
+      <div class="cell id">T0039</div>
+      <div class="cell" id="m3"><span class="before">&#147;paid by card&#148;</span><span class="after">paid by card</span></div>
+    </div>
+  </div>
+
+  <!-- c5: canonical form -->
+  <div class="cg clip" id="g-can" data-start="19.67" data-duration="4.16">
+    <div class="clabel">problem class · <b>canonical form</b> — synonyms, empty cells</div>
+    <div class="row">
+      <div class="cell id">T0043</div>
+      <div class="cell" id="k1"><span class="before">restaurants</span><span class="after">dining</span></div>
+    </div>
+    <div class="row">
+      <div class="cell id">T0040</div>
+      <div class="cell" id="k2"><span class="before">food shopping</span><span class="after">groceries</span></div>
+    </div>
+    <div class="row">
+      <div class="cell id">T0010</div>
+      <div class="cell" id="k3"><span class="before">∅</span><span class="after">entertainment</span></div>
+    </div>
+  </div>
+
+  <!-- c6: date grammar -->
+  <div class="cg clip" id="g-dat" data-start="23.83" data-duration="5.9">
+    <div class="clabel">problem class · <b>date grammar</b> — 27 ways to write a date, one ISO</div>
+    <div class="row">
+      <div class="cell id">T0013</div>
+      <div class="cell" id="t1"><span class="before">7/13/26</span><span class="after">2026-07-13</span></div>
+      <div class="cell id">T0027</div>
+      <div class="cell" id="t3"><span class="before">January 23, 2026</span><span class="after">2026-01-23</span></div>
+      <div class="cell id">T0042</div>
+      <div class="cell" id="t4"><span class="before">18/8/2026</span><span class="after">2026-08-18</span></div>
+    </div>
+  </div>
+
+  <div id="landline" class="clip" data-start="28.4" data-duration="3.6">
+    <b>84 of 85</b> problems repaired · 0 clean cells broken · 0 duplicates kept
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const num = document.getElementById("cnum");
+    const cv = { v: 0 };
+    function countTo(target, at, dur = 0.5) {
+      tl.to(cv, { v: target, duration: dur, ease: "power2.out",
+        onUpdate() { num.textContent = cv.v.toFixed(1); } }, at);
+    }
+    function enter(sel, at, dx = 40) {
+      tl.fromTo(sel, { opacity: 0, x: dx, filter: "blur(6px)" },
+        { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, at);
+    }
+    function leave(sel, at) {
+      tl.to(sel, { opacity: 0, x: -30, filter: "blur(6px)", duration: 0.22, ease: "power2.in" }, at);
+    }
+    function flip(cell, t) {
+      const b = cell + " .before", a = cell + " .after";
+      tl.to(b, { opacity: 0, filter: "blur(6px)", duration: 0.13, ease: "power2.in" }, t);
+      tl.fromTo(a, { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out" }, t + 0.05);
+      tl.to(cell, { borderColor: "#c8f04a", duration: 0.12 }, t);
+      tl.to(cell, { borderColor: "#96b83a", duration: 0.4 }, t + 0.35);
+    }
+
+    // hook
+    enter("#g-hook", 0.1, 60);
+    flip("#h-amt", 1.5); flip("#h-cat", 2.0);
+    countTo(2.4, 1.6, 0.7);
+    leave("#g-hook", 2.9);
+
+    // c1 dup: rows in, second copy drops, kept copy's cells flip
+    enter("#g-dup", 3.0);
+    tl.to("#dup-r2", { y: 26, opacity: 0, duration: 0.35, ease: "power2.in" }, 5.0);
+    flip("#d-date", 6.0); flip("#d-cat", 6.6);
+    countTo(14.1, 6.9, 0.7);
+    leave("#g-dup", 7.12);
+
+    // c2 swap
+    enter("#g-swap", 7.17);
+    flip("#s-amt", 8.7); flip("#s-cat", 9.2);
+    countTo(30.6, 9.8, 0.7);
+    leave("#g-swap", 11.05);
+
+    // c3 vendors
+    enter("#g-ven", 11.33);
+    flip("#v1", 13.3); flip("#v2", 13.8); flip("#v3", 14.3);
+    countTo(47.1, 14.7, 0.8);
+    leave("#g-ven", 15.3);
+
+    // c4 symbols
+    enter("#g-sym", 15.5);
+    flip("#m1", 17.4); flip("#m2", 17.9); flip("#m3", 18.4);
+    countTo(63.5, 18.9, 0.8);
+    leave("#g-sym", 19.5);
+
+    // c5 canonical
+    enter("#g-can", 19.67);
+    flip("#k1", 21.6); flip("#k2", 22.1); flip("#k3", 22.6);
+    countTo(80.0, 23.0, 0.8);
+    leave("#g-can", 23.6);
+
+    // c6 dates — 6-token cells need the longest read; stays up into the landing
+    enter("#g-dat", 23.83);
+    flip("#t1", 26.3); flip("#t3", 26.9); flip("#t4", 27.4);
+    countTo(97.6, 27.8, 0.8);
+    leave("#g-dat", 29.5);
+
+    // landing
+    tl.to("#counter", { scale: 1.1, transformOrigin: "left top", duration: 0.6, ease: "power2.out" }, 28.2);
+    countTo(98.8, 28.3, 0.9);
+    tl.to("#cunit", { opacity: 0, duration: 0.3 }, 28.2);
+    tl.fromTo("#landline", { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 28.7);
+
+    window.__timelines["counter"] = tl;
+  </script>
+</div>
+</template>
