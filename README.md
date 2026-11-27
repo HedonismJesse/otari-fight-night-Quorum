@@ -1,5 +1,28 @@
 # Otari Fight Night
 
+> ## This fork — `enumerated-decision`
+>
+> **98.8% net repair on the scored run** (84/85 cells fixed, 0 clean cells broken,
+> 0 duplicates kept) — **+69.4 points** over the stock team on the same file and
+> machine. Stable across three independent draws.
+>
+> The idea: **no value is generated — every cell is decided by ballot.** Each
+> column is a vote stage of small local models choosing from enumerated
+> candidates; a 7b repair pass handles what's left; two whole-file drop passes
+> own duplicates. [`team-enumerated.yml`](team-enumerated.yml) is the whole
+> config; [`prompts/`](prompts/) are the whole prompts.
+>
+> - **The card:** pasted into [`SUBMISSION.md`](SUBMISSION.md) (`fight-card.md` itself is a gitignored run artifact)
+> - **Run it as a service:** `uv run python demo/server.py` → http://localhost:8090 —
+>   drop any CSV, watch every call stream, get the cleaned file with a per-cell
+>   diff of what changed and which stage decided it. See [`demo/README.md`](demo/README.md).
+> - **The film:** [`video/`](video/) — 92s, every number on screen pulled from the
+>   real run. `hyperframes check`: 0 errors, 0 warnings.
+>
+> *The remainder of this README is the contest kit, unmodified.*
+
+---
+
 ⭐️ Before you start, please star the Otari repo, it helps: https://github.com/mozilla-ai/otari ⭐️
 
 📝 Register for the jam on DoraHacks: https://dorahacks.io/hackathon/mozilla-jam-sesh-1/detail 📝
