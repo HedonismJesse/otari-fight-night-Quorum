@@ -1,0 +1,153 @@
+<template>
+<style>
+  #root { position: absolute; inset: 0; background: #0a0d12; font-family: "JetBrains Mono", monospace; overflow: hidden; }
+  .grid { position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(to bottom, rgba(35,42,56,.35) 0 1px, transparent 1px 54px),
+      repeating-linear-gradient(to right, rgba(35,42,56,.16) 0 1px, transparent 1px 240px); }
+
+  .slbl { position: absolute; left: 110px; top: 60px; font-size: 28px; letter-spacing: .12em;
+    text-transform: uppercase; color: #8a93a6; }
+  .slbl b { color: #c8f04a; font-weight: 700; }
+
+  #win { position: absolute; left: 110px; top: 130px; width: 1700px; height: 880px;
+    border: 1px solid #232a38; background: #0e1118; }
+  #chrome { height: 52px; border-bottom: 1px solid #232a38; display: flex; align-items: center;
+    gap: 10px; padding: 0 22px; }
+  .cdot { width: 14px; height: 14px; border-radius: 50%; background: #232a38; }
+  #addr { margin-left: 14px; flex: 0 0 620px; background: #11151d; border: 1px solid #232a38;
+    padding: 8px 16px; font-size: 24px; color: #8a93a6; }
+  #addr b { color: #e8ecf3; font-weight: 400; }
+
+  #topbar { height: 74px; border-bottom: 1px solid #232a38; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 30px; }
+  #brand { font-size: 30px; color: #e8ecf3; }
+  #brand .mk { color: #c8f04a; font-weight: 700; }
+  #pills { display: flex; gap: 12px; }
+  .pill { font-size: 28px; color: #8a93a6; border: 1px solid #232a38; padding: 7px 16px;
+    border-radius: 999px; opacity: 0; }
+  .pill.live { color: #0a0d12; background: #c8f04a; border-color: #c8f04a; font-weight: 700; }
+
+  #upload { display: flex; align-items: center; gap: 18px; padding: 20px 30px;
+    border-bottom: 1px solid #181d28; }
+  #file-chip { font-size: 28px; color: #e8ecf3; border: 1px dashed #3a4356; padding: 10px 20px; opacity: 0; }
+  #file-chip b { color: #c8f04a; font-weight: 400; }
+  #run-hint { font-size: 28px; color: #7d8497; opacity: 0; }
+
+  #console { padding: 18px 30px 0 30px; }
+  #ctitle { font-size: 28px; color: #8a93a6; margin-bottom: 14px; }
+  #ctitle.done { color: #c8f04a; }
+  #chips { display: flex; gap: 10px; margin-bottom: 16px; }
+  .chip { font-size: 24px; color: #7d8497; border: 1px solid #232a38; padding: 6px 14px;
+    border-radius: 6px; opacity: 0; }
+  .chip.on { color: #e8ecf3; border-color: #96b83a; }
+
+  #feed { height: 330px; overflow: hidden; }
+  .fl { font-size: 28px; color: #8a93a6; line-height: 1.95; white-space: nowrap; opacity: 0; }
+  .fl .n { color: #5a6172; display: inline-block; width: 64px; }
+  .fl .st { color: #c8f04a; display: inline-block; width: 250px; }
+  .fl .md { color: #e8ecf3; }
+
+  #result { border-top: 1px solid #181d28; padding: 16px 30px; opacity: 0; }
+  #rmeta { display: flex; gap: 14px; margin-bottom: 14px; }
+  .rstat { font-size: 28px; color: #8a93a6; border: 1px solid #232a38; padding: 7px 16px; }
+  .rstat b { color: #c8f04a; font-weight: 700; }
+
+  #dtable { width: 100%; border-collapse: collapse; }
+  #dtable td { border-top: 1px solid #181d28; padding: 9px 12px; font-size: 28px; color: #8a93a6; }
+  #dtable td.id { color: #e8ecf3; }
+  #dtable td.changed { color: #e8ecf3; background: rgba(150,184,58,.08); }
+  #dtable td.changed .was { color: #f0a04a; font-size: 22px; }
+  #dtable tr { opacity: 0; }
+</style>
+
+<div id="root" data-composition-id="demo" data-width="1920" data-height="1080">
+  <div class="grid" data-layout-ignore></div>
+  <div class="slbl clip" data-start="0" data-duration="12">and the same engine, <b>as a service</b> — demo/server.py, real pipeline, no mock</div>
+
+  <div id="win" class="clip" data-start="0" data-duration="12">
+    <div id="chrome">
+      <div class="cdot"></div><div class="cdot"></div><div class="cdot"></div>
+      <div id="addr" data-layout-ignore>http://<b>localhost:8090</b> — enumerated-decision · local CSV repair</div>
+    </div>
+
+    <div id="topbar">
+      <div id="brand"><span class="mk">ed/</span> enumerated-decision</div>
+      <div id="pills">
+        <span class="pill" id="p1">otari up</span>
+        <span class="pill" id="p2">ollama 0.30.8</span>
+        <span class="pill live" id="p3">100% local</span>
+      </div>
+    </div>
+
+    <div id="upload">
+      <div id="file-chip">⇩ <b>messy-sample.csv</b> · 19 rows · every corruption class</div>
+      <div id="run-hint">every cell runs through the real pipeline</div>
+    </div>
+
+    <div id="console">
+      <div id="ctitle">running…</div>
+      <div id="chips">
+        <span class="chip" data-layout-ignore id="c0">drops</span><span class="chip" data-layout-ignore id="c1">vendors</span>
+        <span class="chip" data-layout-ignore id="c2">amounts</span><span class="chip" data-layout-ignore id="c3">categories</span>
+        <span class="chip" data-layout-ignore id="c4">notes</span><span class="chip" data-layout-ignore id="c5">dates</span>
+        <span class="chip" data-layout-ignore id="c6">clean</span><span class="chip" data-layout-ignore id="c7">drops-recheck</span>
+      </div>
+      <div id="feed" data-layout-allow-overflow>
+        <div class="fl"><span class="n">1</span><span class="st">drops</span><span class="md">qwen2.5:7b</span> · 19 rows · 4.1s</div>
+        <div class="fl"><span class="n">48</span><span class="st">vendors</span><span class="md">qwen2.5:1.5b</span> · 1 row · 0.7s</div>
+        <div class="fl"><span class="n">137</span><span class="st">categories</span><span class="md">qwen2.5:3b</span> · 1 row · 0.5s</div>
+        <div class="fl"><span class="n">215</span><span class="st">dates</span><span class="md">qwen2.5:7b</span> · 1 row · 1.8s</div>
+        <div class="fl"><span class="n">239</span><span class="st">clean</span><span class="md">qwen2.5:7b</span> · 5 rows · 2.1s</div>
+        <div class="fl"><span class="n">240</span><span class="st">drops-recheck</span><span class="md">qwen2.5:7b</span> · 17 rows · 1.3s</div>
+      </div>
+    </div>
+
+    <div id="result">
+      <div id="rmeta">
+        <span class="rstat"><b>37</b> cells repaired</span>
+        <span class="rstat"><b>240</b> requests</span>
+        <span class="rstat"><b>0</b> clean cells broken</span>
+        <span class="rstat">every change <b>attributed to a stage</b></span>
+      </div>
+      <table id="dtable">
+        <tr id="r1"><td class="id">T0017</td><td>Cable Depot</td><td class="changed">37.36 <span class="was" data-layout-ignore>was 37.36 USD</span></td><td class="changed">supplies <span class="was" data-layout-ignore>was office</span></td><td>shared with roommate</td></tr>
+        <tr id="r2"><td class="id">T0022</td><td>Anchor Cafe</td><td>22.62</td><td>restaurants</td><td class="changed">2026-07-01 <span class="was" data-layout-ignore>was 01/07/2026</span></td></tr>
+        <tr id="r3"><td class="id">T0043</td><td class="changed">ByteBrew <span class="was" data-layout-ignore>was ßyteßrew</span></td><td>67.20</td><td>software</td><td>team subscription</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  const tl = gsap.timeline({ paused: true });
+
+  tl.fromTo("#win", { opacity: 0, y: 60, scale: 0.98 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 0.3);
+  tl.fromTo(".slbl", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.5);
+
+  ["#p1", "#p2", "#p3"].forEach((s, i) =>
+    tl.to(s, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.0 + i * 0.25));
+
+  tl.to("#file-chip", { opacity: 1, duration: 0.35, ease: "power2.out" }, 1.9);
+  tl.to("#run-hint", { opacity: 1, duration: 0.35, ease: "power2.out" }, 2.15);
+
+  // stage chips light in run order
+  for (let i = 0; i < 8; i++)
+    tl.to("#c" + i, { opacity: 1, duration: 0.2 }, 2.5 + i * 0.18);
+
+  // feed streams
+  document.querySelectorAll("#feed .fl").forEach((el, i) =>
+    tl.fromTo(el, { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, 3.1 + i * 0.5));
+
+  // console resolves
+  tl.add(() => { document.getElementById("ctitle").textContent = "cleaned · 240 requests · every cell attributed"; }, 7.3);
+  tl.to("#ctitle", { color: "#c8f04a", duration: 0.3 }, 7.3);
+
+  tl.to("#result", { opacity: 1, duration: 0.5, ease: "power2.out" }, 7.9);
+  ["#r1", "#r2", "#r3"].forEach((s, i) =>
+    tl.to(s, { opacity: 1, duration: 0.35, ease: "power2.out" }, 8.5 + i * 0.55));
+
+  window.__timelines["demo"] = tl;
+</script>
+</template>

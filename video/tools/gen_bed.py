@@ -1,6 +1,6 @@
-"""Generate bed.wav — 80s, 120 BPM minimal pulse bed for the submission film.
+"""Generate bed.wav — 92s, 120 BPM minimal pulse bed for the submission film.
 
-Sections: full beat 0-28s -> pad + sparse ticks 28-50s -> beat returns 50-80s.
+Sections: full beat 0-28s -> pad + sparse ticks 28-50s -> beat returns 50-78s -> pads for the card.
 Deterministic (seeded). Run: python tools/gen_bed.py  -> assets/bed.wav
 """
 
@@ -9,7 +9,7 @@ import wave
 from pathlib import Path
 
 SR = 44100
-DUR = 80.0
+DUR = 92.0
 BPM = 120.0
 BEAT = 60.0 / BPM  # 0.5 s
 
@@ -77,7 +77,7 @@ def chime(at):
 
 
 beats = np.arange(0, DUR, BEAT)
-beat_on = (beats < 28.0) | (beats >= 50.0) & (beats < 77.0)
+beat_on = (beats < 28.0) | (beats >= 50.0) & (beats < 78.0)
 
 for b, on in zip(beats, beat_on):
     if on:
@@ -100,13 +100,14 @@ roots = [41.2, 41.2, 49.0, 55.0]
 bar = 8 * BEAT  # 4s
 for i, start in enumerate(np.arange(0, DUR, bar)):
     f = roots[i % 4]
-    if start < 28.0 or (50.0 <= start < 77.0):
+    if start < 28.0 or (50.0 <= start < 78.0):
         bass(start, bar * 0.9, f)
 
 # pads under landing + miss sections
 pad(28.0, 10.0, (164.8, 196.0, 246.9), 0.055)
 pad(38.0, 12.0, (155.6, 196.0, 233.1), 0.05)
-chime(76.5)
+chime(89.5)
+pad(78.0, 12.0, (164.8, 196.0, 246.9), 0.05)
 
 # fades + normalize
 out[: int(0.15 * SR)] *= np.linspace(0, 1, int(0.15 * SR))

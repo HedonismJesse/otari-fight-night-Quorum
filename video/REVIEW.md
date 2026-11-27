@@ -1,6 +1,6 @@
-# Review — enumerated-decision (80s, Storyline C: "The One That Got Away")
+# Review — enumerated-decision (92s, Storyline C: "The One That Got Away")
 
-Check: 0 errors, 0 warnings, 62/62 contrast AA. Snapshots at 2/6/10/20/34/40/52/58/68/76/79.75s.
+Check: 0 errors, 0 warnings, 69/69 contrast AA. Snapshots at 2/6/10/20/34/40/52/58/68/72/76/84/90s.
 
 ## Beats verified against frames
 
@@ -12,7 +12,10 @@ Check: 0 errors, 0 warnings, 62/62 contrast AA. Snapshots at 2/6/10/20/34/40/52/
   on this draw". Ends on "reported by name, not rounded into a hundred."
 - **48–65s pipeline** — vertical rail built from `team-enumerated.yml` (8 stages, real
   seats), terminal streams verbatim `fight-log.jsonl` lines (req numbers + model-seconds).
-- **65–80s card + end card** — `fight-card.md` stats type in (98.8%, +69.4, 679 requests,
+- **66–78s the service** — `demo/server.py`'s real UI rebuilt as a comp: localhost:8090,
+  stage chips light in run order, feed streams real call format, diff table lands
+  attributed cells ("was X").
+- **78–92s card + end card** — `fight-card.md` stats type in (98.8%, +69.4, 679 requests,
   100% local), then `ed/ enumerated-decision` mark.
 
 ## Known cosmetic notes

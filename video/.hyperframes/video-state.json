@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe",
-  "currentRevision": "b5879c51-072a-4c32-adca-52899f2fb275",
+  "currentRevision": "fdc379ab-99a6-41b7-b218-5314aacaa824",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -41,8 +41,8 @@
       "content": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\35\\35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
     },
     "index.html": {
-      "hash": "4f3e802f551b5f1753cefb2236befba293c81740dddeeccce6fe0c717f139377",
-      "content": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\4f\\4f3e802f551b5f1753cefb2236befba293c81740dddeeccce6fe0c717f139377"
+      "hash": "ed32bf2dc8ffa25285f572e9dc4b01623ab5358462d847f879bf5108cd820705",
+      "content": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\ed\\ed32bf2dc8ffa25285f572e9dc4b01623ab5358462d847f879bf5108cd820705"
     },
     "meta.json": {
       "hash": "b77fcec09e1c1e3527f47b2d1e065bb1d7b3932fdf169dcad626628db688dea1",
@@ -53,16 +53,24 @@
       "content": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\8c\\8cc830e4ff3554c64480cfae2244b649935930bab1b3485e338d8d69fb3fc77d"
     },
     "tools/gen_bed.py": {
-      "hash": "f89c89ed2805db63654fa09b88f50f759d04a5cfe4b56b54860e0dc950d55d9b",
-      "content": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\f8\\f89c89ed2805db63654fa09b88f50f759d04a5cfe4b56b54860e0dc950d55d9b"
+      "hash": "0f7acff51f2dc0d769021e58f756328eaa17a5f189e8aa13b8e1ba408cb73e5e",
+      "content": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\0f\\0f7acff51f2dc0d769021e58f756328eaa17a5f189e8aa13b8e1ba408cb73e5e"
     },
     "assets/bed.wav": {
-      "hash": "12c907c20dd26fb1b383058f72e2ba050f499fe755378d62af04b7511edbbad8",
-      "content": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\12\\12c907c20dd26fb1b383058f72e2ba050f499fe755378d62af04b7511edbbad8"
+      "hash": "1ab3a1838346e02568fd59ad8f93e123e5a99c814cdab7f1a549c30f04a3824c",
+      "content": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\1a\\1ab3a1838346e02568fd59ad8f93e123e5a99c814cdab7f1a549c30f04a3824c"
     },
     "REVIEW.md": {
-      "hash": "4b4a13bed1896cc3347b5ee206112d422119f8ab18c16b07f22b523c70cdcd8f",
-      "content": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\4b\\4b4a13bed1896cc3347b5ee206112d422119f8ab18c16b07f22b523c70cdcd8f"
+      "hash": "504d812003dc25acc67a859ec0f3a79d4a79171ae897b3a2f45aa335e8b390ae",
+      "content": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\50\\504d812003dc25acc67a859ec0f3a79d4a79171ae897b3a2f45aa335e8b390ae"
+    },
+    "compositions/demo.html": {
+      "hash": "4fbbbb14a95b358154616ca2cb2ec70d525eeedb044ee929e26c45a7e1cd122b",
+      "content": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\4f\\4fbbbb14a95b358154616ca2cb2ec70d525eeedb044ee929e26c45a7e1cd122b"
+    },
+    "README.md": {
+      "hash": "d2c3015f7d802c4265aa12a01c44bec900ef5ae37dcae48d818e151696d9aafc",
+      "content": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\d2\\d2c3015f7d802c4265aa12a01c44bec900ef5ae37dcae48d818e151696d9aafc"
     }
   },
   "revisions": {
@@ -180,12 +188,151 @@
           "after": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\4b\\4b4a13bed1896cc3347b5ee206112d422119f8ab18c16b07f22b523c70cdcd8f"
         }
       }
+    },
+    "7b5ac81b-c91c-41e8-8fb5-cd67c8a22780": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1795765775519,
+      "endedAt": 1795765778484,
+      "files": {
+        "assets/bed.wav": {
+          "before": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\12\\12c907c20dd26fb1b383058f72e2ba050f499fe755378d62af04b7511edbbad8",
+          "after": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\1a\\1ab3a1838346e02568fd59ad8f93e123e5a99c814cdab7f1a549c30f04a3824c"
+        },
+        "tools/gen_bed.py": {
+          "before": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\f8\\f89c89ed2805db63654fa09b88f50f759d04a5cfe4b56b54860e0dc950d55d9b",
+          "after": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\0f\\0f7acff51f2dc0d769021e58f756328eaa17a5f189e8aa13b8e1ba408cb73e5e"
+        }
+      }
+    },
+    "06a49823-5a38-4524-bc44-b3e8c41160bf": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1795765833135,
+      "endedAt": 1795765835138,
+      "files": {
+        "compositions/demo.html": {
+          "before": null,
+          "after": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\3d\\3d923e857633a18b360c2c88bb32eb8180475b574330d44c37da2cb8925e256c"
+        }
+      }
+    },
+    "49eb6129-a018-443c-a1f1-e522b9db01cb": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1795765842482,
+      "endedAt": 1795765844897,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\4f\\4f3e802f551b5f1753cefb2236befba293c81740dddeeccce6fe0c717f139377",
+          "after": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\9e\\9e10e6e4677d038ca18359c130459b2193b2095685a2a06245b634b446a2acbc"
+        }
+      }
+    },
+    "2e40e130-abd6-4fe2-8a97-9324b392e871": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1795765849336,
+      "endedAt": 1795765851352,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\9e\\9e10e6e4677d038ca18359c130459b2193b2095685a2a06245b634b446a2acbc",
+          "after": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\ed\\ed32bf2dc8ffa25285f572e9dc4b01623ab5358462d847f879bf5108cd820705"
+        }
+      }
+    },
+    "fa1f2556-4f9a-4cdf-aa29-97aebf82304f": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1795765906556,
+      "endedAt": 1795765908559,
+      "files": {
+        "compositions/demo.html": {
+          "before": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\3d\\3d923e857633a18b360c2c88bb32eb8180475b574330d44c37da2cb8925e256c",
+          "after": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\f5\\f536b0a8795be8a5e7b9e341e50cfd65a4caa913f0f2cd31a80a65b4aa42474c"
+        }
+      }
+    },
+    "4a60411b-5dcb-4e49-bbbe-7fed1999d1fd": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1795765951121,
+      "endedAt": 1795765953132,
+      "files": {
+        "compositions/demo.html": {
+          "before": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\f5\\f536b0a8795be8a5e7b9e341e50cfd65a4caa913f0f2cd31a80a65b4aa42474c",
+          "after": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\25\\259f7b3eb08367226ca27b1d77c42e15d824dc4382ba960b9b8ceebba8e3ebc9"
+        }
+      }
+    },
+    "e2c8b186-e2e7-4ca8-9cea-0da164ee532e": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1795765997751,
+      "endedAt": 1795765999753,
+      "files": {
+        "compositions/demo.html": {
+          "before": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\25\\259f7b3eb08367226ca27b1d77c42e15d824dc4382ba960b9b8ceebba8e3ebc9",
+          "after": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\4f\\4fbbbb14a95b358154616ca2cb2ec70d525eeedb044ee929e26c45a7e1cd122b"
+        }
+      }
+    },
+    "1e65fa56-bfd7-4905-a88b-4521b692fd66": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1795766070086,
+      "endedAt": 1795766072099,
+      "files": {
+        "README.md": {
+          "before": null,
+          "after": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\d2\\d2c3015f7d802c4265aa12a01c44bec900ef5ae37dcae48d818e151696d9aafc"
+        }
+      }
+    },
+    "fdc379ab-99a6-41b7-b218-5314aacaa824": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1795766113920,
+      "endedAt": 1795766116468,
+      "files": {
+        "REVIEW.md": {
+          "before": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\4b\\4b4a13bed1896cc3347b5ee206112d422119f8ab18c16b07f22b523c70cdcd8f",
+          "after": "C:\\Users\\jesse\\.cache\\hyperframes\\history\\a6bbe4d5-e983-4d2a-b7f7-657e1e1b7bfe\\blobs\\50\\504d812003dc25acc67a859ec0f3a79d4a79171ae897b3a2f45aa335e8b390ae"
+        }
+      }
     }
   },
   "checks": {
     "latest": {
-      "revision": "259b1561-bcc2-428f-a492-9458ab6d0957",
-      "id": "f8676e52-170b-4c3a-ac43-9316a76c96d0"
+      "revision": "fdc379ab-99a6-41b7-b218-5314aacaa824",
+      "id": "475958d1-0a82-4424-9fcd-74a31f68f237"
     },
     "revisions": {
       "9bd9eb82-82a5-424a-b7fd-5ebf3dc3752e": [
@@ -335,6 +482,154 @@
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
+      ],
+      "2e40e130-abd6-4fe2-8a97-9324b392e871": [
+        {
+          "id": "908d4ce4-8332-46d3-b316-e1fa35ad466b",
+          "scope": "project",
+          "report": "C:\\Users\\jesse\\Documents\\PythonDev\\otari-fight-night\\video\\.hyperframes\\artifacts\\checks\\908d4ce4-8332-46d3-b316-e1fa35ad466b.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1795765876695,
+          "contentHash": "32812fa55a79f88c6879cde2a4c37ff1758f5f85bac43262904d5f62ecd2fc9a",
+          "revision": "2e40e130-abd6-4fe2-8a97-9324b392e871",
+          "inputFingerprint": "11ab8977dd01b0977823b6f9e99f3e31e08dfa20609cdc5f890cc9a1312b38e1",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "fa1f2556-4f9a-4cdf-aa29-97aebf82304f": [
+        {
+          "id": "6b85f6de-aa0a-41f4-843f-a828f3baf281",
+          "scope": "project",
+          "report": "C:\\Users\\jesse\\Documents\\PythonDev\\otari-fight-night\\video\\.hyperframes\\artifacts\\checks\\6b85f6de-aa0a-41f4-843f-a828f3baf281.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1795765935140,
+          "contentHash": "9ceac84f0eb1e55e61ff60e772dac305c37fecc8b831f7a8a084ee7c22f0a953",
+          "revision": "fa1f2556-4f9a-4cdf-aa29-97aebf82304f",
+          "inputFingerprint": "379683e692bd067096dee1e0d8cbe71e3abe64c7b1bc61b3d1c8b8f468bf4830",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "4a60411b-5dcb-4e49-bbbe-7fed1999d1fd": [
+        {
+          "id": "0aca1915-aa56-4a54-a11f-d3eb82b0b7e1",
+          "scope": "project",
+          "report": "C:\\Users\\jesse\\Documents\\PythonDev\\otari-fight-night\\video\\.hyperframes\\artifacts\\checks\\0aca1915-aa56-4a54-a11f-d3eb82b0b7e1.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1795765967535,
+          "contentHash": "2c3eb0abc9c730e9ff51c385aecba95bc34d9cb1822a523e90d36ae6b5644812",
+          "revision": "4a60411b-5dcb-4e49-bbbe-7fed1999d1fd",
+          "inputFingerprint": "84a33c9aac950e629d3f44ba978fe7ec653e5449f44e5e382429a2ae96ee8ce7",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "fdc379ab-99a6-41b7-b218-5314aacaa824": [
+        {
+          "id": "475958d1-0a82-4424-9fcd-74a31f68f237",
+          "scope": "project",
+          "report": "C:\\Users\\jesse\\Documents\\PythonDev\\otari-fight-night\\video\\.hyperframes\\artifacts\\checks\\475958d1-0a82-4424-9fcd-74a31f68f237.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1795766138476,
+          "contentHash": "2c3eb0abc9c730e9ff51c385aecba95bc34d9cb1822a523e90d36ae6b5644812",
+          "revision": "fdc379ab-99a6-41b7-b218-5314aacaa824",
+          "inputFingerprint": "8b2db2113127374dc9155716aad79f01f5b828407b0de403873ff0f36e492bbf",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
       ]
     },
     "unversioned": [
@@ -412,8 +707,8 @@
   },
   "snapshots": {
     "latest": {
-      "revision": "259b1561-bcc2-428f-a492-9458ab6d0957",
-      "id": "213e1d1d-efc3-4d1a-bf52-38c17f00e51f-10"
+      "revision": "4a60411b-5dcb-4e49-bbbe-7fed1999d1fd",
+      "id": "4fe6c58f-985f-474e-9344-e474812f8e78-5"
     },
     "revisions": {
       "259b1561-bcc2-428f-a492-9458ab6d0957": [
@@ -634,6 +929,128 @@
           "contentHash": "e5344b7e67ac5904a28aad377e6143fa856a33e0997b0af705978fbd7c1020db",
           "revision": "259b1561-bcc2-428f-a492-9458ab6d0957",
           "inputFingerprint": "18794d87d77bb7a847769a8fb47f987745b0b65052a7fe57872234c67912fc12",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "4a60411b-5dcb-4e49-bbbe-7fed1999d1fd": [
+        {
+          "scope": "full",
+          "id": "4fe6c58f-985f-474e-9344-e474812f8e78-0",
+          "image": "C:\\Users\\jesse\\Documents\\PythonDev\\otari-fight-night\\video\\.hyperframes\\artifacts\\snapshots\\ea450b18-d582-4c42-a180-7b9790324b3f\\frame-00-at-68s.png",
+          "time": 68,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795765986229,
+          "contentHash": "f8b8b6ae98710ecb6da159e12ae1d5a1628c0c54a3730eaf902e7cdb8a646e74",
+          "revision": "4a60411b-5dcb-4e49-bbbe-7fed1999d1fd",
+          "inputFingerprint": "84a33c9aac950e629d3f44ba978fe7ec653e5449f44e5e382429a2ae96ee8ce7",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "4fe6c58f-985f-474e-9344-e474812f8e78-1",
+          "image": "C:\\Users\\jesse\\Documents\\PythonDev\\otari-fight-night\\video\\.hyperframes\\artifacts\\snapshots\\ea450b18-d582-4c42-a180-7b9790324b3f\\frame-01-at-72s.png",
+          "time": 72,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795765986230,
+          "contentHash": "93d8a7b4da4973c5e2f5d442882cd4ae381ec4f4805cfbb445beca8378ba6a03",
+          "revision": "4a60411b-5dcb-4e49-bbbe-7fed1999d1fd",
+          "inputFingerprint": "84a33c9aac950e629d3f44ba978fe7ec653e5449f44e5e382429a2ae96ee8ce7",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "4fe6c58f-985f-474e-9344-e474812f8e78-2",
+          "image": "C:\\Users\\jesse\\Documents\\PythonDev\\otari-fight-night\\video\\.hyperframes\\artifacts\\snapshots\\ea450b18-d582-4c42-a180-7b9790324b3f\\frame-02-at-76s.png",
+          "time": 76,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795765986232,
+          "contentHash": "3e76b3f4b6138dd37370d5270aa85c5f01f93d2a32892f41f2aaa96e160ef008",
+          "revision": "4a60411b-5dcb-4e49-bbbe-7fed1999d1fd",
+          "inputFingerprint": "84a33c9aac950e629d3f44ba978fe7ec653e5449f44e5e382429a2ae96ee8ce7",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "4fe6c58f-985f-474e-9344-e474812f8e78-3",
+          "image": "C:\\Users\\jesse\\Documents\\PythonDev\\otari-fight-night\\video\\.hyperframes\\artifacts\\snapshots\\ea450b18-d582-4c42-a180-7b9790324b3f\\frame-03-at-84s.png",
+          "time": 84,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795765986233,
+          "contentHash": "746a35846638876b1f0f5db221e106838a842f5bc93187c051ca9d90ed65438d",
+          "revision": "4a60411b-5dcb-4e49-bbbe-7fed1999d1fd",
+          "inputFingerprint": "84a33c9aac950e629d3f44ba978fe7ec653e5449f44e5e382429a2ae96ee8ce7",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "4fe6c58f-985f-474e-9344-e474812f8e78-4",
+          "image": "C:\\Users\\jesse\\Documents\\PythonDev\\otari-fight-night\\video\\.hyperframes\\artifacts\\snapshots\\ea450b18-d582-4c42-a180-7b9790324b3f\\frame-04-at-90s.png",
+          "time": 90,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795765986234,
+          "contentHash": "e5344b7e67ac5904a28aad377e6143fa856a33e0997b0af705978fbd7c1020db",
+          "revision": "4a60411b-5dcb-4e49-bbbe-7fed1999d1fd",
+          "inputFingerprint": "84a33c9aac950e629d3f44ba978fe7ec653e5449f44e5e382429a2ae96ee8ce7",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "4fe6c58f-985f-474e-9344-e474812f8e78-5",
+          "image": "C:\\Users\\jesse\\Documents\\PythonDev\\otari-fight-night\\video\\.hyperframes\\artifacts\\snapshots\\ea450b18-d582-4c42-a180-7b9790324b3f\\frame-05-at-91.75s.png",
+          "time": 91.75,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795765986235,
+          "contentHash": "e5344b7e67ac5904a28aad377e6143fa856a33e0997b0af705978fbd7c1020db",
+          "revision": "4a60411b-5dcb-4e49-bbbe-7fed1999d1fd",
+          "inputFingerprint": "84a33c9aac950e629d3f44ba978fe7ec653e5449f44e5e382429a2ae96ee8ce7",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
