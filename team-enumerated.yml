@@ -32,10 +32,13 @@ stages:
   - name: vendors
     type: vote
     column: vendor
-    # diverse priors, 1.5b first: it was right on every adversarial cell
-    # where the doubled 3b pair voted wrong in lockstep (gAME dEN -> Summit
-    # Dental; oAK sTREET -> Starlight Cinema). 7b is the second correct prior.
-    models: [qwen2.5:1.5b, qwen2.5:7b, qwen2.5:3b]
+    # llama anchors: measured 31/31 exact on the full decorated-vendor surface
+    # (tools/vendor_surface.py, batch-1 faithful) where every qwen seat
+    # stumbles - and SUNRISE DINER -> SUMMIT DENTAL is a qwen-family confusion
+    # shared by 1.5b AND 3b, a wrong majority that cost T0021 on seed42.
+    # llama's prior is independent of it; 7b/3b follow for majority formation
+    # (7b's rare <none> emissions are abstentions, harmless in a vote).
+    models: [llama3.1:8b, qwen2.5:7b, qwen2.5:3b]
     batch: 1
     prompt: prompts/vote-vendor.md
 
@@ -96,6 +99,19 @@ stages:
     model: qwen2.5:7b
     batch: 100
     prompt: prompts/drops-covered.md
+
+  # Third independent draw, cross-family on purpose: qwen collapses on the
+  # two-part frontload contract (instruction-following limit, measured) while
+  # llama scores 0/8 on the simple contract but 5-7/8 with frontload - and the
+  # pairs it catches are exactly the ones qwen's passes missed (all four
+  # seed2026 survivors). The referee refuses every bad flag in plain code, so
+  # over-flagging is free and the union across families is pure gain. llama is
+  # already resident for the dates ballot: zero marginal weight.
+  - name: drops-recheck2
+    type: map
+    model: llama3.1:8b
+    batch: 100
+    prompt: prompts/drops-frontload.md
 
   # No trailing check stage: a small-model rewrite pass at batch 5 was the
   # main remaining damage source - it deterministically emptied notes
