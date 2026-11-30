@@ -5,6 +5,11 @@ Serves http://localhost:8090 — upload a CSV, watch the team's stages decide it
 live, download the cleaned file. Same prompts, same models, same Otari gateway
 as `make clean`; nothing is simulated.
 
+Replay mode:  uv run python demo/server.py --replay
+Serves a recorded fight (demo/replay/: messy.csv, team.clean.csv, calls.jsonl)
+with no Ollama or Otari needed — the feed streams the run's real 685 calls,
+labeled "replay" in the health pills. Uploads are ignored in replay mode.
+
 Endpoints:
   GET  /api/health            -> {otari, ollama, team}
   POST /api/clean?name=x.csv  -> {run_id}          (raw CSV body)
@@ -42,6 +47,8 @@ from fightnight.referee import load_sample, read_any_csv  # noqa: E402
 from fightnight.team import load_team  # noqa: E402
 
 RUNS: dict[str, dict] = {}
+REPLAY_DIR = DEMO / "replay"
+REPLAY = False
 
 
 def _settings():
@@ -52,6 +59,9 @@ def _settings():
 
 
 def _health() -> dict:
+    if REPLAY:
+        return {"team": "team-enumerated.yml", "otari": "replay",
+                "ollama": "replay"}
     s = _settings()
     state = {"team": str(s.team_path), "otari": "down", "ollama": "unknown"}
     try:
@@ -122,29 +132,7 @@ def _run_clean(run_id: str, csv_path: Path) -> None:
                 w.writerow({c: r.get(c, "") for c in out_cols})
         run["out_csv"] = str(out_path)
 
-        # per-cell diff keyed by id
-        messy_by_id = {}
-        for r in rows:
-            messy_by_id.setdefault(r.get("id", ""), []).append(r)
-        clean_by_id = {}
-        for r in cleaned:
-            clean_by_id.setdefault(r.get("id", ""), []).append(r)
-        owners = _stage_owners(team)
-        diffs, dropped = [], []
-        for rid, group in messy_by_id.items():
-            kept = len(clean_by_id.get(rid, []))
-            if kept < len(group):
-                dropped.append({"id": rid, "copies": len(group) - kept})
-        for r in cleaned:
-            rid = r.get("id", "")
-            before = messy_by_id.get(rid, [{}])[0]
-            for col in columns:
-                if col == "id":
-                    continue
-                b, a = str(before.get(col, "")), str(r.get(col, ""))
-                if a != b:
-                    diffs.append({"id": rid, "column": col, "before": b, "after": a,
-                                  "stage": owners.get(col, "clean")})
+        diffs, dropped = _diff_result(rows, cleaned, columns, _stage_owners(team))
         run.update(status="done", diff=diffs, dropped=dropped,
                    rows_out=len(cleaned), elapsed=round(time.time() - run["t0"], 1))
         if not had_id:
@@ -154,6 +142,72 @@ def _run_clean(run_id: str, csv_path: Path) -> None:
         run["messy"] = rows
     except Exception as e:
         run.update(status="error", error=str(e), elapsed=round(time.time() - run.get("t0", time.time()), 1))
+
+
+def _diff_result(rows: list[dict], cleaned: list[dict], columns: list[str],
+                 owners: dict[str, str]) -> tuple[list[dict], list[dict]]:
+    """Per-cell diff + dropped-copy count, keyed by id."""
+    messy_by_id: dict[str, list[dict]] = {}
+    for r in rows:
+        messy_by_id.setdefault(r.get("id", ""), []).append(r)
+    clean_by_id: dict[str, list[dict]] = {}
+    for r in cleaned:
+        clean_by_id.setdefault(r.get("id", ""), []).append(r)
+    diffs, dropped = [], []
+    for rid, group in messy_by_id.items():
+        kept = len(clean_by_id.get(rid, []))
+        if kept < len(group):
+            dropped.append({"id": rid, "copies": len(group) - kept})
+    for r in cleaned:
+        rid = r.get("id", "")
+        before = messy_by_id.get(rid, [{}])[0]
+        for col in columns:
+            if col == "id":
+                continue
+            b, a = str(before.get(col, "")), str(r.get(col, ""))
+            if a != b:
+                diffs.append({"id": rid, "column": col, "before": b, "after": a,
+                              "stage": owners.get(col, "clean")})
+    return diffs, dropped
+
+
+def _read_csv(path: Path) -> tuple[list[dict], list[str]]:
+    raw = path.read_bytes()
+    for enc in ("utf-8-sig", "cp1252", "latin-1"):
+        try:
+            text = raw.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    rd = csv.DictReader(io.StringIO(text))
+    return [dict(r) for r in rd], list(rd.fieldnames or [])
+
+
+def _run_replay(run_id: str) -> None:
+    """Serve the recorded fight: stream its real call feed, then its real result."""
+    run = RUNS[run_id]
+    try:
+        rows, columns = _read_csv(REPLAY_DIR / "messy.csv")
+        cleaned, _ = _read_csv(REPLAY_DIR / "team.clean.csv")
+        calls = [json.loads(l) for l in (REPLAY_DIR / "calls.jsonl").open()]
+        run.update(status="running", columns=columns, rows_in=len(rows),
+                   t0=time.time())
+        for c in calls:
+            run["calls"].append(c)
+            run["calls_done"] = len(run["calls"])
+            time.sleep(0.09)  # ~60s of feed for 685 calls
+        team = load_team(ROOT / "team-enumerated.yml")
+        diffs, dropped = _diff_result(rows, cleaned, columns, _stage_owners(team))
+        run["seconds"] = round(sum(c["seconds"] for c in calls), 1)
+        out_path = DATA / f"{run_id}.clean.csv"
+        out_path.write_bytes((REPLAY_DIR / "team.clean.csv").read_bytes())
+        run["out_csv"] = str(out_path)
+        run.update(status="done", diff=diffs, dropped=dropped,
+                   rows_out=len(cleaned), cleaned=cleaned, messy=rows,
+                   elapsed=round(time.time() - run["t0"], 1))
+    except Exception as e:
+        run.update(status="error", error=str(e),
+                   elapsed=round(time.time() - run.get("t0", time.time()), 1))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -224,12 +278,17 @@ class Handler(BaseHTTPRequestHandler):
             csv_path.write_bytes(body)
             RUNS[run_id] = {"status": "queued", "name": name, "calls": [],
                             "calls_done": 0, "stages": []}
-            threading.Thread(target=_run_clean, args=(run_id, csv_path), daemon=True).start()
+            if REPLAY:
+                threading.Thread(target=_run_replay, args=(run_id,), daemon=True).start()
+            else:
+                threading.Thread(target=_run_clean, args=(run_id, csv_path), daemon=True).start()
             return self._json({"run_id": run_id})
         return self._json({"error": "not found"}, 404)
 
 
 if __name__ == "__main__":
+    REPLAY = "--replay" in sys.argv
     port = 8090
-    print(f"enumerated-decision service on http://localhost:{port}")
+    mode = "replay of recorded fight" if REPLAY else "live pipeline"
+    print(f"enumerated-decision service on http://localhost:{port} [{mode}]")
     ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()

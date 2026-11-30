@@ -148,7 +148,7 @@
   </div>
 
   <div id="landline" class="clip" data-start="28.4" data-duration="3.6">
-    <b>84 of 85</b> problems repaired · 0 clean cells broken · 0 duplicates kept
+    <b>85 of 85</b> problems repaired · 0 clean cells broken · 0 duplicates kept
   </div>
 
   <script>
@@ -215,12 +215,12 @@
     // c6 dates — 6-token cells need the longest read; stays up into the landing
     enter("#g-dat", 23.83);
     flip("#t1", 26.3); flip("#t3", 26.9); flip("#t4", 27.4);
-    countTo(97.6, 27.8, 0.8);
+    countTo(99.2, 27.8, 0.8);
     leave("#g-dat", 29.5);
 
     // landing
     tl.to("#counter", { scale: 1.1, transformOrigin: "left top", duration: 0.6, ease: "power2.out" }, 28.2);
-    countTo(98.8, 28.3, 0.9);
+    countTo(100.0, 28.3, 0.9);
     tl.to("#cunit", { opacity: 0, duration: 0.3 }, 28.2);
     tl.fromTo("#landline", { opacity: 0, filter: "blur(6px)" },
       { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 28.7);

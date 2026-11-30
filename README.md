@@ -2,22 +2,29 @@
 
 > ## This fork — `enumerated-decision`
 >
-> **98.8% net repair on the scored run** (84/85 cells fixed, 0 clean cells broken,
-> 0 duplicates kept) — **+69.4 points** over the stock team on the same file and
-> machine. Stable across three independent draws.
+> **100.0% net repair on the scored run** — 85/85 problems fixed, 0 clean cells
+> broken, 0 duplicates kept, cells-exactly-right 100.0%. **+57.6 points** over
+> the stock team on the same file and machine, after five measured draws
+> (three at 98.8% while the last failure classes were being isolated).
 >
 > The idea: **no value is generated — every cell is decided by ballot.** Each
-> column is a vote stage of small local models choosing from enumerated
-> candidates; a 7b repair pass handles what's left; two whole-file drop passes
-> own duplicates. [`team-enumerated.yml`](team-enumerated.yml) is the whole
-> config; [`prompts/`](prompts/) are the whole prompts.
+> column is a vote of small local models choosing from enumerated candidates;
+> shape experts (a de-swap stage, a family-mixed date ballot) own the
+> adversarial classes; a 7b repair pass and two whole-file drop passes handle
+> the rest. [`team-enumerated.yml`](team-enumerated.yml) is the whole config;
+> [`prompts/`](prompts/) are the whole prompts.
 >
+> - **How it works:** [`HOW.md`](HOW.md) — every stage, every mechanism, and the
+>   evidence each one was tested against. This is the doc for anyone who wants
+>   the recipe.
 > - **The card:** pasted into [`SUBMISSION.md`](SUBMISSION.md) (`fight-card.md` itself is a gitignored run artifact)
-> - **Run it as a service:** `uv run python demo/server.py` → http://localhost:8090 —
->   drop any CSV, watch every call stream, get the cleaned file with a per-cell
->   diff of what changed and which stage decided it. See [`demo/README.md`](demo/README.md).
-> - **The film:** [`video/`](video/) — 92s, every number on screen pulled from the
->   real run. `hyperframes check`: 0 errors, 0 warnings.
+> - **Poke it, no stack needed:** `python demo/server.py --replay` streams the
+>   recorded fight — real calls, real result, ~60s. Live mode:
+>   `uv run python demo/server.py` → http://localhost:8090 — drop any CSV,
+>   watch every call stream, get the cleaned file with a per-cell diff. See
+>   [`demo/README.md`](demo/README.md).
+> - **The film:** [`video/`](video/) — 92s, every number on screen pulled from
+>   the real run.
 >
 > *The remainder of this README is the contest kit, unmodified.*
 

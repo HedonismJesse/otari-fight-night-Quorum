@@ -1,0 +1,59 @@
+id,date,vendor,amount,category,note
+T0009,24 Aug 2026,Metro Transit,43.82,transportation,auto-pay
+T0035,2026-06-25,Game Den,28.36,entertainment,
+T0011,2026-01-16,fresh fields,125.79,groceries,
+T0016,2026.11.27,Cable Depot,5.76,Supplies,reimbursable
+T0022,01/07/2026,fresh fields,33.71,groceries,
+T0013,7/13/26,Clear Vision Optics,143.83,Health,auto-pay
+T0027,"January 23, 2026",Print Hub,201.58,office,paid by card
+T0023,2026-08-24,Wellness Clinic,314.78,Healthcare,
+T0043,2026-05-24,Blue Fork Bistro,90.16,restaurants,monthly
+T0038,2026-10-17,Daily Pantry,33.040,groceries,paid by card   
+T0044,2026-07-22,Blue Fork Bistro,USD 7.88,eating out,“paid by card”
+T0016,2026.11.27,Calbe Depot,5.76,Supplies,reimbursable
+T0049,2026-10-01,daily pantry,162.46,groceries,auto-pay
+T0037,"August 12, 2026",wellness clinic,56.36,Health,paid by card
+T0012,"December 4, 2026",  Blue Line Scooters,32.08,transport,paid by card
+T0025,2026-03-20,Whole Harvest Market,152.18,Groceries,gift
+T0039,2026-11-12,Print Hub,48.14,office,“paid by card”
+,date,vendor,amount,category,note
+T0010,"May 7, 2026",Starlight Cinema,148.77,,
+T0041,20260408,metro transit,58.15,Transport,gift
+T0031,2026-08-13,BLU ELINE SCOOTERS,7.31,transport,paid by card
+T0033,2026-08-25,CABLE  DEPOT,101.96,office,
+T0028,10/13/2026,CLEARWATER UTILITY,38.31,Utilities,reimbursable
+T0019,6 Oct 2026,Paper Trail Supply,103.15,office,
+T0014,2026-11-18,Starlight Cinema,$93.52,entertainment,
+T0026,2026-11-19,Blue Line Scooters,26.12,transport,reimbursable
+T0005,2026-09-05,Riverside Lofts,1780.14,rent,
+T0019,6 Oct 2026,Paper Trail Supply,103.15,office,
+T0029,2026-11-09,Clear Vision Optics,$ 161.03,Healthcare,receipt attached
+T0036,2026-10-28,Game Den,58.96,entertainment,
+T0048,2026-03-23,Desk Depot,34.40,  Office,
+T0047,05/22/2026,METRO TRANSIT,$33.14,	transport,gift
+T0034,11/9/26,rapid rail,59.880,transport,  receipt attached
+T0031,2026-08-13,BLUE LINE SCOOTERS,7.31,transport,paid by card
+T0045,7/21/26,Greenleaf Pharmacy,338.09,pharmacy,paid by card
+T0020,2026-02-13,Vinyl Vault,93.98,entertainment,
+T0017,2026-06-17,Cable Depot,office supplies,37.36 USD,shared with roommate
+T0003,2026.12.03,NOODLE HOUSE,17.81,Dining,
+T0008,2026-04-22,oak street property,1474.91,RENT,receipt attached
+T0027,"January 23, 2026",Print Hub,201.58,office,paid by card
+T0046,2026-02-27,City Cab Co,25.70,transport,receipt attached
+T0006,"October 5, 2026",Starlight Cinema,84.26,entertainment,reimbursable
+T0030,1 Mar 2026,  Northside Power,86.10,utilities,auto-pay
+T0015,2026-05-19,Riverside Theater,26.840,entertainment,reimbursable
+T0039,2026-11-12,Pritn Hub,48.14,office,“paid by card”
+T0021,"August 22, 2026",	oAK sTREET pROPERTY,1549.09,housing,receipt attached
+T0007,2/18/26,Cable Depot,39.47,office,paid by card
+T0040,2026-11-25,Corner Grocer,$133.01,food shopping,paid by card
+T0042,18/8/2026,oak street property,1369.82,rent,gift
+T0002,2026-08-22,Daily Pantry,$117.47,GROCERY,
+T0050,10/6/26,	Taco Lane,$108.91,eating out,paid by card
+T0037,"August 12, 2026",wellness cliinc,56.36,Health,paid by card
+T0018,2026-05-09,  Noodle House,54.610,eating out,auto-pay
+T0004,19 May 2026,Game Den,20.54,entertainment,monthly
+T0032,1/24/26,gAME dEN,USD 34.11,entertainment,receipt attached
+T0024,9 Aug 2026,Greenleaf Pharmacy,138.98,health,reimbursable
+T0001,2026.08.15,Fiber Net,162.37,bills,shared with roommate
+T0013,7/13/26,Clear Vision Optics,143.83,Health,auto-pay

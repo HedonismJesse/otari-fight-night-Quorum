@@ -12,7 +12,7 @@
   #rail-line { position: absolute; left: 130px; top: 200px; width: 1px; height: 720px;
     background: #232a38; transform-origin: top center; }
   #rail { position: absolute; left: 110px; top: 190px; width: 480px; }
-  .st { display: flex; align-items: baseline; margin-bottom: 34px; }
+  .st { display: flex; align-items: baseline; margin-bottom: 28px; }
   .st .dot { width: 9px; height: 9px; border-radius: 50%; background: #232a38;
     margin: 10px 22px 0 12px; flex: none; align-self: flex-start; }
   .st .body { flex: 1; }
@@ -37,28 +37,29 @@
   <div id="rail-line" class="clip" data-start="0" data-duration="16"></div>
   <div id="rail" class="clip" data-start="0" data-duration="16">
     <div class="st" id="s1"><div class="dot"></div><div class="body"><div class="name">drops</div><div class="models" data-layout-ignore>qwen2.5:7b · whole file · emits ids only</div></div></div>
-    <div class="st" id="s2"><div class="dot"></div><div class="body"><div class="name">vendors</div><div class="models" data-layout-ignore>1.5b · 7b · 3b · vote per row</div></div></div>
-    <div class="st" id="s3"><div class="dot"></div><div class="body"><div class="name">amounts</div><div class="models" data-layout-ignore>7b · 7b · 3b · vote per row</div></div></div>
-    <div class="st" id="s4"><div class="dot"></div><div class="body"><div class="name">categories</div><div class="models" data-layout-ignore>3b · 1.5b · 0.5b · vote per row</div></div></div>
-    <div class="st" id="s5"><div class="dot"></div><div class="body"><div class="name">notes</div><div class="models" data-layout-ignore>3b · 1.5b · 0.5b · vote per row</div></div></div>
-    <div class="st" id="s6"><div class="dot"></div><div class="body"><div class="name">dates</div><div class="models" data-layout-ignore>7b · 3b · 1.5b · vote per row</div></div></div>
-    <div class="st" id="s7"><div class="dot"></div><div class="body"><div class="name">clean</div><div class="models" data-layout-ignore>qwen2.5:7b · repair net · map</div></div></div>
-    <div class="st" id="s8"><div class="dot"></div><div class="body"><div class="name">drops-recheck</div><div class="models" data-layout-ignore>qwen2.5:7b · second pass</div></div></div>
+    <div class="st" id="s2"><div class="dot"></div><div class="body"><div class="name">swaps</div><div class="models" data-layout-ignore>qwen2.5:7b · de-swap cells · emits 3 keys</div></div></div>
+    <div class="st" id="s3"><div class="dot"></div><div class="body"><div class="name">vendors</div><div class="models" data-layout-ignore>1.5b · 7b · 3b · vote per row</div></div></div>
+    <div class="st" id="s4"><div class="dot"></div><div class="body"><div class="name">amounts</div><div class="models" data-layout-ignore>7b · 7b · 3b · vote per row</div></div></div>
+    <div class="st" id="s5"><div class="dot"></div><div class="body"><div class="name">categories</div><div class="models" data-layout-ignore>3b · 1.5b · 0.5b · vote per row</div></div></div>
+    <div class="st" id="s6"><div class="dot"></div><div class="body"><div class="name">notes</div><div class="models" data-layout-ignore>3b · 1.5b · 0.5b · vote per row</div></div></div>
+    <div class="st" id="s7"><div class="dot"></div><div class="body"><div class="name">dates</div><div class="models" data-layout-ignore>llama3.1:8b · 7b · 3b · vote per row</div></div></div>
+    <div class="st" id="s8"><div class="dot"></div><div class="body"><div class="name">clean</div><div class="models" data-layout-ignore>qwen2.5:7b · repair net · map</div></div></div>
+    <div class="st" id="s9"><div class="dot"></div><div class="body"><div class="name">drops-recheck</div><div class="models" data-layout-ignore>qwen2.5:7b · second pass</div></div></div>
   </div>
 
   <div id="term" class="clip" data-start="0" data-duration="16">
-    <div class="thead">make fight — the real run · 679 requests · every one local</div>
+    <div class="thead">make fight — the real run · 685 requests · every one local</div>
     <div id="lines">
-      <div class="ln"><span class="stg">drops</span> qwen2.5:7b · req 1 · 58 rows · 17.0s</div>
-      <div class="ln"><span class="stg">vendors</span> qwen2.5:1.5b · req 2 · 1 row · 7.6s</div>
-      <div class="ln"><span class="stg">vendors</span> qwen2.5:7b · req 90 · 1 row · 1.9s</div>
-      <div class="ln"><span class="stg">amounts</span> qwen2.5:7b · req 164 · 10 rows · 2.7s</div>
-      <div class="ln"><span class="stg">categories</span> qwen2.5:3b · req 182 · 1 row · 0.7s</div>
-      <div class="ln"><span class="stg">notes</span> qwen2.5:1.5b · req 400 · 1 row · 0.6s</div>
-      <div class="ln"><span class="stg">dates</span> qwen2.5:7b · req 506 · 1 row · 8.4s</div>
-      <div class="ln"><span class="stg">dates</span> qwen2.5:1.5b · req 620 · 1 row · 1.2s</div>
-      <div class="ln"><span class="stg">clean</span> qwen2.5:7b · req 668 · 5 rows · 2.8s</div>
-      <div class="ln"><span class="stg">drops-recheck</span> qwen2.5:7b · req 679 · 54 rows · 7.4s</div>
+      <div class="ln"><span class="stg">drops</span> qwen2.5:7b · req 13 · 58 rows · 11.4s</div>
+      <div class="ln"><span class="stg">swaps</span> qwen2.5:7b · req 14 · 10 rows · 3.6s</div>
+      <div class="ln"><span class="stg">vendors</span> qwen2.5:1.5b · req 20 · 1 row · 7.3s</div>
+      <div class="ln"><span class="stg">amounts</span> qwen2.5:7b · req 182 · 10 rows · 2.6s</div>
+      <div class="ln"><span class="stg">categories</span> qwen2.5:3b · req 200 · 1 row · 0.7s</div>
+      <div class="ln"><span class="stg">notes</span> qwen2.5:1.5b · req 363 · 1 row · 0.5s</div>
+      <div class="ln"><span class="stg">dates</span> llama3.1:8b · req 524 · 1 row · 3.9s</div>
+      <div class="ln"><span class="stg">dates</span> qwen2.5:3b · req 526 · 1 row · 7.5s</div>
+      <div class="ln"><span class="stg">clean</span> qwen2.5:7b · req 686 · 5 rows · 2.9s</div>
+      <div class="ln"><span class="stg">drops-recheck</span> qwen2.5:7b · req 697 · 54 rows · 7.2s</div>
     </div>
   </div>
 </div>
@@ -68,9 +69,9 @@
 
   tl.fromTo("#rail-line", { scaleY: 0 }, { scaleY: 1, duration: 1.0, ease: "power2.inOut" }, 0.3);
 
-  const sts = ["#s1", "#s2", "#s3", "#s4", "#s5", "#s6", "#s7", "#s8"];
+  const sts = ["#s1", "#s2", "#s3", "#s4", "#s5", "#s6", "#s7", "#s8", "#s9"];
   sts.forEach((s, i) => {
-    const t = 0.5 + i * 0.5;
+    const t = 0.5 + i * 0.42;
     tl.fromTo(s, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, t);
     tl.to(s + " .dot", { backgroundColor: "#c8f04a", duration: 0.2 }, t + 0.05);
     tl.to(s + " .name", { color: "#e8ecf3", duration: 0.2 }, t + 0.05);

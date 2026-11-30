@@ -4,10 +4,24 @@ A small web front for the real cleaning pipeline. Nothing is simulated: uploads
 run through `team-enumerated.yml`, its prompts, the Otari gateway and local
 Ollama — the same path as `make clean`.
 
-## Run it
+## Poke it without the stack (replay mode)
 
-From the repo root (requires the fight environment: `.env` keys, Otari up,
-Ollama models present):
+No Ollama, no Otari, no `.env` — just Python and this repo:
+
+```bash
+python demo/server.py --replay
+# http://localhost:8090
+```
+
+It streams the **recorded seed-777 fight** — the real 685-call feed from
+`demo/replay/calls.jsonl`, landing on the real cleaned file
+(`demo/replay/team.clean.csv`, the 100% net-repair output). The health pills
+say `replay` so there is no confusion about what is live. Uploads are ignored
+in replay mode; the point is watching the actual run.
+
+## Run it live
+
+Requires the fight environment: `.env` keys, Otari up, Ollama models present.
 
 ```bash
 uv run python demo/server.py
@@ -27,7 +41,7 @@ amount/category cells, ambiguous slash dates, mojibake, missing fields.
 
 | | |
 |---|---|
-| `GET /api/health` | gateway + ollama + team status |
+| `GET /api/health` | gateway + ollama + team status (or `replay`) |
 | `POST /api/clean?name=x.csv` | raw CSV body → `{run_id}` |
 | `GET /api/runs/<id>` | live status + per-call feed |
 | `GET /api/runs/<id>/result` | per-cell diff, drops, timing |
@@ -35,10 +49,11 @@ amount/category cells, ambiguous slash dates, mojibake, missing fields.
 
 ## Honest limits
 
-- Runs are synchronous model work: a ~19-row file takes a few minutes of model
-  time (three ballots per cell, by design).
-- The one known miss class is fully-ambiguous slash dates (`01/07/2026`,
-  both numbers ≤ 12) — the ballot's MM/DD prior loses roughly one draw in three
-  there; see `SUBMISSION.md` for the measured boundary.
+- Live runs are synchronous model work: a ~19-row file takes a few minutes of
+  model time (three ballots per cell, by design). Replay takes about a minute.
+- The seed-777 card is 100.0% net repair — the two measured tail classes
+  (ambiguous slash dates, swapped amount/category cells) each have a dedicated
+  seat now. A different seed could still surface an unseen class; that is what
+  the seed sweep in `runs/` measures.
 - The service trusts the same id-assignment rule as `clean_file`: exact
   duplicate rows share an id so a model's `drop` removes one copy, never all.
