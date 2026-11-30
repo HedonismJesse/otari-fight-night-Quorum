@@ -51,14 +51,15 @@ stages:
     prompt: prompts/vote-note.md
 
   # Transform columns (digit reshaping + swap detection): three distinct
-  # priors, 7b listed first to anchor 3-way disagreements. Measured slips:
-  # 7b systematically reads "01/08" as DD/MM while 3b and 1.5b read MM/DD;
-  # 3b systematically emits month 10 for "23/9". Diverse seats let each
-  # correct prior outvote another seat's blind spot.
+  # priors, cross-family at the anchor. Measured 2026-11-30 (3 draws per seat
+  # per adversarial cell, tools/ballot_repro.py): llama3.1:8b is the only seat
+  # 7/7 across the whole shape surface (both-<=12 ambiguity, >12 day-first,
+  # digits8, dots, month names, non-dates), so it leads and wins every tie;
+  # qwen 7b/3b follow as the two next-diverse priors.
   - name: dates
     type: vote
     column: date
-    models: [qwen2.5:7b, qwen2.5:3b, qwen2.5:1.5b]
+    models: [llama3.1:8b, qwen2.5:7b, qwen2.5:3b]
     batch: 1
     prompt: prompts/vote-date-lite.md
 
