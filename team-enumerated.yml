@@ -8,7 +8,7 @@ stages:
   - name: drops
     type: map
     model: qwen2.5:7b
-    batch: 60
+    batch: 100
     prompt: prompts/drops-covered.md
 
   # Cell-swap repair before any ballot can see the row: the corruptor
@@ -94,7 +94,7 @@ stages:
   - name: drops-recheck
     type: map
     model: qwen2.5:7b
-    batch: 60
+    batch: 100
     prompt: prompts/drops-covered.md
 
   # No trailing check stage: a small-model rewrite pass at batch 5 was the

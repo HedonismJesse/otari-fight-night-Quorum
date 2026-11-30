@@ -81,6 +81,14 @@ of places to hide.
 
 ## Honest caveats
 
+- Some cells are unfixable for everyone, by construction. The corruptor
+  sometimes blanks a note, and ~30% of golden notes are legitimately
+  empty — a blanked note is byte-identical to a clean empty one, so no
+  pipeline can ever tell them apart. Those cells cap the absolute score
+  on every seed (for the stock team too); the delta against stock on the
+  same file is the honest measure. Guessing the closed note vocabulary
+  would fix ~1 cell per file while breaking ~12 clean ones — we measured
+  it and rejected it.
 - The card is one draw on seed 777. The corruptor is probabilistic; a
   different seed could surface a cell class we have not seen. That is
   what the seed sweep is for — see `runs/` for additional-seed cards.

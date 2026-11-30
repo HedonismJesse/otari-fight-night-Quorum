@@ -11,9 +11,9 @@ category value has no digit, the row is already correct - copy both values
 unchanged.
 
 Example input row:
-{"id": "T0001", "date": "2026-01-01", "vendor": "Cable Depot", "amount": "office supplies", "category": "37.36 USD", "note": "-"}
+{"id": "R101", "date": "2026-01-01", "vendor": "Acme Example Co", "amount": "paper clips", "category": "52.10 USD", "note": "-"}
 Correct output for it (the category value had a digit, so the values move):
-{"id": "T0001", "amount": "37.36 USD", "category": "office supplies"}
+{"id": "R101", "amount": "52.10 USD", "category": "paper clips"}
 
 Rules:
 - Output one object per input row: {"id": "<id>", "amount": "<value>", "category": "<value>"} - no other keys, one object per row, every row.
