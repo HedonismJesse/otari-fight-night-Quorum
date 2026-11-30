@@ -11,6 +11,19 @@ stages:
     batch: 60
     prompt: prompts/drops-covered.md
 
+  # Cell-swap repair before any ballot can see the row: the corruptor
+  # exchanges amount and category cells, and whichever ballot ran first
+  # would erase the other's evidence (amounts-first rewrote the amount
+  # cell's 'office supplies' to 37.36, orphaning categories -> 'utilities',
+  # the v8 residual). A true category never contains a digit, so the
+  # signature is one-sided. Narrow emit {id,amount,category}: this stage
+  # cannot touch any other cell.
+  - name: swaps
+    type: map
+    model: qwen2.5:7b
+    batch: 10
+    prompt: prompts/swap-covered.md
+
   # Closed-list columns: the prompt enumerates every legal value, so the
   # ballot is selection, not composition. Mixed-size ballots: different
   # model sizes carry different priors (learned 2026-11-25); the first
