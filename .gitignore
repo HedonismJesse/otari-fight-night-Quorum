@@ -11,3 +11,7 @@ data/golden.csv
 data/messy.csv
 *.clean.csv
 runs/
+
+# demo run artifacts (uploads + cleaned outputs land here)
+demo/data/*.clean.csv
+demo/data/*_*.csv
