@@ -1,21 +1,35 @@
 name: quorum-fast
 stages:
-  # Same proven whole-file drop pass as quorum: id-only emission, cannot
-  # rewrite a data cell, referee verifies every drop in plain code.
+  # Scan-then-emit drops pass: the model copies the id column as plain text
+  # (the scan trace, in cheap positional scaffold), names the repeated ids,
+  # then emits only the removal objects - sparse emission cannot collapse into
+  # full-row copying or repetition loops, and merge-by-id means one flagged
+  # object per repeated id is mechanically sufficient.
   - name: drops
     type: map
     model: qwen2.5:7b
     batch: 100
-    prompt: prompts/drops-covered.md
+    prompt: prompts/drops-scanemit.md
 
-  # Insurance pass: a duplicate the first pass misses can never be removed
-  # later (the repair pass never drops), and a surviving dup zeroes all its
-  # repairs. Costs one request.
+  # Insurance pass with a DIFFERENT prompt family: dup detection noise is
+  # stochastic and prompt-correlated, so alternating families decorrelates the
+  # misses. Chain probe (scanemit -> covered -> scanemit): dup kept 0/0/1 on
+  # seeds 2026/777/999 vs 4/1/1 single-pass. A duplicate the drops passes miss
+  # can never be removed later, and a surviving dup zeroes all its repairs.
   - name: drops-recheck
     type: map
     model: qwen2.5:7b
     batch: 100
     prompt: prompts/drops-covered.md
+
+  # Third pass, back to the scan-emit family: redundancy is the only cure for
+  # stochastic noise (self-sealing errors lesson) and false-positive flags are
+  # free - the referee refuses them in plain code. ~8s for real insurance.
+  - name: drops-recheck2
+    type: map
+    model: qwen2.5:7b
+    batch: 100
+    prompt: prompts/drops-scanemit.md
 
   # The deterministic repair policy executed by one small model at batch-5.
   # Hardening-loop findings baked in:

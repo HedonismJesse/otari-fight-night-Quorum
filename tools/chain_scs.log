@@ -1,0 +1,6 @@
+seed 2026: dup kept 0  junk kept 0  real rows lost 0  [3 req, 22s]
+seed 777: dup kept 0  junk kept 0  real rows lost 0  [3 req, 23s]
+seed 999: dup kept 1  junk kept 0  real rows lost 0  [3 req, 24s]
+seed 7: dup kept 0  junk kept 0  real rows lost 0  [3 req, 20s]
+seed 42: dup kept 0  junk kept 0  real rows lost 0  [3 req, 26s]
+seed 31337: dup kept 0  junk kept 0  real rows lost 0  [3 req, 21s]

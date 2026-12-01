@@ -1,28 +1,48 @@
-name: covered-table
+name: quorum-fast
 stages:
-  - name: dates
-    type: vote
-    column: date
-    models: [qwen2.5:3b, qwen2.5:3b, qwen2.5:7b]
-    batch: 10
-    prompt: prompts/vote-date-lite.md
-
-  - name: vendors
-    type: vote
-    column: vendor
-    models: [qwen2.5:3b, qwen2.5:3b, qwen2.5:7b]
-    batch: 10
-    prompt: prompts/vote-vendor.md
-
-  - name: clean
+  # Scan-then-emit drops pass: the model copies the id column as plain text
+  # (the scan trace, in cheap positional scaffold), names the repeated ids,
+  # then emits only the removal objects - sparse emission cannot collapse into
+  # full-row copying or repetition loops, and merge-by-id means one flagged
+  # object per repeated id is mechanically sufficient.
+  - name: drops
     type: map
     model: qwen2.5:7b
-    batch: 5
-    prompt: prompts/clean-covered.md
+    batch: 100
+    prompt: prompts/drops-scanemit.md
 
-  - name: check
-    type: verify
-    model: qwen2.5:3b
-    batch: 5
-    retry: 1
-    prompt: prompts/check-covered.md
+  # Insurance pass with a DIFFERENT prompt family: dup detection noise is
+  # stochastic and prompt-correlated, so alternating families decorrelates the
+  # misses. Chain probe (scanemit -> covered -> scanemit): dup kept 0/0/1 on
+  # seeds 2026/777/999 vs 4/1/1 single-pass. A duplicate the drops passes miss
+  # can never be removed later, and a surviving dup zeroes all its repairs.
+  - name: drops-recheck
+    type: map
+    model: qwen2.5:7b
+    batch: 100
+    prompt: prompts/drops-covered.md
+
+  # Third pass, back to the scan-emit family: redundancy is the only cure for
+  # stochastic noise (self-sealing errors lesson) and false-positive flags are
+  # free - the referee refuses them in plain code. ~8s for real insurance.
+  - name: drops-recheck2
+    type: map
+    model: qwen2.5:7b
+    batch: 100
+    prompt: prompts/drops-scanemit.md
+
+  # The deterministic repair policy executed by one small model at batch-5.
+  # Hardening-loop findings baked in:
+  #  - batch-5, not batch-10: cross-row contamination (batchmate cell values
+  #    copied across rows) is batch-attention bleed; batch-5 eliminated it
+  #    in measurement (seed999: 82/82 fixed, 0 broken, 100% net)
+  #  - the corruptor is finite and fully enumerated in the prompt: 7 date
+  #    shapes, amount digit rules, 25 vendors, 4 synonyms per category
+  #  - "nothing to drop" clause: the referee suffix primes a phantom-drop
+  #    attractor that malforms JSON and kills whole batches at batch-10
+  #  - rows arrive pre-cleaned of junk/dups by the drops stages above
+  - name: repair
+    type: map
+    model: qwen2.5:7b
+    batch: 1
+    prompt: prompts/policy-repair.md

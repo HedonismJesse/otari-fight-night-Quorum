@@ -15,8 +15,8 @@ stock sha256 `13571dac3037`, and a clean answer-key check in the Integrity secti
 2. Template repos are fine — no fork history needed, no penalty.
 3. Top entries rerun on a 16 GB machine — total model weights must fit with headroom.
 -->
-<!-- AGENT NOTE: quorum, seed777/50r, DECONTAMINATED config (41.90 attractor scrubbed) — 100.0% net, 0 broken, all columns 100%, answer-key CLEAN. Fifth consecutive 100% on this seed; stock drew 42.4/34.1/29.4/43.5/43.5 on the SAME file. This card supersedes the pre-scrub one. -->
-**quorum** beat the stock team by **+56.5 points**: net repair 100.0% vs 43.5% on 50 rows (58 messy, 85 problems), preset `medium`. Generated 2026-12-01T02:32:07+00:00.
+<!-- AGENT NOTE: quorum-fast 3-pass chain, seed777/50r, TEAM=team.yml - 100.0% net, 0 broken, dup kept 0, 53 requests, 64s, 4.68 GB. check-card PASS (referee f8ffb651e804 @ c90c3df on main, stock 13571dac3037 official, no answer-key flags). Card files force-added at repo root. -->
+**quorum-fast** beat the stock team by **+65.9 points**: net repair 100.0% vs 34.1% on 50 rows (58 messy, 85 problems), preset `medium`. Generated 2026-12-01T07:13:28+00:00.
 
 Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouched file scores 0. Removing duplicates and junk earns nothing (the referee can do that); keeping them costs.
 
@@ -32,25 +32,25 @@ Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouche
 
 | | stock | yours |
 |---|---|---|
-| Team file | `teams\stock.yml` | `team-quorum.yml` |
-| Models | `qwen2.5:3b` | `qwen2.5:7b`, `llama3.1:8b`, `qwen2.5:3b`, `qwen2.5:1.5b`, `qwen2.5:0.5b` |
-| Net repair | 43.5% | **100.0%** (+56.5) |
-| Problems fixed | 43 / 85 | 85 / 85 |
-| Clean cells broken | 6 | 0 |
-| Cells exactly right (reference) | 78.0% | 100.0% |
+| Team file | `teams\stock.yml` | `team.yml` |
+| Models | `qwen2.5:3b` | `qwen2.5:7b` |
+| Net repair | 34.1% | **100.0%** (+65.9) |
+| Problems fixed | 41 / 85 | 85 / 85 |
+| Clean cells broken | 12 | 0 |
+| Cells exactly right (reference) | 75.3% | 100.0% |
 | Duplicates kept | 2 | 0 |
 | Real rows dropped | 0 | 0 |
-| Junk rows kept | 0 | 0 |
-| Rows a model lost or garbled (kept as-is) | 21 | 33 |
+| Junk rows kept | 1 | 0 |
+| Rows a model lost or garbled (kept as-is) | 14 | 102 |
 | Failed requests (timeouts, gateway errors) | 0 | 0 |
-| Real rows a model tried to delete (refused) | 11 | 11 |
-| Request seconds (including failures) | 89.8 | 1267.6 |
-| Requests | 12 | 686 |
-| Model weights loaded | 1.93 GB | 12.92 GB |
-| Net repair per GB | 22.5 | 7.7 |
+| Real rows a model tried to delete (refused) | 11 | 13 |
+| Request seconds (including failures) | 43.8 | 63.6 |
+| Requests | 12 | 53 |
+| Model weights loaded | 1.93 GB | 4.68 GB |
+| Net repair per GB | 17.7 | 21.4 |
 | Requests served locally | 100% | 100% |
 
-Repair rate per column, stock: date 72.0%, vendor 26.3%, amount 61.5%, category 41.7%, note 50.0%
+Repair rate per column, stock: date 64.0%, vendor 36.8%, amount 61.5%, category 37.5%, note 25.0%
 
 Repair rate per column, yours: date 100.0%, vendor 100.0%, amount 100.0%, category 100.0%, note 100.0%
 
@@ -58,58 +58,46 @@ Repair rate per column, yours: date 100.0%, vendor 100.0%, amount 100.0%, catego
 
 | | stock | yours |
 |---|---|---|
-| Requests | 12 | 686 |
+| Requests | 12 | 53 |
 | Errors | 0 | 0 |
-| Prompt tokens | 17595 | 360206 |
-| Completion tokens | 6275 | 47067 |
-| Avg gateway latency (ms) | 7431 | 1828 |
+| Prompt tokens | 17592 | 102354 |
+| Completion tokens | 6141 | 4184 |
+| Avg gateway latency (ms) | 3632 | 1180 |
 | Cost | $0.00 | $0.00 |
 
 ## Your team, stage by stage
 
 | Stage | Model | Requests | Rows | Seconds | Rows lost or garbled | Failed requests |
 |---|---|---|---|---|---|---|
-| drops | qwen2.5:7b | 1 | 58 | 16.7 | 0 | 0 |
-| swaps | qwen2.5:7b | 6 | 54 | 22.1 | 0 | 0 |
-| vendors | llama3.1:8b, qwen2.5:7b, qwen2.5:3b | 162 | 54 | 335.0 | 0 | 0 |
-| amounts | qwen2.5:7b, qwen2.5:7b, qwen2.5:3b | 18 | 54 | 50.8 | 1 | 0 |
-| categories | qwen2.5:3b, qwen2.5:1.5b, qwen2.5:0.5b | 162 | 54 | 310.7 | 2 | 0 |
-| notes | qwen2.5:3b, qwen2.5:1.5b, qwen2.5:0.5b | 162 | 54 | 87.5 | 0 | 0 |
-| dates | llama3.1:8b, qwen2.5:7b, qwen2.5:3b | 162 | 54 | 397.0 | 0 | 0 |
-| clean | qwen2.5:7b | 11 | 54 | 34.4 | 0 | 0 |
-| drops-recheck | qwen2.5:7b | 1 | 54 | 7.6 | 0 | 0 |
-| drops-recheck2 | llama3.1:8b | 1 | 50 | 5.9 | 30 | 0 |
+| drops | qwen2.5:7b | 1 | 58 | 4.4 | 52 | 0 |
+| drops-recheck | qwen2.5:7b | 1 | 55 | 7.8 | 1 | 0 |
+| drops-recheck2 | qwen2.5:7b | 1 | 52 | 3.8 | 49 | 0 |
+| repair | qwen2.5:7b | 50 | 50 | 47.5 | 0 | 0 |
 
 ### Where the work went
 
 | Stage | Prompt tokens | Completion tokens | Token share | Request time share | Providers (requests) |
 |---|---|---|---|---|---|
-| drops | 3500 | 694 | 1.0% | 1.3% | ollama: 1 |
-| swaps | 5250 | 1802 | 1.7% | 1.7% | ollama: 6 |
-| vendors | 76685 | 9171 | 21.1% | 26.4% | ollama: 162 |
-| amounts | 14925 | 5572 | 5.0% | 4.0% | ollama: 18 |
-| categories | 94131 | 8158 | 25.1% | 24.5% | ollama: 162 |
-| notes | 49566 | 8507 | 14.3% | 6.9% | ollama: 162 |
-| dates | 96435 | 9394 | 26.0% | 31.3% | ollama: 162 |
-| clean | 13663 | 2747 | 4.0% | 2.7% | ollama: 11 |
-| drops-recheck | 3287 | 587 | 1.0% | 0.6% | ollama: 1 |
-| drops-recheck2 | 2764 | 435 | 0.8% | 0.5% | ollama: 1 |
+| drops | 3592 | 318 | 3.7% | 7.0% | ollama: 1 |
+| drops-recheck | 3325 | 627 | 3.7% | 12.3% | ollama: 1 |
+| drops-recheck2 | 3249 | 272 | 3.3% | 6.0% | ollama: 1 |
+| repair | 92188 | 2967 | 89.3% | 74.7% | ollama: 50 |
 
-Most request time: **dates** (31.3%). Most tokens: **dates** (26.0%).
+Most request time: **repair** (74.7%). Most tokens: **repair** (89.3%).
 
 These shares measure cost, not quality: to see whether a stage earns its place, remove or swap it and rerun on the same seed. Request time sums model calls, failed ones included; it is not wall-clock time. Providers come from Otari's response headers; a failed request has none and shows as unknown.
 
 ## Integrity (what the organizers check against the rerun)
 
-- Referee code sha256 `f9dd96db03c3`, git `c90c3df`
-- Model digests from Ollama: `qwen2.5:3b` 357c53fb659c, `qwen2.5:7b` 845dbda0ea48, `llama3.1:8b` 46e0c10c039e, `qwen2.5:1.5b` 65ec06548149, `qwen2.5:0.5b` a8b0c5157701
+- Referee code sha256 `f8ffb651e804`, git `c90c3df`
+- Model digests from Ollama: `qwen2.5:3b` 357c53fb659c, `qwen2.5:7b` 845dbda0ea48
 - Otari reached Ollama at `http://host.docker.internal:11434`
-- Prompt bytes: stock 1771, yours 14118
+- Prompt bytes: stock 1746, yours 9611
 - Answer-key check: no dataset ids or golden rows found in prompts
 
 ## Reproduce
 
-`TEAM=team-quorum.yml SEED=777 PRESET=medium ROWS=50 make fight`. Messy file sha256 `4c2c04d2de55`. Team file sha256 `dc9590b81c35`, stock `4114389c87b4`.
+`TEAM=team.yml SEED=777 PRESET=medium ROWS=50 make fight`. Messy file sha256 `435f77353445`. Team file sha256 `33c64ae5b0b0`, stock `13571dac3037`.
 
 ## 2. Team
 
@@ -118,39 +106,43 @@ them. In a few sentences: why did you split the job this way, and which stage ma
 
 <!-- AGENT DRAFT - edit freely:
 
-enumerated-decision reframes cleaning as selection over enumerated candidates
-rather than generation. Every column is decided by per-cell ballots (batch:1):
-the prompt lists every legal value - the 8 categories, the canonical vendor
-table, the date grammar - so the model picks instead of composing. That is
-what lets qwen2.5:1.5b and even 0.5b seats carry the closed-list columns.
-Three whole-file drops passes emit only {id, drop} objects and let the
-referee's own code verify each drop, so they can never damage a cell; a kept
-duplicate scores zero repairs while its dirty cells still count as problems,
-which made this the single biggest point lever. The third pass is a
-different model family on purpose: qwen and llama fail the drops contract
-in opposite directions (one stops emitting mid-file on the simple prompt,
-the other detects nothing on it but thrives on a two-part one), so each
-family runs the shape it can hold and the union is pure gain. The same
-family-mixing logic now anchors vendors too, after every qwen seat at
-every size measured the same SUNRISE DINER misread - one family's shared
-prior is a wrong majority waiting to happen. Before any ballot sees a row, a
-one-sided shape expert (a map stage emitting only {id, amount, category})
-puts swapped amount/category cells back - the corruptor exchanges them,
-and whichever ballot ran first erased the other's evidence: amounts
-repaired 'office supplies' to 37.36, leaving categories nothing to map.
-The 7b anchors votes on
-open-ended transforms (dates, amounts) and runs one repair-net map -
-doubled same-model ballots turned out to be a correlated voter, so seats
-are mixed by size - and on the dates ballot by family, where a
-llama3.1:8b anchor breaks qwen's shared date-reading prior: whichever
-prior is right that cell gets to outvote the other seats' blind spots.
+quorum-fast is one small model (qwen2.5:7b, 4.68 GB) running four stages that
+do two jobs: get the row set right, then fix the cells. The split comes from
+the scoring math. A duplicate that survives zeroes every repair on its rows
+while its dirty cells still count as problems - and removing duplicates earns
+nothing, because the referee can do it in plain code on a model's say-so. That
+asymmetry means drops is the highest-leverage stage in the fight, and it is
+also the safest to spam: a false-positive drop flag is refused by the referee,
+so it costs nothing.
 
-The stage that made the difference was not a stage: it was deleting the
-reference sample from every rewrite prompt. Left in, models join a row's
-vendor to the sample's matching vendor row and copy its amount wholesale -
-we reproduced a whole batch of copied amounts byte-for-byte. Every stage
-that sees the sample either has it removed (the map's prompt) or is a type
-the pipeline does not inject it into (map, not verify).
+So the first three stages all do the same job - drop detection - with two
+different prompt families alternated. The first is scan-then-emit: the model
+copies the id column as plain text (a cheap positional scaffold), names the
+repeated ids, then emits only removal objects. Sparse emission cannot collapse
+into full-row copying (the failure mode of dense emit-what-you-keep prompts,
+which rewrite cells and loop), and merge-by-id means one object per repeated id
+is mechanically sufficient no matter how many copies exist. The second pass
+uses a different prompt family because detection noise is stochastic but
+prompt-correlated - alternating decorrelates the misses. Across six probe seeds the chain
+kept at most one duplicate where single passes kept up to five, and zero in
+every scored fight. The third
+pass is the first family again: redundancy is the only cure for noise you
+cannot eliminate, and at ~8 seconds per pass the insurance is nearly free.
+
+Only then does repair run, one row per request, because cross-row
+contamination is attention geometry: at batch-10 the model copies batchmate
+cells across rows (we reproduced it byte-for-byte), and at batch-1 there is
+nothing to copy. The prompt enumerates the corruptor's entire vocabulary - the
+7 date shapes, the amount digit rules, the 25 canonical vendors, the 4
+synonyms per category - which turns generation into recognition, and the model
+emits only the cells it changes, so a clean row passes through untouched.
+
+The stage that made the difference was deleting the ensemble. We built the
+thing everyone builds first - five models, a ballot per cell, 686 requests,
+twenty-two minutes, 12.9 GB - and it scored 100%. Then measurement showed the
+same quality lives in 53 requests, seventy seconds, and 4.68 GB, because the
+work was never hard; it was just easy to do wrong in ways that look like
+model limits.
 -->
 
 ## 3. Feedback (the friction log)
@@ -179,6 +171,13 @@ Specific beats polite.
 - The 20-row loop hides batch-dependent bugs. Our drops stage obeyed its
   contract at 22 rows and rewrote every cell at 58 - the failure only
   exists at scale, so we had to iterate at ~700 requests per run.
+- Windows cp1252 crashes the referee: a corrupted cell containing a C1
+  control character () makes write_csv die with UnicodeEncodeError at
+  the end of a full stock run, because open() defaults to the locale
+  encoding. Cost us two lost fights before we found it; PYTHONUTF8=1 is
+  the workaround, but open() in the referee should probably specify
+  encoding='utf-8' - linux judges never see this, Windows entrants always
+  might.
 -->
 
 **What did you look for in Otari (dashboard, logs, config) and not find?**
