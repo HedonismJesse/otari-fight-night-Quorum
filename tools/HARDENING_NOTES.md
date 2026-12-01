@@ -73,3 +73,33 @@ qwen7b seed999 preclean batch-10: net 85.4% [15 req, 139s, 1 unparsed]
 3. if split converges: multi-seed sweep (999,31345,42,7,888) then team-fast.yml assembly:
    drops(batch100) -> pass-a -> pass-b -> pass-c chained as 3 map stages, or single mega verify
 4. incumbent quorum stays the fallback; submission packaging items in SUBMISSION.md
+
+
+## 2026-11-30 late — batch-5 breakthrough + v5 flat-list sweep
+
+### KEY RESULTS (all qwen2.5:7b, preclean, harness)
+monolith batch-5 seed999: NET 100.0% — 82/82 fixed, 0 broken, 10 req, 59s
+  (vs incumbent quorum: 686 req, 1238 req-seconds, 12.92GB)
+monolith batch-5 sweep v4 (pre-flat): 999=100, 42=99.0, 31337=89.7, 7=~92, 12345=92.6
+monolith batch-5 sweep v5 (flat vendor list ported): 31337=96.6, 12345=96.3, 7=93.5
+  vendor 100% everywhere — COLLAPSE DEAD. amount 100% everywhere.
+
+### REMAINING FAILURE CLASSES (v5)
+1. DATE DIGIT INVENTION — the last break-clean class. Mostly ALREADY-CANONICAL
+   dates rewritten with invented/batchmate months (2026-10-03 -> 2026-05-03).
+   Exact-match-first date rule exists but is overridden, probably by cross-row
+   attention. Also 8-digit month invention (20260515 -> 2026-07-15) and
+   month/day inversion on ambiguous-ish slashes (9/8/26 -> 2026-08-09).
+2. 'drop' as a date VALUE still appears rarely (phantom suffix attractor residue).
+3. office supplies passthrough + work -> 'office supplies' (synonym-to-synonym).
+4. note inner-space half-strip: '  shared with roommate' -> leading space survives.
+
+### NEXT ITERATION QUEUE
+- strengthen date exact-match: maybe move date copy-check earlier/emphasize 'NEVER
+  rewrite a date that already reads 2026-MM-DD — not even the month or day'
+- consider splitting dates into own pass (pass-a evidence: attention isolation works)
+- or verify stage as safety net for breaks
+- then team-fast.yml REAL FIGHT: flip TEAM=team-fast.yml in .env, SEED=<fresh>, make fight
+  team file is written: team-fast.yml = drops(100) + drops-recheck(100) + repair(batch5)
+- compare vs incumbent quorum: fast ~95-96% at 21req/2min/4.7GB vs quorum 100% at 686/1238s/12.9GB
+  net-per-GB: fast ~20 vs quorum 7.7 vs stock 22.5(at 43%!)

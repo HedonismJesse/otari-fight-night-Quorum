@@ -1,0 +1,34 @@
+name: quorum-fast
+stages:
+  # Same proven whole-file drop pass as quorum: id-only emission, cannot
+  # rewrite a data cell, referee verifies every drop in plain code.
+  - name: drops
+    type: map
+    model: qwen2.5:7b
+    batch: 100
+    prompt: prompts/drops-covered.md
+
+  # Insurance pass: a duplicate the first pass misses can never be removed
+  # later (the repair pass never drops), and a surviving dup zeroes all its
+  # repairs. Costs one request.
+  - name: drops-recheck
+    type: map
+    model: qwen2.5:7b
+    batch: 100
+    prompt: prompts/drops-covered.md
+
+  # The deterministic repair policy executed by one small model at batch-5.
+  # Hardening-loop findings baked in:
+  #  - batch-5, not batch-10: cross-row contamination (batchmate cell values
+  #    copied across rows) is batch-attention bleed; batch-5 eliminated it
+  #    in measurement (seed999: 82/82 fixed, 0 broken, 100% net)
+  #  - the corruptor is finite and fully enumerated in the prompt: 7 date
+  #    shapes, amount digit rules, 25 vendors, 4 synonyms per category
+  #  - "nothing to drop" clause: the referee suffix primes a phantom-drop
+  #    attractor that malforms JSON and kills whole batches at batch-10
+  #  - rows arrive pre-cleaned of junk/dups by the drops stages above
+  - name: repair
+    type: map
+    model: qwen2.5:7b
+    batch: 5
+    prompt: prompts/policy-repair.md

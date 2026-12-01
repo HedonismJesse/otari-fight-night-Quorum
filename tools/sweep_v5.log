@@ -1,0 +1,35 @@
+seed 31337: 50 golden, 54 messy rows
+  precleaned: 54 -> 50 rows
+  qwen2.5:7b: net 96.6%  fixed 85/87  broken 1  dups 0  junk 0  dropped 0  [10 req, 59s, 0 unparsed]
+    date: 95% (21/22)
+      missed T0042: '28/6/2026' -> '2026-06-05' (golden '2026-06-28')
+      broke  T0035: '2026-10-03' -> '2026-05-03' (golden '2026-10-03')
+    vendor: 100% (21/21)
+    amount: 100% (16/16)
+    category: 100% (24/24)
+    note: 75% (3/4)
+      missed T0040: '  shared with roommate' -> ' shared with roommate' (golden 'shared with roommate')
+seed 12345: 50 golden, 58 messy rows
+  precleaned: 58 -> 50 rows
+  qwen2.5:7b: net 96.3%  fixed 79/81  broken 1  dups 0  junk 0  dropped 0  [10 req, 56s, 0 unparsed]
+    date: 90% (18/20)
+      missed T0008: '2/21/26' -> 'drop' (golden '2026-02-21')
+      missed T0031: '20260515' -> '2026-07-15' (golden '2026-05-15')
+      broke  T0048: '2026-07-08' -> '2026-02-16' (golden '2026-07-08')
+    vendor: 100% (17/17)
+    amount: 100% (13/13)
+    category: 100% (28/28)
+    note: 100% (3/3)
+seed 7: 50 golden, 56 messy rows
+  precleaned: 56 -> 50 rows
+  qwen2.5:7b: net 93.5%  fixed 74/77  broken 2  dups 0  junk 0  dropped 0  [10 req, 56s, 0 unparsed]
+    date: 95% (20/21)
+      missed T0050: '9/8/26' -> '2026-08-09' (golden '2026-09-08')
+      broke  T0036: '2026-03-12' -> '2026-11-12' (golden '2026-03-12')
+      broke  T0046: '2026-01-05' -> '2026-10-02' (golden '2026-01-05')
+    vendor: 100% (19/19)
+    amount: 100% (14/14)
+    category: 89% (16/18)
+      missed T0010: 'office supplies' -> 'office supplies' (golden 'office')
+      missed T0047: 'work' -> 'office supplies' (golden 'office')
+    note: 100% (5/5)

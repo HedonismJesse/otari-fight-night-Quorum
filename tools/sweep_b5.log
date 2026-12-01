@@ -1,2 +1,53 @@
 seed 42: 50 golden, 63 messy rows
   precleaned: 63 -> 50 rows
+  qwen2.5:7b: net 99.0%  fixed 100/101  broken 0  dups 0  junk 0  dropped 0  [10 req, 56s, 0 unparsed]
+    date: 96% (26/27)
+      missed T0006: '03/07/2026' -> '2026-07-03' (golden '2026-03-07')
+    vendor: 100% (15/15)
+    amount: 100% (22/22)
+    category: 100% (29/29)
+    note: 100% (8/8)
+seed 31337: 50 golden, 54 messy rows
+  precleaned: 54 -> 50 rows
+  qwen2.5:7b: net 89.7%  fixed 84/87  broken 6  dups 0  junk 0  dropped 0  [10 req, 55s, 0 unparsed]
+    date: 100% (22/22)
+      broke  T0035: '2026-10-03' -> '2026-05-03' (golden '2026-10-03')
+    vendor: 100% (21/21)
+      broke  T0013: 'Taco Lane' -> 'Blue Fork Bistro' (golden 'Taco Lane')
+      broke  T0031: 'Cable Depot' -> 'Blue Line Scooters' (golden 'Cable Depot')
+      broke  T0033: 'Riverside Lofts' -> 'Maple Court Apartments' (golden 'Riverside Lofts')
+      broke  T0049: 'Oak Street Property' -> 'Maple Court Apartments' (golden 'Oak Street Property')
+    amount: 100% (16/16)
+    category: 92% (22/24)
+      missed T0031: 'work' -> 'transport' (golden 'office')
+      missed T0035: '' -> 'dining' (golden 'groceries')
+    note: 75% (3/4)
+      missed T0040: '  shared with roommate' -> ' shared with roommate' (golden 'shared with roommate')
+      broke  T0020: '' -> 'reimbursable' (golden '')
+seed 7: 50 golden, 56 messy rows
+  precleaned: 56 -> 50 rows
+  qwen2.5:7b: net 93.5%  fixed 73/77  broken 1  dups 0  junk 0  dropped 0  [10 req, 60s, 0 unparsed]
+    date: 95% (20/21)
+      missed T0050: '9/8/26' -> '2026-08-09' (golden '2026-09-08')
+      broke  T0046: '2026-01-05' -> '2026-10-02' (golden '2026-01-05')
+    vendor: 95% (18/19)
+      missed T0023: 'cORNER gROCER' -> 'Corner Grocery' (golden 'Corner Grocer')
+    amount: 100% (14/14)
+    category: 89% (16/18)
+      missed T0010: 'office supplies' -> 'office supplies' (golden 'office')
+      missed T0047: 'work' -> 'office supplies' (golden 'office')
+    note: 100% (5/5)
+seed 12345: 50 golden, 58 messy rows
+  precleaned: 58 -> 50 rows
+  qwen2.5:7b: net 92.6%  fixed 77/81  broken 2  dups 0  junk 0  dropped 0  [10 req, 60s, 0 unparsed]
+    date: 90% (18/20)
+      missed T0008: '2/21/26' -> 'drop' (golden '2026-02-21')
+      missed T0031: '20260515' -> '2026-07-15' (golden '2026-05-15')
+      broke  T0048: '2026-07-08' -> '2026-02-16' (golden '2026-07-08')
+    vendor: 94% (16/17)
+      missed T0030: 'print hub' -> 'Paper Trail Supply' (golden 'Print Hub')
+    amount: 92% (12/13)
+      missed T0043: '134.5' -> '134.5' (golden '134.50')
+      broke  T0033: '92.70' -> '92.7' (golden '92.70')
+    category: 100% (28/28)
+    note: 100% (3/3)
