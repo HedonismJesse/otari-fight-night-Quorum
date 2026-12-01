@@ -31,6 +31,15 @@
 - Always launch with explicit `workdir`/cd — one-shot shells reset to ai-hub.
 - Commits need `AI_HUB_SKIP_COMMIT_QUEUE_GATE=1`.
 
+## GATEWAY LAUNCH RECIPE (this machine - no docker, no WSL)
+- Otari runs FROM SOURCE at C:/Users/jesse/Documents/PythonDev/otari (venv: .venv/Scripts/otari.exe,
+  db: otari.db ~117MB - boot takes ~25s, not a hang). C:/Users/jesse/Documents/PythonDev/otari-src is a second checkout.
+- Launch: bash C:/Users/jesse/Documents/PythonDev/otari/start-otari.sh (or double-click start-otari.bat there).
+  The script sources fight-night .env and OVERRIDES OLLAMA_URL_FROM_DOCKER=http://127.0.0.1:11434 -
+  REQUIRED because host.docker.internal does not resolve without Docker Desktop.
+- Proven byte-identical to the recipe used for all validated fights (found at %TEMP%/launch_otari.sh).
+- docker compose instructions in README/Makefile DO NOT APPLY here - docker is not installed.
+
 ## USER-ONLY REMAINING (deadline Dec 2 23:59 ET)
 1. **§3 friction log**: rewrite the three answers in your own voice (drafts are in the comments).
 2. **The video** (up to 3 min, YOUR VOICE, screen recording): the rules say make-fight running,
