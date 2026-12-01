@@ -6,21 +6,24 @@ Every repair below is a table lookup or a mechanical character transform. There 
 
 # date
 
-Canonical form: YYYY-MM-DD, zero-padded, year always 2026. Messy dates come in exactly these shapes:
+Canonical form: YYYY-MM-DD, zero-padded, year always 2026.
 
-- Slashes, 4-digit year (03/15/2026): the first number is the month, the second the day — UNLESS the first number is over 12, in which case it is the day and the second is the month.
-- Slashes, 2-digit year (3/15/26): always month first, then day.
-- Dots (2026.03.15): year, month, day in order.
-- Month name present (15 Mar 2026 or March 15, 2026): the month is the named one — Jan=01 Feb=02 Mar=03 Apr=04 May=05 Jun=06 Jul=07 Aug=08 Sep=09 Oct=10 Nov=11 Dec=12 — the bare number is the day.
-- Eight digits (20260315): first four are the year, next two the month, last two the day.
+STEP ZERO, before anything else: if the cell already reads 2026-MM-DD exactly — four digits, dash, two digits, dash, two digits — it is already correct. Copy it byte-for-byte and stop. Never change any digit of a finished date, never re-read it as a messy shape, never "improve" it.
 
-Reassemble as YYYY-MM-DD with zero-padding. The digits never change: the same day number and month number go in, only rearranged and zero-padded — never invent a different day or month. Eight digits with no separators (20260725) mean year 2026, the next two digits are the month, the last two the day. If the cell already reads 2026-MM-DD, copy it byte-for-byte.
+Otherwise the cell is one of exactly five messy shapes, and repair means rearranging the SAME digits — the same day number and the same month number go in, only reordered and zero-padded. Never invent, drop, or alter a digit:
+
+- Slashes, 4-digit year: the first number is the month, the second the day — UNLESS the first number is over 12, in which case it is the day and the second is the month.
+- Slashes, 2-digit year: the first number is ALWAYS the month, the second ALWAYS the day — even when both are small, even when the reverse looks tempting.
+- Dots: year, month, day in order.
+- Month name present: the month is the named one — Jan=01 Feb=02 Mar=03 Apr=04 May=05 Jun=06 Jul=07 Aug=08 Sep=09 Oct=10 Nov=11 Dec=12 — the bare number is the day.
+- Eight digits, no separators: the first four digits are the year, the next two the month, the last two the day.
 
 # amount
 
 Canonical form: plain digits with exactly two decimals — no currency symbols, no letters, no commas, no spaces.
 
-- Keep only the digits and the dot, in order, dropping everything else.
+- FIRST: if the cell already is plain digits with exactly two decimals, copy it byte-for-byte and stop — never rewrite an amount that is already correct, never strip its trailing zero.
+- Otherwise keep only the digits and the dot, in order, dropping everything else.
 - Then make the decimals exactly two: if there are three or more digits after the dot, the extras are always trailing zeros — drop them. If there is one digit after the dot, pad one zero. Never round, never change a nonzero digit.
 - If the amount cell holds letters instead of digits, this row is swapped — see the swap rule.
 
@@ -100,7 +103,7 @@ office: Paper Trail Supply, Desk Depot, Print Hub, Cable Depot
 
 The only notes that exist: monthly, reimbursable, shared with roommate, receipt attached, paid by card, auto-pay, gift — or empty.
 
-Repair: if the text is wrapped in curly quotes, remove one layer of them first; then strip whitespace from the edges, inside and out — spaces trapped inside the quotes go too. Never empty a note that has text. Never add text to a note that is empty. Never output a note that is not on this list.
+Repair: if the text is wrapped in curly quotes, remove one layer of them first; then strip whitespace from the edges, inside and out — spaces trapped inside the quotes go too, and spaces or tabs at either end of the bare text go too, all of them. Final test, always: the output note is either empty or exactly one of the seven strings on the list above, byte-for-byte — a list item buried in spaces or quotes is dug out and written bare, with not one space surviving at either end. Never empty a note that has text. Never add text to a note that is empty. Never output a note that is not on this list.
 
 # no junk here
 

@@ -1,0 +1,18 @@
+seed 7: 50 golden, 56 messy rows
+  precleaned: 56 -> 50 rows
+  qwen2.5:7b: net 100.0%  fixed 77/77  broken 0  dups 0  junk 0  dropped 0  [50 req, 157s, 0 unparsed]
+    date: 100% (21/21)
+    vendor: 100% (19/19)
+    amount: 100% (14/14)
+    category: 100% (18/18)
+    note: 100% (5/5)
+seed 31337: 50 golden, 54 messy rows
+  precleaned: 54 -> 50 rows
+  qwen2.5:7b: net 97.7%  fixed 85/87  broken 0  dups 0  junk 0  dropped 0  [50 req, 155s, 0 unparsed]
+    date: 95% (21/22)
+      missed T0047: '2 Mar 2026' -> '2026-03-01' (golden '2026-03-02')
+    vendor: 95% (20/21)
+      missed T0027: 'cable depot' -> 'Paper Trail Supply' (golden 'Cable Depot')
+    amount: 100% (16/16)
+    category: 100% (24/24)
+    note: 100% (4/4)

@@ -103,3 +103,30 @@ monolith batch-5 sweep v5 (flat vendor list ported): 31337=96.6, 12345=96.3, 7=9
   team file is written: team-fast.yml = drops(100) + drops-recheck(100) + repair(batch5)
 - compare vs incumbent quorum: fast ~95-96% at 21req/2min/4.7GB vs quorum 100% at 686/1238s/12.9GB
   net-per-GB: fast ~20 vs quorum 7.7 vs stock 22.5(at 43%!)
+
+
+## 2026-12-01 — batch scaling law solved + small-model floor + REAL FIGHT launched
+
+### batch scaling (qwen2.5:7b, v6/v7 prompt, preclean)
+- batch-10: cross-row contamination rampant (batchmate cells copied across rows — T0009 amount+note into T0015, T0028 date into T0046)
+- batch-5: seed999 100%, seed31337 96.6-98.9, seed7 93.5 — contamination reduced not eliminated
+- batch-1: seed7 100.0% (77/77, 0 broken, 50req/157s), seed31337 97.7% (0 broken; 2 single-row slips: 2 Mar -> day '01', cable depot -> wrong vendor — EXECUTOR NOISE FLOOR, not contamination)
+- v6 fixes that mattered: date STEP ZERO first (canonical dates never re-examined), amount exact-match-first, slash 2-digit-year always-month-first emphasis
+- contamination is batch-attention GEOMETRY, not instruction failure — only batch-1 structurally eliminates it
+
+### small-model cascade (batch-5, seed31337): the capability floor
+- qwen2.5:3b 54.0% — structure perfect (0 unparsed) but HALF-EXECUTES: case-normalizes without completing lookups (Travel->travel not transport). Table-following capacity floor.
+- qwen2.5:1.5b -13.8% — actively dangerous, 38 broken, INVENTS corruption (1318.500 -> $1,318.50)
+- floor for full monolith is between 3b and 7b; narrow passes might lower it (untested)
+
+### REAL FIGHT validation (fight_fast1.log, runs/20261201T042154227866Z)
+team-fast.yml = drops(100) + drops-recheck(100) + repair(batch-1), single qwen2.5:7b
+seed777 — directly comparable to incumbent quorum 100% card
+launched ~2026-12-01T04:21Z — READ THE CARD NEXT SESSION
+key harness-vs-referee unknowns this answers: referee drop-suffix attractor in production,
+real drops-stage execution, otari gateway behavior, true request timing
+
+### economics at batch-1 (if card confirms)
+~52 requests, ~160s wall vs quorum 686/1238s — 8x faster, 2.75x lighter (4.7 vs 12.9GB)
+vs stock: 43.7s — stock faster but 43% accuracy; per-GB parity-ish (21.3 vs 22.5) but double+ accuracy
+optional refinement untested: batch-2/3 middle point, or small-model narrow passes
