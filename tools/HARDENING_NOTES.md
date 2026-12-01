@@ -185,3 +185,28 @@ is legitimate (e.g. as a final safety pass with honest labeling).
 2. if scan-at-scale still fails: two-pass diverse-eyes with llama3.1:8b costs +4.9GB — measure whether worth it
 3. then re-run real fights 2026/999/777 — target: match oracle ceiling everywhere
 4. film execution + submission packaging per FILM_V2_SCRIPT.md
+
+
+## RESEARCH PROGRAM — sphere filling + open questions (session handoff)
+
+### honestly-open questions (the understanding boundary)
+1. scan-then-emit drops: hypothesis untested — FIRST measurement next session
+2. batch-2/3 middle point for repair: speed/redundancy curve unmapped
+3. narrow-pass capability floor: can 3b execute single-column passes at ceiling?
+   split evidence suggests yes; if confirmed, pound-for-pound math changes again
+4. cross-family transfer: taxonomy claims generality but only qwen family measured deeply
+   (llama3.1:8b partial evidence: contract-collapse prone but fail-safe)
+5. optimal ECC allocation: which columns need votes (self-sealing-prone: dates?)
+   vs single execution — theory exists, allocation unmeasured
+
+### sphere research targets (ai-hub — route-check BEFORE minting, adjacency beats label)
+- instrument-space rows to read for adjacency: skeleton_key.jsonl (craft row:
+  see-lock/key-vision -> cut-key/certificate-forge -> turn/certificate — the
+  verification-boundary vocabulary may ALREADY COVER trust-boundary content),
+  operand_slot_probe, measure_zero_defect_probe, ward_forge, penetration
+- oracle_ceiling.jsonl exists (parent); execution-hardening childsphere designed
+  (vocab: structural-contract/attention-geometry/zero-sum/capability-floor/self-sealing-noise;
+  instruments: probe-sets, structure-gates, oracle-first, controlled-input toys)
+  founding document: otari-fight-night/EXECUTOR_HARDENING.md — mint after adjacency check
+- product:submission-artifacts ledger already has measurement rows for this arc
+- the fancy-school film-as-testable-lecture concept: possibly a media/formats row?
