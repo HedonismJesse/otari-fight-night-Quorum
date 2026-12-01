@@ -27,8 +27,8 @@ category: the output may ONLY be one of the 8 lowercase names in the table - "ho
 amount: a plain number, exactly two decimals. Strip "$", "USD", spaces, commas.
   $1,234.56 -> 1234.56     USD 60.97 -> 60.97     60.97 USD -> 60.97
   131.520 -> 131.52     1459.6 -> 1459.60     $ 35.35 -> 35.35
-  A value that is already plain (1058.84) stays untouched - never ADD "$".
-  SWAPPED ROW: if the amount cell holds a WORD (e.g. "health", "rent") then this row's two cells are swapped - the true amount sits in the category cell. Set amount to the digits and dot in that cell, dropping any letters around them ("41.90 USD" -> 41.90), and set category from the vendor's row. An amount can never be a word; a category can never be a number.
+  A value that is already plain (1058.84) stays untouched byte-for-byte, no matter what any other cell holds - never ADD "$", never swap it, never replace it.
+  SWAPPED ROW: if the amount cell holds a WORD (e.g. "health", "rent") then this row's two cells are swapped - the true amount sits in the category cell. Set amount to the digits and dot already printed in that cell, dropping any letters around them, and set category from the vendor's row. An amount can never be a word; a category can never be a number.
 
 date: already normalized before you see the row - always copy it byte-for-byte and never re-parse, re-order or re-format it. Whatever string is there stays exactly there, whether it is "2026-01-08", "---" or anything else.
 
