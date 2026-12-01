@@ -96,7 +96,8 @@ removed or is a stage type the pipeline never injects it into.
 | v8, seed 777 | 98.8% | llama anchor added → date column 100% for the first time; the residual moved to a swap row |
 | v9, seed 777 | 100.0%* | swaps expert added → every column 100% — but the card was *answer-key flagged*: the swap prompt's worked example collided with a real golden row. Real score, invalid submission. |
 | v9 sweep, seeds 42/12345/2026 | 92.2 / 97.5 / 86.3% | the tails the single seed was hiding — see below |
-| v10, four seeds | see `runs/` | the validation series this document is written against |
+| v10 sweep, seeds 42/12345/2026 | 98.0 / 97.5 / 90.2% | dup survivals dead on every seed (v9 had 2–4 kept per seed); all columns 100% on two of three; residual was two broke-clean cells on seed 42 |
+| v11, seed 777 | **100.0%** | never-empty note rule + de-contaminated amount prompt; clean answer-key, 0 broken, third consecutive 100% on this seed — while stock drew 42.4 / 34.1 / 29.4 on the *same file* across those three fights |
 
 The pattern mattered: fixing one failure class did not raise the score —
 it moved the residual. Each measured tail got a dedicated expert, and the

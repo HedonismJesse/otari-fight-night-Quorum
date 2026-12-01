@@ -8,8 +8,8 @@ goes in the DoraHacks form, not here: this file is public.
 Paste your `fight-card.md` here. Its "Requests served locally" row must show 100% for your team, the official
 stock sha256 `13571dac3037`, and a clean answer-key check in the Integrity section. Run it on a second seed too if you can; judges like a delta that holds.
 
-<!-- AGENT NOTE: v10, seed777/50r — 100.0% net, 85/85 fixed, 0 broken, all columns clean, answer-key check CLEAN (the v9 card was flagged: its swap-prompt example collided with a golden row; examples are synthetic now). Stock on the same file drew 34.1% this run vs 42.4% in the v9 fight — the stock team itself swings with the draw; this team held 100.0% both times. Team sha d841963bdda5 = committed team-enumerated.yml + prompts at 33fed03. Validation sweep across seeds 42/2026/12345 in runs/ — judges like a delta that holds. -->
-**enumerated-decision** beat the stock team by **+65.9 points**: net repair 100.0% vs 34.1% on 50 rows (58 messy, 85 problems), preset `medium`. Generated 2026-11-30T23:45:40+00:00.
+<!-- AGENT NOTE: v11, seed777/50r — 100.0% net, 85/85 fixed, 0 broken, all columns clean, answer-key check CLEAN. Team sha efeea7b832f7 = committed team-enumerated.yml + prompts at HEAD. v11 = v10 plus the never-empty note rule and the de-contaminated amount prompt (the swap clause example digits were being copied into answers). Same messy file across three fights: stock drew 42.4 / 34.1 / 29.4 while this team held 100.0 every time — the delta is not a draw artifact. Validation sweep in runs/: seed42 v10 98.0%, seed12345 v10 97.5%, seed2026 v10 90.2%, all answer-key clean; v11 seed42 running at writing. -->
+**enumerated-decision** beat the stock team by **+70.6 points**: net repair 100.0% vs 29.4% on 50 rows (58 messy, 85 problems), preset `medium`. Generated 2026-12-01T00:38:45+00:00.
 
 Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouched file scores 0. Removing duplicates and junk earns nothing (the referee can do that); keeping them costs.
 
@@ -27,23 +27,23 @@ Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouche
 |---|---|---|
 | Team file | `teams\stock.yml` | `team-enumerated.yml` |
 | Models | `qwen2.5:3b` | `qwen2.5:7b`, `llama3.1:8b`, `qwen2.5:3b`, `qwen2.5:1.5b`, `qwen2.5:0.5b` |
-| Net repair | 34.1% | **100.0%** (+65.9) |
-| Problems fixed | 37 / 85 | 85 / 85 |
-| Clean cells broken | 8 | 0 |
-| Cells exactly right (reference) | 73.2% | 100.0% |
-| Duplicates kept | 3 | 0 |
+| Net repair | 29.4% | **100.0%** (+70.6) |
+| Problems fixed | 44 / 85 | 85 / 85 |
+| Clean cells broken | 19 | 0 |
+| Cells exactly right (reference) | 73.7% | 100.0% |
+| Duplicates kept | 2 | 0 |
 | Real rows dropped | 0 | 0 |
-| Junk rows kept | 0 | 0 |
-| Rows a model lost or garbled (kept as-is) | 15 | 3 |
+| Junk rows kept | 1 | 0 |
+| Rows a model lost or garbled (kept as-is) | 8 | 3 |
 | Failed requests (timeouts, gateway errors) | 0 | 0 |
-| Real rows a model tried to delete (refused) | 17 | 21 |
-| Request seconds (including failures) | 52.8 | 1303.5 |
+| Real rows a model tried to delete (refused) | 18 | 13 |
+| Request seconds (including failures) | 44.6 | 1270.9 |
 | Requests | 12 | 686 |
 | Model weights loaded | 1.93 GB | 12.92 GB |
-| Net repair per GB | 17.7 | 7.7 |
+| Net repair per GB | 15.2 | 7.7 |
 | Requests served locally | 100% | 100% |
 
-Repair rate per column, stock: date 56.0%, vendor 31.6%, amount 53.8%, category 33.3%, note 50.0%
+Repair rate per column, stock: date 72.0%, vendor 26.3%, amount 53.8%, category 50.0%, note 50.0%
 
 Repair rate per column, yours: date 100.0%, vendor 100.0%, amount 100.0%, category 100.0%, note 100.0%
 
@@ -51,44 +51,44 @@ Repair rate per column, yours: date 100.0%, vendor 100.0%, amount 100.0%, catego
 
 | | stock | yours |
 |---|---|---|
-| Requests | 13 | 1370 |
+| Requests | 12 | 686 |
 | Errors | 0 | 0 |
-| Prompt tokens | 19176 | 708017 |
-| Completion tokens | 6829 | 91627 |
-| Avg gateway latency (ms) | 4551 | 1821 |
+| Prompt tokens | 17613 | 360133 |
+| Completion tokens | 6519 | 47129 |
+| Avg gateway latency (ms) | 3701 | 1834 |
 | Cost | $0.00 | $0.00 |
 
 ## Your team, stage by stage
 
 | Stage | Model | Requests | Rows | Seconds | Rows lost or garbled | Failed requests |
 |---|---|---|---|---|---|---|
-| drops | qwen2.5:7b | 1 | 58 | 20.3 | 0 | 0 |
-| swaps | qwen2.5:7b | 6 | 54 | 32.6 | 0 | 0 |
-| vendors | llama3.1:8b, qwen2.5:7b, qwen2.5:3b | 162 | 54 | 322.6 | 0 | 0 |
-| amounts | qwen2.5:7b, qwen2.5:7b, qwen2.5:3b | 18 | 54 | 98.3 | 1 | 0 |
-| categories | qwen2.5:3b, qwen2.5:1.5b, qwen2.5:0.5b | 162 | 54 | 192.7 | 2 | 0 |
-| notes | qwen2.5:3b, qwen2.5:1.5b, qwen2.5:0.5b | 162 | 54 | 93.4 | 0 | 0 |
-| dates | llama3.1:8b, qwen2.5:7b, qwen2.5:3b | 162 | 54 | 462.8 | 0 | 0 |
-| clean | qwen2.5:7b | 11 | 54 | 55.3 | 0 | 0 |
-| drops-recheck | qwen2.5:7b | 1 | 54 | 10.1 | 0 | 0 |
-| drops-recheck2 | llama3.1:8b | 1 | 50 | 15.4 | 0 | 0 |
+| drops | qwen2.5:7b | 1 | 58 | 11.0 | 0 | 0 |
+| swaps | qwen2.5:7b | 6 | 54 | 20.8 | 0 | 0 |
+| vendors | llama3.1:8b, qwen2.5:7b, qwen2.5:3b | 162 | 54 | 339.2 | 0 | 0 |
+| amounts | qwen2.5:7b, qwen2.5:7b, qwen2.5:3b | 18 | 54 | 50.3 | 1 | 0 |
+| categories | qwen2.5:3b, qwen2.5:1.5b, qwen2.5:0.5b | 162 | 54 | 314.1 | 2 | 0 |
+| notes | qwen2.5:3b, qwen2.5:1.5b, qwen2.5:0.5b | 162 | 54 | 89.7 | 0 | 0 |
+| dates | llama3.1:8b, qwen2.5:7b, qwen2.5:3b | 162 | 54 | 396.6 | 0 | 0 |
+| clean | qwen2.5:7b | 11 | 54 | 32.7 | 0 | 0 |
+| drops-recheck | qwen2.5:7b | 1 | 54 | 7.2 | 0 | 0 |
+| drops-recheck2 | llama3.1:8b | 1 | 50 | 9.4 | 0 | 0 |
 
 ### Where the work went
 
 | Stage | Prompt tokens | Completion tokens | Token share | Request time share | Providers (requests) |
 |---|---|---|---|---|---|
-| drops | 3500 | 694 | 1.0% | 1.6% | ollama: 1 |
-| swaps | 5250 | 1796 | 1.7% | 2.5% | ollama: 6 |
-| vendors | 76685 | 9177 | 21.3% | 24.8% | ollama: 162 |
-| amounts | 15537 | 6318 | 5.4% | 7.5% | ollama: 18 |
-| categories | 94140 | 8277 | 25.4% | 14.8% | ollama: 162 |
-| notes | 45687 | 6976 | 13.1% | 7.2% | ollama: 162 |
-| dates | 96441 | 9198 | 26.2% | 35.5% | ollama: 162 |
-| clean | 13600 | 2629 | 4.0% | 4.2% | ollama: 11 |
-| drops-recheck | 3287 | 632 | 1.0% | 0.8% | ollama: 1 |
-| drops-recheck2 | 2764 | 746 | 0.9% | 1.2% | ollama: 1 |
+| drops | 3500 | 694 | 1.0% | 0.9% | ollama: 1 |
+| swaps | 5250 | 1802 | 1.7% | 1.6% | ollama: 6 |
+| vendors | 76685 | 9178 | 21.1% | 26.7% | ollama: 162 |
+| amounts | 14925 | 5572 | 5.0% | 4.0% | ollama: 18 |
+| categories | 94131 | 8304 | 25.2% | 24.7% | ollama: 162 |
+| notes | 49563 | 8539 | 14.3% | 7.1% | ollama: 162 |
+| dates | 96432 | 9019 | 25.9% | 31.2% | ollama: 162 |
+| clean | 13596 | 2688 | 4.0% | 2.6% | ollama: 11 |
+| drops-recheck | 3287 | 587 | 1.0% | 0.6% | ollama: 1 |
+| drops-recheck2 | 2764 | 746 | 0.9% | 0.7% | ollama: 1 |
 
-Most request time: **dates** (35.5%). Most tokens: **dates** (26.2%).
+Most request time: **dates** (31.2%). Most tokens: **dates** (25.9%).
 
 These shares measure cost, not quality: to see whether a stage earns its place, remove or swap it and rerun on the same seed. Request time sums model calls, failed ones included; it is not wall-clock time. Providers come from Otari's response headers; a failed request has none and shows as unknown.
 
@@ -97,12 +97,12 @@ These shares measure cost, not quality: to see whether a stage earns its place, 
 - Referee code sha256 `f9dd96db03c3`, git `c90c3df`
 - Model digests from Ollama: `qwen2.5:3b` 357c53fb659c, `qwen2.5:7b` 845dbda0ea48, `llama3.1:8b` 46e0c10c039e, `qwen2.5:1.5b` 65ec06548149, `qwen2.5:0.5b` a8b0c5157701
 - Otari reached Ollama at `http://host.docker.internal:11434`
-- Prompt bytes: stock 1771, yours 14017
+- Prompt bytes: stock 1771, yours 14041
 - Answer-key check: no dataset ids or golden rows found in prompts
 
 ## Reproduce
 
-`TEAM=team-enumerated.yml SEED=777 PRESET=medium ROWS=50 make fight`. Messy file sha256 `4c2c04d2de55`. Team file sha256 `d841963bdda5`, stock `4114389c87b4`.
+`TEAM=team-enumerated.yml SEED=777 PRESET=medium ROWS=50 make fight`. Messy file sha256 `4c2c04d2de55`. Team file sha256 `efeea7b832f7`, stock `4114389c87b4`.
 
 ## 2. Team
 

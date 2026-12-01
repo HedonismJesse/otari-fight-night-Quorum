@@ -13,7 +13,7 @@ python demo/server.py --replay
 # http://localhost:8090
 ```
 
-It streams the **recorded seed-777 fight** — the real 685-call feed from
+It streams the **recorded seed-777 fight** — the real 686-call feed from
 `demo/replay/calls.jsonl`, landing on the real cleaned file
 (`demo/replay/team.clean.csv`, the 100% net-repair output). The health pills
 say `replay` so there is no confusion about what is live. Uploads are ignored
@@ -33,9 +33,12 @@ stage, model, rows, seconds. When the run lands, the result view diffs messy vs
 cleaned cell-by-cell, marks removed duplicate/junk rows, and attributes each
 repair to the stage that decided it. `download clean.csv` gives the file back.
 
-`demo/data/messy-sample.csv` is a 19-row slice of the seed-777 fight file with
-every corruption class present — duplicate pairs, a junk header row, swapped
-amount/category cells, ambiguous slash dates, mojibake, missing fields.
+`demo/presentation.csv` is a 10-row cast drawn from the real scored file —
+every corruption class in one small file: the verbatim duplicate pair, the
+fake-header junk row, the `office supplies`/`37.36` swapped row, a digits
+date, a month-name date, the ambiguous `01/07` slash date, case-mangled
+vendors and synonym categories. A full live pass over it runs ~130 model
+calls in three to five minutes — sized for a screen recording.
 
 ## API
 

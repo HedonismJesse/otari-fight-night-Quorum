@@ -1,0 +1,11 @@
+id,date,vendor,amount,category,note
+T0035,2026-06-25,Game Den,28.36,entertainment,
+T0022,01/07/2026,fresh fields,33.71,groceries,
+T0023,2026-08-24,Wellness Clinic,314.78,Healthcare,
+T0009,24 Aug 2026,Metro Transit,43.82,transportation,auto-pay
+T0011,2026-01-16,fresh fields,125.79,groceries,
+T0041,20260408,metro transit,58.15,Transport,gift
+T0013,7/13/26,Clear Vision Optics,143.83,Health,auto-pay
+T0017,2026-06-17,Cable Depot,office supplies,37.36 USD,shared with roommate
+T0013,7/13/26,Clear Vision Optics,143.83,Health,auto-pay
+,date,vendor,amount,category,note
