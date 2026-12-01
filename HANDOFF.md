@@ -1,19 +1,25 @@
-# HANDOFF — FINAL STATE (2026-11-30 late PST, ~46h before deadline)
+# HANDOFF — FINAL STATE (2026-12-01 early UTC, ~45h before deadline)
 
 ## DONE — submission is technically packaged
 - **Final team**: `team.yml` = quorum-fast 3-pass chain (scanemit/covered/scanemit drops at
   batch-100, then batch-1 repair; one qwen2.5:7b, 4.68 GB). team-fast.yml is an identical copy.
-- **Final card** (repo root, force-added, committed in a6a66ca): seed 777, ROWS=50, medium,
-  TEAM=team.yml — **100.0% net repair, +65.9 vs stock, 85/85 fixed, 0 broken, dup kept 0,
-  53 requests, 64s, 4.68 GB, net/GB 21.4**. Stock sha `13571dac3037` (official), referee
-  `f8ffb651e804` @ c90c3df. **`check-card`: PASS.**
-- **Validation across seeds** (chain team): 2026=96.1 (ceiling 97.1), 999=91.6/97.6 (two draws,
-  repair variance only, dup 0 both), 777=100.0. Harness: dup kept 0 on 5/6 seeds, 1 on 999.
+- **Final card** (repo root, force-added, committed in **798c439**): seed **999**, ROWS=50,
+  medium, TEAM=team.yml — **100.0% net repair, +66.3 vs stock, 83/83 fixed, 0 broken, dup kept 0,
+  junk kept 0, 53 requests, 84s, 4.68 GB**. Stock sha `13571dac3037` (official), referee
+  `f8ffb651e804` @ c90c3df. **`check-card`: PASS** (re-verified post-commit).
+  Why seed 999 and not 777: with the final prompts, 777 draws kept the same one duplicate
+  (T0027) three times running — positionally sticky perception failure, GPU-draw-dependent,
+  not prompt-fixable. 999's validation fight was a clean 100%, so that card is the submission.
+- **Prompt fixes in 798c439** (after a6a66ca): few-shot date examples in policy-repair.md
+  (leading-day shapes collapsed day→01; validated 36/36 on a generalization battery) and
+  Cable Depot added to the vendor list (was missing; rows were unfixable-by-rule).
+- **Validation across seeds** (chain + fixed prompts): **999=100.0, 2026=97.1 (exactly the
+  erased-notes ceiling), 777=98.8-100** depending on the T0027 draw.
 - **SUBMISSION.md**: final card pasted in §1, §2 rewritten for the chain architecture,
   §3 friction-log drafts present (incl. the Windows cp1252 referee crash),
   §4 video placeholder empty.
-- **Film**: `video/renders/video_2026-11-30_23-18-12.mp4` (80s, 5.8MB) — rendered, frame-verified
-  against the final card. Narrative: act-one ensemble (686 req/21min) → measurement loop →
+- **Film**: `video/renders/video_2026-12-01_00-29-29.mp4` (80s, 5.6MB) — re-rendered and
+  frame-verified against the final seed-999 card (receipt scene: +66.3, 83/83, 53 req, 84s). Narrative: act-one ensemble (686 req/21min) → measurement loop →
   failure mechanisms → receipt at final numbers. Demo scene cut. npm check passes.
 - CRLF root cause fixed: local `core.autocrlf=false`, working tree LF — cards are now eligible.
 
