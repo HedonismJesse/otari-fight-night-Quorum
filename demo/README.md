@@ -1,7 +1,7 @@
-# enumerated-decision — service demo
+# quorum — service demo
 
 A small web front for the real cleaning pipeline. Nothing is simulated: uploads
-run through `team-enumerated.yml`, its prompts, the Otari gateway and local
+run through `team-quorum.yml`, its prompts, the Otari gateway and local
 Ollama — the same path as `make clean`.
 
 ## Poke it without the stack (replay mode)

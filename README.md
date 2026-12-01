@@ -1,6 +1,6 @@
 # Otari Fight Night
 
-> ## This fork — `enumerated-decision`
+> ## This fork — `quorum`
 >
 > **100.0% net repair on the scored run** — 85/85 problems fixed, 0 clean cells
 > broken, 0 duplicates kept, cells-exactly-right 100.0%. **+57.6 points** over
@@ -11,7 +11,7 @@
 > column is a vote of small local models choosing from enumerated candidates;
 > shape experts (a de-swap stage, a family-mixed date ballot) own the
 > adversarial classes; a 7b repair pass and two whole-file drop passes handle
-> the rest. [`team-enumerated.yml`](team-enumerated.yml) is the whole config;
+> the rest. [`team-quorum.yml`](team-quorum.yml) is the whole config;
 > [`prompts/`](prompts/) are the whole prompts.
 >
 > - **How it works:** [`HOW.md`](HOW.md) — every stage, every mechanism, and the

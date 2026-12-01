@@ -1,4 +1,4 @@
-name: enumerated-decision
+name: quorum
 stages:
   # Whole-file pass before the ballots: emit id-only objects and flag the
   # second copy of every repeated id (and empty ids) so _apply_drops removes

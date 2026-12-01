@@ -1,4 +1,4 @@
-# How enumerated-decision cleans a messy file
+# How quorum cleans a messy file
 
 The short version: this team does not ask a model to rewrite rows. It asks
 models to *vote* on what each cell should be, from a list of the only
@@ -6,7 +6,7 @@ answers that can be legal. Five small local models, ten stages, every
 cell decided by a real ballot. The fight card for seed 777 / 50 rows:
 **100.0% net repair, 85 of 85 problems fixed, 0 clean cells broken.**
 
-Everything below is in the repo and rerunnable. `team-enumerated.yml` is
+Everything below is in the repo and rerunnable. `team-quorum.yml` is
 the wiring diagram and carries the reasoning in comments; `prompts/` has
 the exact text every model sees; `tools/` has the reproduction harnesses
 each fix was tested against before it earned a seat.

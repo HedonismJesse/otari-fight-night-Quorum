@@ -1,4 +1,4 @@
-"""enumerated-decision service: a small web front for the real cleaning pipeline.
+"""quorum service: a small web front for the real cleaning pipeline.
 
 Run from the repo root:  uv run python demo/server.py
 Serves http://localhost:8090 — upload a CSV, watch the team's stages decide it
@@ -60,7 +60,7 @@ def _settings():
 
 def _health() -> dict:
     if REPLAY:
-        return {"team": "team-enumerated.yml", "otari": "replay",
+        return {"team": "team-quorum.yml", "otari": "replay",
                 "ollama": "replay"}
     s = _settings()
     state = {"team": str(s.team_path), "otari": "down", "ollama": "unknown"}
@@ -210,7 +210,7 @@ def _run_replay(run_id: str) -> None:
             run["calls"].append(c)
             run["calls_done"] = len(run["calls"])
             time.sleep(0.09)  # ~60s of feed for 685 calls
-        team = load_team(ROOT / "team-enumerated.yml")
+        team = load_team(ROOT / "team-quorum.yml")
         diffs, dropped = _diff_result(rows, cleaned, columns, _stage_owners(team))
         run["seconds"] = round(sum(c["seconds"] for c in calls), 1)
         out_path = DATA / f"{run_id}.clean.csv"
@@ -304,5 +304,5 @@ if __name__ == "__main__":
     REPLAY = "--replay" in sys.argv
     port = 8090
     mode = "replay of recorded fight" if REPLAY else "live pipeline"
-    print(f"enumerated-decision service on http://localhost:{port} [{mode}]")
+    print(f"quorum service on http://localhost:{port} [{mode}]")
     ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
