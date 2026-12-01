@@ -5,6 +5,7 @@ Keep every word and every punctuation mark inside the note exactly as they are. 
 - remove spaces or tabs at the start or end; collapse double spaces to one. Spaces around words get trimmed, the words themselves are never removed - "  receipt attached" becomes "receipt attached"
 - never insert newlines, dashes, or any character that is not already in the note
 - if the note is empty, keep it empty - do not write anything into it
+- if the note is not empty, never make it empty - a non-empty note always has a non-empty answer
 - if unsure, copy the cell unchanged
 
 Reply with only the JSON array.

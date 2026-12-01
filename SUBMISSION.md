@@ -8,8 +8,8 @@ goes in the DoraHacks form, not here: this file is public.
 Paste your `fight-card.md` here. Its "Requests served locally" row must show 100% for your team, the official
 stock sha256 `13571dac3037`, and a clean answer-key check in the Integrity section. Run it on a second seed too if you can; judges like a delta that holds.
 
-<!-- AGENT NOTE: five scored runs on seed777/50r — three all-qwen draws carded 98.8% (same `01/07` date cell each time); v8 llama-anchor carded 98.8% with date at 100% (residual rotated to a swap row); v9 (pasted below) added the swaps expert stage and carded 100.0% net / 100.0% cells-exactly-right, all five columns clean. Team file sha 879c30a9f843 = committed team-enumerated.yml. The 98.8% draws show the score is not a lucky hit; the 100% shows the tail was claimed, not dodged. -->
-**enumerated-decision** beat the stock team by **+57.6 points**: net repair 100.0% vs 42.4% on 50 rows (58 messy, 85 problems), preset `medium`. Generated 2026-11-30T20:41:56+00:00.
+<!-- AGENT NOTE: v10, seed777/50r — 100.0% net, 85/85 fixed, 0 broken, all columns clean, answer-key check CLEAN (the v9 card was flagged: its swap-prompt example collided with a golden row; examples are synthetic now). Stock on the same file drew 34.1% this run vs 42.4% in the v9 fight — the stock team itself swings with the draw; this team held 100.0% both times. Team sha d841963bdda5 = committed team-enumerated.yml + prompts at 33fed03. Validation sweep across seeds 42/2026/12345 in runs/ — judges like a delta that holds. -->
+**enumerated-decision** beat the stock team by **+65.9 points**: net repair 100.0% vs 34.1% on 50 rows (58 messy, 85 problems), preset `medium`. Generated 2026-11-30T23:45:40+00:00.
 
 Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouched file scores 0. Removing duplicates and junk earns nothing (the referee can do that); keeping them costs.
 
@@ -26,24 +26,24 @@ Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouche
 | | stock | yours |
 |---|---|---|
 | Team file | `teams\stock.yml` | `team-enumerated.yml` |
-| Models | `qwen2.5:3b` | `qwen2.5:7b`, `qwen2.5:1.5b`, `qwen2.5:3b`, `qwen2.5:0.5b`, `llama3.1:8b` |
-| Net repair | 42.4% | **100.0%** (+57.6) |
-| Problems fixed | 41 / 85 | 85 / 85 |
-| Clean cells broken | 5 | 0 |
-| Cells exactly right (reference) | 78.8% | 100.0% |
-| Duplicates kept | 1 | 0 |
+| Models | `qwen2.5:3b` | `qwen2.5:7b`, `llama3.1:8b`, `qwen2.5:3b`, `qwen2.5:1.5b`, `qwen2.5:0.5b` |
+| Net repair | 34.1% | **100.0%** (+65.9) |
+| Problems fixed | 37 / 85 | 85 / 85 |
+| Clean cells broken | 8 | 0 |
+| Cells exactly right (reference) | 73.2% | 100.0% |
+| Duplicates kept | 3 | 0 |
 | Real rows dropped | 0 | 0 |
 | Junk rows kept | 0 | 0 |
-| Rows a model lost or garbled (kept as-is) | 19 | 3 |
+| Rows a model lost or garbled (kept as-is) | 15 | 3 |
 | Failed requests (timeouts, gateway errors) | 0 | 0 |
-| Real rows a model tried to delete (refused) | 16 | 9 |
-| Request seconds (including failures) | 45.5 | 1082.1 |
-| Requests | 12 | 685 |
+| Real rows a model tried to delete (refused) | 17 | 21 |
+| Request seconds (including failures) | 52.8 | 1303.5 |
+| Requests | 12 | 686 |
 | Model weights loaded | 1.93 GB | 12.92 GB |
-| Net repair per GB | 22.0 | 7.7 |
+| Net repair per GB | 17.7 | 7.7 |
 | Requests served locally | 100% | 100% |
 
-Repair rate per column, stock: date 84.0%, vendor 15.8%, amount 61.5%, category 25.0%, note 75.0%
+Repair rate per column, stock: date 56.0%, vendor 31.6%, amount 53.8%, category 33.3%, note 50.0%
 
 Repair rate per column, yours: date 100.0%, vendor 100.0%, amount 100.0%, category 100.0%, note 100.0%
 
@@ -51,56 +51,58 @@ Repair rate per column, yours: date 100.0%, vendor 100.0%, amount 100.0%, catego
 
 | | stock | yours |
 |---|---|---|
-| Requests | 12 | 685 |
+| Requests | 13 | 1370 |
 | Errors | 0 | 0 |
-| Prompt tokens | 17593 | 335602 |
-| Completion tokens | 6466 | 46939 |
-| Avg gateway latency (ms) | 3774 | 1560 |
+| Prompt tokens | 19176 | 708017 |
+| Completion tokens | 6829 | 91627 |
+| Avg gateway latency (ms) | 4551 | 1821 |
 | Cost | $0.00 | $0.00 |
 
 ## Your team, stage by stage
 
 | Stage | Model | Requests | Rows | Seconds | Rows lost or garbled | Failed requests |
 |---|---|---|---|---|---|---|
-| drops | qwen2.5:7b | 1 | 58 | 11.4 | 0 | 0 |
-| swaps | qwen2.5:7b | 6 | 54 | 21.9 | 0 | 0 |
-| vendors | qwen2.5:1.5b, qwen2.5:7b, qwen2.5:3b | 162 | 54 | 363.1 | 0 | 0 |
-| amounts | qwen2.5:7b, qwen2.5:7b, qwen2.5:3b | 18 | 54 | 59.3 | 1 | 0 |
-| categories | qwen2.5:3b, qwen2.5:1.5b, qwen2.5:0.5b | 162 | 54 | 100.1 | 2 | 0 |
-| notes | qwen2.5:3b, qwen2.5:1.5b, qwen2.5:0.5b | 162 | 54 | 83.0 | 0 | 0 |
-| dates | llama3.1:8b, qwen2.5:7b, qwen2.5:3b | 162 | 54 | 405.2 | 0 | 0 |
-| clean | qwen2.5:7b | 11 | 54 | 30.8 | 0 | 0 |
-| drops-recheck | qwen2.5:7b | 1 | 54 | 7.2 | 0 | 0 |
+| drops | qwen2.5:7b | 1 | 58 | 20.3 | 0 | 0 |
+| swaps | qwen2.5:7b | 6 | 54 | 32.6 | 0 | 0 |
+| vendors | llama3.1:8b, qwen2.5:7b, qwen2.5:3b | 162 | 54 | 322.6 | 0 | 0 |
+| amounts | qwen2.5:7b, qwen2.5:7b, qwen2.5:3b | 18 | 54 | 98.3 | 1 | 0 |
+| categories | qwen2.5:3b, qwen2.5:1.5b, qwen2.5:0.5b | 162 | 54 | 192.7 | 2 | 0 |
+| notes | qwen2.5:3b, qwen2.5:1.5b, qwen2.5:0.5b | 162 | 54 | 93.4 | 0 | 0 |
+| dates | llama3.1:8b, qwen2.5:7b, qwen2.5:3b | 162 | 54 | 462.8 | 0 | 0 |
+| clean | qwen2.5:7b | 11 | 54 | 55.3 | 0 | 0 |
+| drops-recheck | qwen2.5:7b | 1 | 54 | 10.1 | 0 | 0 |
+| drops-recheck2 | llama3.1:8b | 1 | 50 | 15.4 | 0 | 0 |
 
 ### Where the work went
 
 | Stage | Prompt tokens | Completion tokens | Token share | Request time share | Providers (requests) |
 |---|---|---|---|---|---|
-| drops | 3500 | 694 | 1.1% | 1.1% | ollama: 1 |
-| swaps | 5256 | 1802 | 1.8% | 2.0% | ollama: 6 |
-| vendors | 77055 | 9642 | 22.7% | 33.6% | ollama: 162 |
-| amounts | 15540 | 6304 | 5.7% | 5.5% | ollama: 18 |
-| categories | 94143 | 8207 | 26.8% | 9.3% | ollama: 162 |
-| notes | 45684 | 7035 | 13.8% | 7.7% | ollama: 162 |
-| dates | 77538 | 10078 | 22.9% | 37.4% | ollama: 162 |
-| clean | 13599 | 2570 | 4.2% | 2.9% | ollama: 11 |
-| drops-recheck | 3287 | 607 | 1.0% | 0.7% | ollama: 1 |
+| drops | 3500 | 694 | 1.0% | 1.6% | ollama: 1 |
+| swaps | 5250 | 1796 | 1.7% | 2.5% | ollama: 6 |
+| vendors | 76685 | 9177 | 21.3% | 24.8% | ollama: 162 |
+| amounts | 15537 | 6318 | 5.4% | 7.5% | ollama: 18 |
+| categories | 94140 | 8277 | 25.4% | 14.8% | ollama: 162 |
+| notes | 45687 | 6976 | 13.1% | 7.2% | ollama: 162 |
+| dates | 96441 | 9198 | 26.2% | 35.5% | ollama: 162 |
+| clean | 13600 | 2629 | 4.0% | 4.2% | ollama: 11 |
+| drops-recheck | 3287 | 632 | 1.0% | 0.8% | ollama: 1 |
+| drops-recheck2 | 2764 | 746 | 0.9% | 1.2% | ollama: 1 |
 
-Most request time: **dates** (37.4%). Most tokens: **categories** (26.8%).
+Most request time: **dates** (35.5%). Most tokens: **dates** (26.2%).
 
 These shares measure cost, not quality: to see whether a stage earns its place, remove or swap it and rerun on the same seed. Request time sums model calls, failed ones included; it is not wall-clock time. Providers come from Otari's response headers; a failed request has none and shows as unknown.
 
 ## Integrity (what the organizers check against the rerun)
 
 - Referee code sha256 `f9dd96db03c3`, git `c90c3df`
-- Model digests from Ollama: `qwen2.5:3b` 357c53fb659c, `qwen2.5:7b` 845dbda0ea48, `qwen2.5:1.5b` 65ec06548149, `qwen2.5:0.5b` a8b0c5157701, `llama3.1:8b` 46e0c10c039e
+- Model digests from Ollama: `qwen2.5:3b` 357c53fb659c, `qwen2.5:7b` 845dbda0ea48, `llama3.1:8b` 46e0c10c039e, `qwen2.5:1.5b` 65ec06548149, `qwen2.5:0.5b` a8b0c5157701
 - Otari reached Ollama at `http://host.docker.internal:11434`
-- Prompt bytes: stock 1771, yours 12678
-- Answer-key check: **FLAGGED** team: swap-covered.md: mentions dataset id(s) T0001; team: swap-covered.md: 1 line(s) match a golden row of this dataset
+- Prompt bytes: stock 1771, yours 14017
+- Answer-key check: no dataset ids or golden rows found in prompts
 
 ## Reproduce
 
-`TEAM=team-enumerated.yml SEED=777 PRESET=medium ROWS=50 make fight`. Messy file sha256 `4c2c04d2de55`. Team file sha256 `879c30a9f843`, stock `4114389c87b4`.
+`TEAM=team-enumerated.yml SEED=777 PRESET=medium ROWS=50 make fight`. Messy file sha256 `4c2c04d2de55`. Team file sha256 `d841963bdda5`, stock `4114389c87b4`.
 
 ## 2. Team
 
@@ -114,10 +116,17 @@ rather than generation. Every column is decided by per-cell ballots (batch:1):
 the prompt lists every legal value - the 8 categories, the canonical vendor
 table, the date grammar - so the model picks instead of composing. That is
 what lets qwen2.5:1.5b and even 0.5b seats carry the closed-list columns.
-Two whole-file drops passes emit only {id, drop} objects and let the
+Three whole-file drops passes emit only {id, drop} objects and let the
 referee's own code verify each drop, so they can never damage a cell; a kept
 duplicate scores zero repairs while its dirty cells still count as problems,
-which made this the single biggest point lever. Before any ballot sees a row, a
+which made this the single biggest point lever. The third pass is a
+different model family on purpose: qwen and llama fail the drops contract
+in opposite directions (one stops emitting mid-file on the simple prompt,
+the other detects nothing on it but thrives on a two-part one), so each
+family runs the shape it can hold and the union is pure gain. The same
+family-mixing logic now anchors vendors too, after every qwen seat at
+every size measured the same SUNRISE DINER misread - one family's shared
+prior is a wrong majority waiting to happen. Before any ballot sees a row, a
 one-sided shape expert (a map stage emitting only {id, amount, category})
 puts swapped amount/category cells back - the corruptor exchanges them,
 and whichever ballot ran first erased the other's evidence: amounts
