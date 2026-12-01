@@ -1,0 +1,14 @@
+```json
+[
+    {"id": "", "date": "", "vendor": "", "amount": "", "category": "", "note": ""}, 
+    {"id": "T0013", "date": "2026-10-04", "vendor": "Greenleaf Pharmacy", "amount": "118.40", "category": "health", "note": "auto-pay"}, 
+    {"id": "T0034", "date": "2026-01-07", "vendor": "Oak Street Property", "amount": "2192.65", "category": "rent", "note": ""}, 
+    {"id": "T0006", "date": "2026-12-24", "vendor": "Print Hub", "amount": "31.15", "category": "office", "note": "paid by card"}, 
+    {"id": "T0030", "date": "2026-10-25", "vendor": "Desk Depot", "amount": "76.14", "category": "office supplies", "note": "reimbursable"}, 
+    {"id": "drop": true}, 
+    {"id": "T0008", "date": "2026-07-26", "vendor": "Fiber Net", "amount": "225.52", "category": "utilities", "note": "shared with roommate"}, 
+    {"id": "drop": true}, 
+    {"id": "T0018", "date": "2026-05-15", "vendor": "Blue Fork Bistro", "amount": "119.16", "category": "eating out", "note": "paid by card"}, 
+    {"id": "T0023", "date": "2026-01-24", "vendor": "Print Hub", "amount": "63.69", "category": "office supplies", "note": "receipt attached"}
+]
+```

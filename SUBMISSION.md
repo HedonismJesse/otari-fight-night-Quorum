@@ -8,6 +8,13 @@ goes in the DoraHacks form, not here: this file is public.
 Paste your `fight-card.md` here. Its "Requests served locally" row must show 100% for your team, the official
 stock sha256 `13571dac3037`, and a clean answer-key check in the Integrity section. Run it on a second seed too if you can; judges like a delta that holds.
 
+<!-- OPERATIONAL (from Mozilla Discord, Marcus 2026-11-30):
+1. FINAL SUBMISSION requires: git add -f fight-card.json fight-card.md from the FINAL run,
+   kept at REPO ROOT with those exact names (gitignored normally — the -f is required).
+   Then paste the .md into this file (done below for the current card).
+2. Template repos are fine — no fork history needed, no penalty.
+3. Top entries rerun on a 16 GB machine — total model weights must fit with headroom.
+-->
 <!-- AGENT NOTE: quorum, seed777/50r, DECONTAMINATED config (41.90 attractor scrubbed) — 100.0% net, 0 broken, all columns 100%, answer-key CLEAN. Fifth consecutive 100% on this seed; stock drew 42.4/34.1/29.4/43.5/43.5 on the SAME file. This card supersedes the pre-scrub one. -->
 **quorum** beat the stock team by **+56.5 points**: net repair 100.0% vs 43.5% on 50 rows (58 messy, 85 problems), preset `medium`. Generated 2026-12-01T02:32:07+00:00.
 

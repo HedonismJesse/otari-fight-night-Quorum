@@ -66,10 +66,12 @@ Repair: if the text is wrapped in curly quotes, remove one layer of them first; 
 
 # junk rows and duplicates
 
-- A row whose id is empty is junk: answer it with "drop": true and nothing else.
-- Rows that share one id are copies of one record. Keep the single best copy — prefer one whose vendor matches the canonical list without any correction — and answer every other copy with "drop": true. Never drop the last remaining copy of an id.
-- Never mark any other row for dropping.
+- A row whose id is empty is junk: it must be dropped.
+- Rows that share one id are copies of one record. Keep the single best copy — prefer one whose vendor matches the canonical list without any correction — and drop every other copy. Never drop the last remaining copy of an id.
+- Never drop any other row.
 
 # output
 
-Return every input row exactly once, as a JSON object with all six keys in order, every value a string. Rows you marked for dropping still appear, carrying their id and "drop": true. Any cell no rule touched is copied byte-for-byte.
+Every row has exactly one shape, always: a JSON object with the keys id, date, vendor, amount, category, note — and for a row you drop, one extra key "drop" with the value "true". There is no other shape. A dropped row keeps all six normal keys filled like any other row; the "drop" key is simply added.
+
+Return every input row exactly once, in input order — never more rows, never fewer, never skip one. Every value a string. Any cell no rule touched is copied byte-for-byte. Output the JSON array only, compact, no commentary.

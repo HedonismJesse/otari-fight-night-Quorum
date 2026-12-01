@@ -1,0 +1,82 @@
+[
+ {
+  "id": "T0016",
+  "date": "February 18, 2026",
+  "vendor": "Sunrise Diner",
+  "amount": "41.71",
+  "category": "dining",
+  "note": "“receipt attached”"
+ },
+ {
+  "id": "T0022",
+  "date": "2026-05-12",
+  "vendor": "Desk Depot",
+  "amount": "USD 4.70",
+  "category": "office",
+  "note": "“shared with roommate”"
+ },
+ {
+  "id": "T0027",
+  "date": "2026-05-17",
+  "vendor": "Clear Vision Optics",
+  "amount": "294.46",
+  "category": "medical",
+  "note": ""
+ },
+ {
+  "id": "T0033",
+  "date": "2026-02-23",
+  "vendor": "taco lane",
+  "amount": "90.83",
+  "category": "dining",
+  "note": "receipt attached"
+ },
+ {
+  "id": "T0032",
+  "date": "2026-01-13",
+  "vendor": "Rapid Rail",
+  "amount": "35.78",
+  "category": "transportation   ",
+  "note": "gift"
+ },
+ {
+  "id": "T0001",
+  "date": "2026-10-19",
+  "vendor": "sunrise diner",
+  "amount": "61.11",
+  "category": "Food & Dining",
+  "note": "shared with roommate"
+ },
+ {
+  "id": "T0030",
+  "date": "2026-10-25",
+  "vendor": "\tDesk eDpot",
+  "amount": "76.14 USD",
+  "category": "Supplies",
+  "note": "reimbursable"
+ },
+ {
+  "id": "T0014",
+  "date": "2026-08-02",
+  "vendor": "Oak Street Property",
+  "amount": "2060.390",
+  "category": "housing",
+  "note": "paid by card"
+ },
+ {
+  "id": "T0043",
+  "date": "2026-06-04",
+  "vendor": "Oak Stree tProperty",
+  "amount": "$ 1326.37",
+  "category": "housing",
+  "note": "reimbursable"
+ },
+ {
+  "id": "T0010",
+  "date": "2026-04-08",
+  "vendor": "Metro Transit",
+  "amount": "64.06",
+  "category": "transport",
+  "note": "“monthly”"
+ }
+]

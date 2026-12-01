@@ -80,10 +80,10 @@ def apply_drops(rows: list[dict]) -> list[dict]:
     return kept
 
 
-def run_policy(prompt: str, model: str, rows: list[dict], batch: int) -> tuple[list[dict], dict]:
+def run_policy(prompt: str, model: str, rows: list[dict], batch: int, rawdir: str | None = None) -> tuple[list[dict], dict]:
     """One map-style pass: batches, production user message, production merge."""
     out: list[dict] = []
-    stats = {"requests": 0, "seconds": 0.0, "unparsed_rows": 0}
+    stats = {"requests": 0, "seconds": 0.0, "unparsed_rows": 0, "rawdir": rawdir}
     for i in range(0, len(rows), batch):
         part = [dict(r) for r in rows[i : i + batch]]
         user = USER_TEMPLATE.format(rows=json.dumps(part, ensure_ascii=False), extra=MAP_EXTRA)
@@ -101,6 +101,12 @@ def run_policy(prompt: str, model: str, rows: list[dict], batch: int) -> tuple[l
         parsed = parse_rows(text)
         merged, applied = _merge(part, parsed)
         stats["unparsed_rows"] += applied.count(False)
+        if stats.get("rawdir"):
+            from pathlib import Path as _P
+            rd = _P(stats["rawdir"]); rd.mkdir(exist_ok=True)
+            (rd / f"{model.replace(':','_')}_b{i//batch}.txt").write_text(text or "", encoding="utf-8")
+            (rd / f"{model.replace(':','_')}_b{i//batch}.in.json").write_text(
+                json.dumps(part, ensure_ascii=False, indent=1), encoding="utf-8")
         out.extend(merged)
     return apply_drops(out), stats
 
@@ -146,6 +152,7 @@ def main() -> None:
     ap.add_argument("--rows", type=int, default=50)
     ap.add_argument("--preset", default="medium")
     ap.add_argument("--fails", type=int, default=6, help="max failing cells to print per column")
+    ap.add_argument("--rawdir", default=None, help="capture raw model outputs per batch here")
     args = ap.parse_args()
 
     prompt = Path(args.prompt).read_text(encoding="utf-8")
@@ -154,7 +161,7 @@ def main() -> None:
         print(f"seed {seed}: {len(golden)} golden, {len(messy)} messy rows")
         for model in args.models.split(","):
             model = model.strip()
-            cleaned, stats = run_policy(prompt, model, messy, args.batch)
+            cleaned, stats = run_policy(prompt, model, messy, args.batch, args.rawdir)
             g = grade(golden, messy, cleaned)
             print(
                 f"  {model}: net {g.repair_pct}%  fixed {g.fixed}/{g.problems}  broken {g.broken}  "

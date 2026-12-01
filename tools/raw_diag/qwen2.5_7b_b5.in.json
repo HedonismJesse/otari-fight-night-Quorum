@@ -1,0 +1,82 @@
+[
+ {
+  "id": "",
+  "date": "",
+  "vendor": "",
+  "amount": "",
+  "category": "",
+  "note": ""
+ },
+ {
+  "id": "T0013",
+  "date": "2026-10-04",
+  "vendor": "Greenleaf Pharmacy",
+  "amount": "118.40",
+  "category": "medical",
+  "note": "auto-pay"
+ },
+ {
+  "id": "T0034",
+  "date": "2026.01.07",
+  "vendor": "Oak Street Property",
+  "amount": "2192.65",
+  "category": "rent",
+  "note": ""
+ },
+ {
+  "id": "T0006",
+  "date": "24 Dec 2026",
+  "vendor": "Print Hub",
+  "amount": "31.150",
+  "category": "office",
+  "note": "  paid by card"
+ },
+ {
+  "id": "T0030",
+  "date": "2026-10-25",
+  "vendor": "\tDesk Depot",
+  "amount": "76.14 USD",
+  "category": "Supplies",
+  "note": "reimbursable"
+ },
+ {
+  "id": "T0002",
+  "date": "2026-11-27",
+  "vendor": "tACO lANE",
+  "amount": "23.0",
+  "category": "eating out",
+  "note": "gift"
+ },
+ {
+  "id": "T0042",
+  "date": "18 May 2026",
+  "vendor": "Sunrise Diner",
+  "amount": "$6.46",
+  "category": "Food & Dining",
+  "note": "gift"
+ },
+ {
+  "id": "T0008",
+  "date": "26/7/2026",
+  "vendor": "fiber net",
+  "amount": "$225.52",
+  "category": "bills",
+  "note": "shared with roommate"
+ },
+ {
+  "id": "T0018",
+  "date": "2026-05-15",
+  "vendor": "Blue Fork Bistro   ",
+  "amount": "119.16",
+  "category": "Food & Dining",
+  "note": "paid by card"
+ },
+ {
+  "id": "T0023",
+  "date": "2026-01-24",
+  "vendor": "Print Hub",
+  "amount": "63.69",
+  "category": "Office",
+  "note": "receipt attached"
+ }
+]

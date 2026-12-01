@@ -1,0 +1,12 @@
+[
+    {"id": "T0029", "date": "2026-01-13", "vendor": "Vinyl Vault", "amount": "24.35", "category": "entertainment", "note": "reimbursable"},
+    {"id": "T0045", "date": "2026-03-24", "vendor": "Taco Lane", "amount": "39.59", "category": "dining", "note": "gift"},
+    {"id": "T0017", "date": "2026-03-15", "vendor": "Greenleaf Pharmacy", "amount": "205.87", "category": "health", "note": "reimbursable"},
+    {"id": "T0048", "date": "2026-04-23", "vendor": "Whole Harvest Market", "amount": "44.26", "category": "groceries", "note": "reimbursable"},
+    {"id": "T0021", "date": "2026-12-20", "vendor": "Vinyl Vault", "amount": "55.65", "category": "entertainment", "note": "monthly"},
+    {"id": "T0004", "date": "2026-02-09", "vendor": "Greenleaf Pharmacy", "amount": "385.00", "category": "health", "note": "auto-pay"},
+    {"id": "T0031", "date": "2026-03-02", "vendor": "Clear Vision Optics", "amount": "272.97", "category": "health", "note": "receipt attached"},
+    {"id": "T0049", "date": "2026-04-04", "vendor": "Riverside Lofts", "amount": "1551.00", "category": "rent", "note": ""},
+    {"drop": true},
+    {"id": "T0046", "date": "2026-06-20", "vendor": "City Cab Co", "amount": "40.27", "category": "transport", "note": ""}
+]
