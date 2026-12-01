@@ -130,3 +130,25 @@ real drops-stage execution, otari gateway behavior, true request timing
 ~52 requests, ~160s wall vs quorum 686/1238s — 8x faster, 2.75x lighter (4.7 vs 12.9GB)
 vs stock: 43.7s — stock faster but 43% accuracy; per-GB parity-ish (21.3 vs 22.5) but double+ accuracy
 optional refinement untested: batch-2/3 middle point, or small-model narrow passes
+
+
+## 2026-12-01 late — REAL FIGHT multi-seed validation (quorum-fast, batch-1 repair)
+
+- seed777: 100.0% (85/85, 0 broken, 52req, 61s) — ceiling 100 — AT CEILING
+- seed999: 96.4% (0 broken; 2 date day-slips 26->08, 20->04 — batch-1 executor noise, SELF-SEALING: output is canonical form so no verify pass can ever catch it; only redundancy/ECC can)
+- seed2026: 82.4% (84/102, 0 broken, 57req, 64s) — ceiling 97.1 — DUP KEPT 5 is the dominant failure
+
+### NEW FRONTIER: the drops stage is now the weakest link
+- drops is whole-file batch-100 — dup detection itself is attention-limited at wide batch
+- drops-recheck is SAME model+prompt+temp0.1 = deterministic repetition, catches NOTHING the first pass missed (proven by seed2026)
+- incumbent design wisdom: drops-recheck2 used llama3.1:8b — 'different eyes' decorrelate
+- options: (a) add diverse-eyes drops pass (+4.9GB weight cost) (b) strengthen drops prompt (c) harness-measure drops reliability per seed first
+- NOTE: dup detection NEEDS whole-file scope (dups share id, non-adjacent) — batch descent does not apply the same way
+
+### film v2 edits this session (unverified visually — needs check+snapshot+render next session)
+- card.html: fast-team money shot (52req/61s/4.68GB, +70.6) + endcard quorum-fast
+- miss.html: failure-mechanisms scene (contamination forensics T0015/T0009, vendor collapse, oscillation)
+- counter.html: subtitle -> 'one deterministic repair policy'
+- pipeline.html: UNCHANGED deliberately — it is act 1 (the ensemble everyone builds)
+- demo.html, index.html: not yet reviewed for stale ensemble copy — CHECK NEXT SESSION
+- FILM_V2_SCRIPT.md has the full narrative + voiceover
