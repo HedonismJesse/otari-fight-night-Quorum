@@ -1,0 +1,4 @@
+[
+    {"id": "T0012", "drop": true},
+    {"id": "T0045", "drop": true}
+]

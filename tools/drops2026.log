@@ -1,0 +1,2 @@
+seed 2026: 50 golden, 59 messy rows
+  drops qwen2.5:7b: dup kept 2  junk kept 0  real rows lost 0  [1 req, 16s, 12 unparsed]

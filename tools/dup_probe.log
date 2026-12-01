@@ -1,0 +1,17 @@
+dup-distance probe, 30-row files, 3 variants each:
+    d=1 v0: HIT (30 objs out of 31)
+    d=1 v1: HIT (30 objs out of 31)
+    d=1 v2: HIT (30 objs out of 31)
+  distance 1: 3/3 detected
+    d=5 v0: HIT (30 objs out of 31)
+    d=5 v1: ID-MISSING (29 objs out of 31)
+    d=5 v2: HIT (30 objs out of 31)
+  distance 5: 2/3 detected
+    d=12 v0: HIT (31 objs out of 31)
+    d=12 v1: HIT (30 objs out of 31)
+    d=12 v2: HIT (30 objs out of 31)
+  distance 12: 3/3 detected
+    d=25 v0: HIT (29 objs out of 31)
+    d=25 v1: ID-MISSING (30 objs out of 31)
+    d=25 v2: HIT (30 objs out of 31)
+  distance 25: 2/3 detected

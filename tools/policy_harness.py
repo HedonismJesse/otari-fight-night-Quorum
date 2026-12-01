@@ -155,6 +155,7 @@ def main() -> None:
     ap.add_argument("--rawdir", default=None, help="capture raw model outputs per batch here")
     ap.add_argument("--preclean", action="store_true", help="strip junk+dedupe first (production post-drops flow)")
     ap.add_argument("--chain", default=None, help="comma-separated prompts to run in sequence")
+    ap.add_argument("--drops", action="store_true", help="measure drops-stage reliability instead of repair")
     args = ap.parse_args()
 
     prompt = Path(args.prompt).read_text(encoding="utf-8")
@@ -180,6 +181,22 @@ def main() -> None:
             messy = cleaned_rows
         if args.chain:
             prompts = [Path(x.strip()).read_text(encoding="utf-8") for x in args.chain.split(",")]
+        if args.drops:
+            prompt_text = Path(args.prompt).read_text(encoding="utf-8")
+            for model in args.models.split(","):
+                out, st = run_policy(prompt_text, model, messy, 100, args.rawdir)
+                cleaned = apply_drops(out)
+                from collections import Counter
+                ids = [str(r.get("id", "")).strip() for r in cleaned]
+                counts = Counter(x for x in ids if x)
+                dup_kept = sum(c - 1 for c in counts.values() if c > 1)
+                junk_kept = sum(1 for x in ids if not x)
+                gids = {str(r["id"]) for r in golden}
+                lost = sum(1 for r in cleaned if str(r.get("id","")).strip() in gids) 
+                present = {str(r.get("id","")).strip() for r in cleaned}
+                missing_real = len(gids - present)
+                print(f"  drops {model}: dup kept {dup_kept}  junk kept {junk_kept}  real rows lost {missing_real}  [{st['requests']} req, {st['seconds']:.0f}s, {st['unparsed_rows']} unparsed]")
+            continue
         for model in args.models.split(","):
             model = model.strip()
             if args.chain:

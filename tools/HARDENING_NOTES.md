@@ -152,3 +152,36 @@ optional refinement untested: batch-2/3 middle point, or small-model narrow pass
 - pipeline.html: UNCHANGED deliberately — it is act 1 (the ensemble everyone builds)
 - demo.html, index.html: not yet reviewed for stale ensemble copy — CHECK NEXT SESSION
 - FILM_V2_SCRIPT.md has the full narrative + voiceover
+
+
+## 2026-12-01 late2 — drops frontier: mechanism NAMED via controlled probes
+
+### the instrument works: drops probe (tools/policy_harness.py --drops) measures whole-file dedupe in ~10s/seed vs 4min/fight
+baseline qwen7b drops-covered (dense per-row emission): dup kept 1-4 EVERY seed — even seeds that
+scored 100% in real fights (later passes silently absorbed it). seed2026 worst: 4-5 + 13 unparsed.
+
+### controlled distance probe (tools/dup_probe.py) — MECHANISM RESULT:
+NO distance gradient (d=1: 3/3, d=5: 2/3, d=12: 3/3, d=25: 2/3). misses are ID-MISSING:
+rows absent from output entirely (30 objs emitted of 31). scan is NOT the bottleneck in dense mode —
+OUTPUT COMPLETENESS is. long repetitive generation loses row tracking.
+
+### sparse inversion experiment FAILED but informatively (prompts/drops-sparse.md):
+emit-only-drops output is short and clean but dup kept rose to 4-7 — scan-at-scale fails without
+the positional scaffold of dense emission. dense output IS the scan trace.
+SYNTHESIS hypothesis for next iteration: scan-then-emit — prompt asks model to first write repeated
+ids as plain text analysis, THEN the JSON array (parse_rows takes the last array, prose is tolerated).
+the scan becomes explicit computation before emission; dense scaffold preserved.
+
+### REFEREE-MECHANICS EXPLOIT found (flag-everything): _apply_drops honors drops only where plain code
+agrees (empty id / shared id), refuses the rest. a model flagging EVERY row would score perfect dedupe
+with zero intelligence — junk gone, dup copies beyond last dropped, real rows refused-kept.
+TASTE PROBLEM: refused_drops is a stat on the fight card; thousands of refusals reads terribly for
+the architecture-story criterion and is arguably against spirit. NOT RECOMMENDED but decisive evidence
+that the referee's drop verification is the true scanner — user decision whether any version of this
+is legitimate (e.g. as a final safety pass with honest labeling).
+
+### iteration queue
+1. scan-then-emit dense prompt (synthesis above) — measure with drops probe across 6 seeds
+2. if scan-at-scale still fails: two-pass diverse-eyes with llama3.1:8b costs +4.9GB — measure whether worth it
+3. then re-run real fights 2026/999/777 — target: match oracle ceiling everywhere
+4. film execution + submission packaging per FILM_V2_SCRIPT.md

@@ -1,0 +1,12 @@
+seed 2026: 50 golden, 59 messy rows
+  drops qwen2.5:7b: dup kept 4  junk kept 0  real rows lost 0  [1 req, 11s, 13 unparsed]
+seed 777: 50 golden, 58 messy rows
+  drops qwen2.5:7b: dup kept 1  junk kept 1  real rows lost 0  [1 req, 10s, 1 unparsed]
+seed 999: 50 golden, 60 messy rows
+  drops qwen2.5:7b: dup kept 1  junk kept 0  real rows lost 0  [1 req, 11s, 0 unparsed]
+seed 7: 50 golden, 56 messy rows
+  drops qwen2.5:7b: dup kept 1  junk kept 0  real rows lost 0  [1 req, 9s, 2 unparsed]
+seed 42: 50 golden, 63 messy rows
+  drops qwen2.5:7b: dup kept 2  junk kept 0  real rows lost 0  [1 req, 11s, 1 unparsed]
+seed 31337: 50 golden, 54 messy rows
+  drops qwen2.5:7b: dup kept 0  junk kept 0  real rows lost 0  [1 req, 9s, 2 unparsed]

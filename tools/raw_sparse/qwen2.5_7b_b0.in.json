@@ -1,0 +1,510 @@
+[
+ {
+  "id": "T0027",
+  "date": "4/2/26",
+  "vendor": "mAPLE cOURT aPARTMENTS",
+  "amount": "USD 2217.01",
+  "category": "rent",
+  "note": ""
+ },
+ {
+  "id": "T0030",
+  "date": "28/9/2026",
+  "vendor": "Oak Street Property",
+  "amount": "rent",
+  "category": "1534.71",
+  "note": "“monthly”"
+ },
+ {
+  "id": "T0006",
+  "date": "03/07/2026",
+  "vendor": "Riverside Lofts",
+  "amount": "$ 1053.32",
+  "category": "housing",
+  "note": "receipt attached"
+ },
+ {
+  "id": "T0049",
+  "date": "2026-02-19",
+  "vendor": "Summit Dental",
+  "amount": "235.78",
+  "category": "health",
+  "note": ""
+ },
+ {
+  "id": "T0010",
+  "date": "2026-02-28",
+  "vendor": "MAPLE COURT APARTMENTS",
+  "amount": "$2199.73",
+  "category": "rent",
+  "note": "receipt attached"
+ },
+ {
+  "id": "T0016",
+  "date": "21 Apr 2026",
+  "vendor": "Riverside Theater",
+  "amount": "62.37",
+  "category": "leisure",
+  "note": "paid by card"
+ },
+ {
+  "id": "T0003",
+  "date": "2026-02-07",
+  "vendor": "Corner Grocer",
+  "amount": "99.97",
+  "category": "groceries",
+  "note": ""
+ },
+ {
+  "id": "T0039",
+  "date": "2026-07-24",
+  "vendor": "Fresh Fields",
+  "amount": "153.71",
+  "category": "groceries",
+  "note": ""
+ },
+ {
+  "id": "T0024",
+  "date": "24/1/2026",
+  "vendor": "Print Hub",
+  "amount": "213.9",
+  "category": "Office",
+  "note": ""
+ },
+ {
+  "id": "T0026",
+  "date": "2026-10-11",
+  "vendor": "aDily Pantry",
+  "amount": "11.54",
+  "category": "food shopping",
+  "note": "shared with roommate"
+ },
+ {
+  "id": "T0005",
+  "date": "2026-01-25",
+  "vendor": "Maple Court Apartments",
+  "amount": "1947.21 USD",
+  "category": "  housing",
+  "note": "shared with roommate"
+ },
+ {
+  "id": "T0014",
+  "date": "11/11/26",
+  "vendor": "Northside Power",
+  "amount": "utilities",
+  "category": "82.68 USD",
+  "note": ""
+ },
+ {
+  "id": "T0015",
+  "date": "2026-07-09",
+  "vendor": "Starlight Cinema",
+  "amount": "35.59",
+  "category": "fun",
+  "note": "gift"
+ },
+ {
+  "id": "T0017",
+  "date": "2026-05-05",
+  "vendor": "City  Cab  Co",
+  "amount": "$60.11",
+  "category": "Travel",
+  "note": "auto-pay"
+ },
+ {
+  "id": "T0020",
+  "date": "20260321",
+  "vendor": "taco lane",
+  "amount": "96.30",
+  "category": "dining",
+  "note": "“receipt attached”"
+ },
+ {
+  "id": "T0048",
+  "date": "2026-03-03",
+  "vendor": "BLUE FORK BISTOR",
+  "amount": "82.97",
+  "category": "dining",
+  "note": "monthly"
+ },
+ {
+  "id": "T0049",
+  "date": "2026-02-19",
+  "vendor": "Summit Dental",
+  "amount": "235.78",
+  "category": "health",
+  "note": ""
+ },
+ {
+  "id": "T0028",
+  "date": "16 Dec 2026",
+  "vendor": "Blue Fork Bistro",
+  "amount": "$117.49",
+  "category": "Dining",
+  "note": "auto-pay"
+ },
+ {
+  "id": "",
+  "date": "date",
+  "vendor": "vendor",
+  "amount": "amount",
+  "category": "category",
+  "note": "note"
+ },
+ {
+  "id": "T0008",
+  "date": "2026-09-04",
+  "vendor": "cable depot",
+  "amount": "20.10",
+  "category": "Office",
+  "note": "reimbursable"
+ },
+ {
+  "id": "T0035",
+  "date": "2026-02-17",
+  "vendor": "Vinyl Vault",
+  "amount": "45.38",
+  "category": "entertainment",
+  "note": "paid by card"
+ },
+ {
+  "id": "T0019",
+  "date": "4/5/26",
+  "vendor": "Riverside Theater",
+  "amount": "18.18",
+  "category": "",
+  "note": ""
+ },
+ {
+  "id": "T0034",
+  "date": "2026-12-21",
+  "vendor": "bLUE fORK bISTRO",
+  "amount": "32.10",
+  "category": "Dining",
+  "note": ""
+ },
+ {
+  "id": "T0038",
+  "date": "15 Jul 2026",
+  "vendor": "Greenleaf Pharmacy",
+  "amount": "$272.61",
+  "category": "Health",
+  "note": ""
+ },
+ {
+  "id": "T0033",
+  "date": "2026.01.19",
+  "vendor": "Vinyl Vault",
+  "amount": "USD 90.32",
+  "category": "entertainment",
+  "note": ""
+ },
+ {
+  "id": "T0031",
+  "date": "2026-12-10",
+  "vendor": "Metro Gas",
+  "amount": "258.88 USD",
+  "category": "utilities",
+  "note": "shared with roommate"
+ },
+ {
+  "id": "T0029",
+  "date": "March 22, 2026",
+  "vendor": "BLUE LINE SCOOTERS",
+  "amount": "75.85",
+  "category": "Travel",
+  "note": ""
+ },
+ {
+  "id": "T0026",
+  "date": "2026-10-11",
+  "vendor": "Daily Pantry",
+  "amount": "11.54",
+  "category": "food shopping",
+  "note": "shared with roommate"
+ },
+ {
+  "id": "T0045",
+  "date": "14 May 2026",
+  "vendor": "Cable Depot",
+  "amount": "36.59",
+  "category": "Supplies",
+  "note": "reimbursable",
+  "drop": true
+ },
+ {
+  "id": "T0050",
+  "date": "July 22, 2026",
+  "vendor": "Noodle House",
+  "amount": "112.56",
+  "category": "dining",
+  "note": "\tmonthly"
+ },
+ {
+  "id": "T0042",
+  "date": "2026-01-21",
+  "vendor": "Blue Fork Bistro",
+  "amount": "dining",
+  "category": "116.470",
+  "note": "“monthly   ”"
+ },
+ {
+  "id": "T0018",
+  "date": "2026-12-19",
+  "vendor": "Riverside Lofts",
+  "amount": "2246.73",
+  "category": "apartment",
+  "note": "receipt attached"
+ },
+ {
+  "id": "T0036",
+  "date": "20260905",
+  "vendor": "Metro Gas",
+  "amount": "$ 85.89",
+  "category": "utilities",
+  "note": "“paid by card”"
+ },
+ {
+  "id": "T0047",
+  "date": "2026-10-16",
+  "vendor": "Corner Grocer",
+  "amount": "18.35",
+  "category": "groceries",
+  "note": "auto-pay"
+ },
+ {
+  "id": "T0040",
+  "date": "20260407",
+  "vendor": "Metro Gas",
+  "amount": "62.24",
+  "category": "utilities",
+  "note": ""
+ },
+ {
+  "id": "T0026",
+  "date": "2026-10-11",
+  "vendor": "Daily Pantry",
+  "amount": "11.54",
+  "category": "food shopping",
+  "note": "shared with roommate"
+ },
+ {
+  "id": "T0001",
+  "date": "20260124",
+  "vendor": "Noodle House",
+  "amount": "33.92",
+  "category": "dining",
+  "note": ""
+ },
+ {
+  "id": "T0003",
+  "date": "2026-02-07",
+  "vendor": "Corner Grocer",
+  "amount": "99.97",
+  "category": "groceries",
+  "note": ""
+ },
+ {
+  "id": "",
+  "date": "",
+  "vendor": "TOTAL",
+  "amount": "1769.64",
+  "category": "",
+  "note": ""
+ },
+ {
+  "id": "T0048",
+  "date": "2026-03-03",
+  "vendor": "BLUE FORK BISTRO",
+  "amount": "82.97",
+  "category": "dining",
+  "note": "monthly"
+ },
+ {
+  "id": "T0004",
+  "date": "12/21/2026",
+  "vendor": "mETRO gAS",
+  "amount": "80.70",
+  "category": "Utilities",
+  "note": "gift"
+ },
+ {
+  "id": "T0013",
+  "date": "20260315",
+  "vendor": "mETRO gAS",
+  "amount": "$ 92.09",
+  "category": "power/water",
+  "note": "auto-pay"
+ },
+ {
+  "id": "T0002",
+  "date": "2026-11-24",
+  "vendor": "Blue Fork Bistro",
+  "amount": "73.32",
+  "category": "dining",
+  "note": ""
+ },
+ {
+  "id": "T0011",
+  "date": "2026.08.21",
+  "vendor": "riverside lofts",
+  "amount": "\thousing",
+  "category": "1143.98",
+  "note": "shared with roommate"
+ },
+ {
+  "id": "T0012",
+  "date": "11/9/26",
+  "vendor": "nORTHSIDE pOWER",
+  "amount": "170.10",
+  "category": "Utilities",
+  "note": "",
+  "drop": true
+ },
+ {
+  "id": "T0022",
+  "date": "24/11/2026",
+  "vendor": "whole harvest market",
+  "amount": "$132.07",
+  "category": "Groceries",
+  "note": "auto-pay   "
+ },
+ {
+  "id": "T0021",
+  "date": "7/13/26",
+  "vendor": "SUNRISE DINER",
+  "amount": "66.32",
+  "category": "Food & Dining",
+  "note": "“auto-pay”"
+ },
+ {
+  "id": "T0047",
+  "date": "2026-10-16",
+  "vendor": "Corner Grocer",
+  "amount": "18.35",
+  "category": "groceries",
+  "note": "auto-pay"
+ },
+ {
+  "id": "T0046",
+  "date": "2026-01-19",
+  "vendor": "Northside Power",
+  "amount": "202.03",
+  "category": "bills",
+  "note": ""
+ },
+ {
+  "id": "",
+  "date": "",
+  "vendor": "TOTAL",
+  "amount": "8890.79",
+  "category": "",
+  "note": ""
+ },
+ {
+  "id": "T0044",
+  "date": "2026-03-13",
+  "vendor": "Whole Harvest Market",
+  "amount": "187.330",
+  "category": "groceries",
+  "note": "reimbursable"
+ },
+ {
+  "id": "T0050",
+  "date": "July 22, 2026",
+  "vendor": "Noodle House",
+  "amount": "112.56",
+  "category": "dining",
+  "note": "\tmonthly"
+ },
+ {
+  "id": "T0037",
+  "date": "2026-04-04",
+  "vendor": "gREENLEAF pHARMACY",
+  "amount": "267.00",
+  "category": "medical",
+  "note": "shared with roommate"
+ },
+ {
+  "id": "T0043",
+  "date": "7/16/26",
+  "vendor": "Blue Line Scooters",
+  "amount": "$18.67",
+  "category": "transport",
+  "note": "receipt attached"
+ },
+ {
+  "id": "T0041",
+  "date": "8 Aug 2026",
+  "vendor": "Maple Court Apartments",
+  "amount": "1564.70",
+  "category": "rent",
+  "note": "auto-pay"
+ },
+ {
+  "id": "T0009",
+  "date": "2026-10-07",
+  "vendor": "Starlight Cinema",
+  "amount": "$11.64",
+  "category": "  fun",
+  "note": "monthly"
+ },
+ {
+  "id": "T0032",
+  "date": "20260915",
+  "vendor": "Paper Trail Supply",
+  "amount": "56.80",
+  "category": "office   ",
+  "note": ""
+ },
+ {
+  "id": "T0007",
+  "date": "2026-06-28",
+  "vendor": "Noodle House",
+  "amount": "$74.82",
+  "category": "dining",
+  "note": ""
+ },
+ {
+  "id": "",
+  "date": "date",
+  "vendor": "vendor",
+  "amount": "amount",
+  "category": "category",
+  "note": "note"
+ },
+ {
+  "id": "T0025",
+  "date": "10 Nov 2026",
+  "vendor": "Taco Lane",
+  "amount": "$23.42",
+  "category": "Dining",
+  "note": ""
+ },
+ {
+  "id": "T0023",
+  "date": "2026-11-11",
+  "vendor": "Maple Court Apartments",
+  "amount": "1340.25",
+  "category": "rent",
+  "note": "\t"
+ },
+ {
+  "id": "T0012",
+  "date": "11/9/26",
+  "vendor": "nORTHSIDE pOWER",
+  "amount": "170.10",
+  "category": "Utilities",
+  "note": "",
+  "drop": true
+ },
+ {
+  "id": "T0045",
+  "date": "14 May 2026",
+  "vendor": "Cable Depot",
+  "amount": "36.59",
+  "category": "Supplies",
+  "note": "reimbursable",
+  "drop": true
+ }
+]
