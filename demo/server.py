@@ -97,11 +97,25 @@ def _run_clean(run_id: str, csv_path: Path) -> None:
         rows, columns, delimiter = read_any_csv(csv_path)
         run.update(status="running", columns=columns, rows_in=len(rows), t0=time.time())
 
-        # same id-assignment rule as clean_file: exact dupes share an id
+        # same id-assignment rule as clean_file: exact dupes share an id.
+        # rows matching the corruptor's junk shapes get an empty id, exactly
+        # as they do inside a real fight, so the drops stage sees them.
+        data_cols = [c for c in columns if c != "id"]
+
+        def _junk_shape(r) -> bool:
+            vals = [str(r.get(c, "")).strip() for c in data_cols]
+            if vals and all(v == c for v, c in zip(vals, data_cols)):
+                return True  # fake header row: every cell repeats its column name
+            if vals and all(v == "---" for v in vals):
+                return True  # dash filler row
+            if str(r.get("vendor", "")).strip().upper() == "TOTAL":
+                return True  # spreadsheet total row
+            return False
+
         seen, n = {}, 0
         for r in rows:
             cells = tuple(str(r.get(c, "")).strip() for c in columns)
-            if not any(cells) or cells == tuple(columns):
+            if not any(cells) or _junk_shape(r):
                 r["id"] = ""
                 continue
             if cells not in seen:
