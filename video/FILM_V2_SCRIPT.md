@@ -95,3 +95,32 @@ still runs the *incumbent quorum* pipeline — it needs a config switch to
 team-fast before recording (demo/server.py reads TEAM or hardcodes — check).
 The replay file is the 686-call ensemble run: either re-record a replay
 from the fast run's fight-log.jsonl or keep replay labeled as the ensemble.
+
+
+## RESTRUCTURE (2026-12-01): the film IS the class — fancy-school format
+
+Operator direction: the system is an app and testable; the video is set up like a
+fancy school — a good test for us. Teaching is the test of understanding.
+
+Structure the film as a lecture in a polished-explainer aesthetic, not a promo:
+- COLD OPEN (5s): title card in lesson type — "Executor Hardening: a field class
+  in three minutes" — with the one-line thesis: the model didn't get smarter,
+  the system did.
+- LESSON ONE, the problem everyone solved the same way (existing counter scene —
+  the corruption classes are the syllabus examples)
+- LESSON TWO, the measurement loop (the oscillation + probes — the meta-lesson:
+  how you learn matters more than what you try)
+- LESSON THREE, the mechanisms (existing miss scene — contamination forensics,
+  vendor collapse — presented as worked examples, each with its evidence)
+- LESSON FOUR, the trust boundary (NEW — the exploit explained in 15 seconds and
+  why we declined it: the luxury of moral choice is purchased with comprehension)
+- THE EXAM (existing card scene — real referee card, and the numbers ARE the grade)
+- the close: the transfer — this is how you harden ANY small-model executor
+
+The exam framing is honest because the system is an app: every claim in the film
+resolves to a measurement a judge can rerun. That is the whole point of the
+certificate-check discipline — the lecture is testable.
+
+Lesson 4 needs one new visual: the verification boundary diagram — model proposes,
+code disposes; the refused-drop counter as the receipt. Simplest form: two boxes
+and a gate, no registry block needed. Card scene already carries the receipts.
