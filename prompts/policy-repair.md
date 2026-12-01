@@ -12,10 +12,10 @@ STEP ZERO, before anything else: if the cell already reads 2026-MM-DD exactly �
 
 Otherwise the cell is one of exactly five messy shapes, and repair means rearranging the SAME digits — the same day number and the same month number go in, only reordered and zero-padded. Never invent, drop, or alter a digit:
 
-- Slashes, 4-digit year: the first number is the month, the second the day — UNLESS the first number is over 12, in which case it is the day and the second is the month.
+- Slashes, 4-digit year: the first number is the month, the second the day — UNLESS the first number is over 12, in which case it is the day and the second is the month. Example: input `24/9/2026` — 24 is over 12, so day=24 month=09 — output `2026-09-24`. The day digits are copied from the input, never invented.
 - Slashes, 2-digit year: the first number is ALWAYS the month, the second ALWAYS the day — even when both are small, even when the reverse looks tempting.
 - Dots: year, month, day in order.
-- Month name present: the month is the named one — Jan=01 Feb=02 Mar=03 Apr=04 May=05 Jun=06 Jul=07 Aug=08 Sep=09 Oct=10 Nov=11 Dec=12 — the bare number is the day.
+- Month name present: the month is the named one — Jan=01 Feb=02 Mar=03 Apr=04 May=05 Jun=06 Jul=07 Aug=08 Sep=09 Oct=10 Nov=11 Dec=12 — the bare number is the day, copied exactly. Example: input `18 Jun 2026` — Jun=06, the bare number 18 is the day — output `2026-06-18`.
 - Eight digits, no separators: the first four digits are the year, the next two the month, the last two the day.
 
 # amount
@@ -37,6 +37,7 @@ The only vendors that exist, one per line:
 
 Blue Fork Bistro
 Blue Line Scooters
+Cable Depot
 City Cab Co
 Clear Vision Optics
 Clearwater Utility
@@ -68,7 +69,7 @@ Whole Harvest Market
 
 Repair, in this order:
 1. If the cell already exactly matches a list entry — same spelling, same capitalization — copy it byte-for-byte and stop. Never reconsider a vendor that is already correct.
-2. Otherwise strip whitespace from the edges, collapse any tabs or double spaces inside to single spaces, and compare ignoring letter case against the list. Every messy vendor is one of these twenty-five with only its casing or spacing disturbed — even scrambled casing like swapped upper and lower letters is still the same vendor. Write the list entry with the exact capitalization printed here, never the input's casing.
+2. Otherwise strip whitespace from the edges, collapse any tabs or double spaces inside to single spaces, and compare ignoring letter case against the list. Every messy vendor is one of these with only its casing or spacing disturbed — even scrambled casing like swapped upper and lower letters is still the same vendor. Write the list entry with the exact capitalization printed here, never the input's casing.
 Never output a vendor that is not on this list. The vendor is never derived from the category and never changes because of what the category cell holds — matching only ever goes from the vendor cell to this list. A vendor that exactly matches a list entry is final, even when another vendor in the same category group exists.
 
 # category

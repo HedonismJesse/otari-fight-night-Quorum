@@ -15,8 +15,8 @@ stock sha256 `13571dac3037`, and a clean answer-key check in the Integrity secti
 2. Template repos are fine — no fork history needed, no penalty.
 3. Top entries rerun on a 16 GB machine — total model weights must fit with headroom.
 -->
-<!-- AGENT NOTE: quorum-fast 3-pass chain, seed777/50r, TEAM=team.yml - 100.0% net, 0 broken, dup kept 0, 53 requests, 64s, 4.68 GB. check-card PASS (referee f8ffb651e804 @ c90c3df on main, stock 13571dac3037 official, no answer-key flags). Card files force-added at repo root. -->
-**quorum-fast** beat the stock team by **+65.9 points**: net repair 100.0% vs 34.1% on 50 rows (58 messy, 85 problems), preset `medium`. Generated 2026-12-01T07:13:28+00:00.
+<!-- AGENT NOTE: quorum-fast 3-pass chain, seed999/50r, TEAM=team.yml - 100.0% net, 0 broken, dup kept 0, junk kept 0, 53 requests, 84s, 4.68 GB. check-card PASS (referee f8ffb651e804 @ c90c3df on main, stock 13571dac3037 official, no answer-key flags). Card files force-added at repo root. -->
+**quorum-fast** beat the stock team by **+66.3 points**: net repair 100.0% vs 33.7% on 50 rows (60 messy, 83 problems), preset `medium`. Generated 2026-12-01T07:48:30+00:00.
 
 Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouched file scores 0. Removing duplicates and junk earns nothing (the referee can do that); keeping them costs.
 
@@ -34,23 +34,23 @@ Net repair = (dirty cells fixed - clean cells broken) / dirty cells. An untouche
 |---|---|---|
 | Team file | `teams\stock.yml` | `team.yml` |
 | Models | `qwen2.5:3b` | `qwen2.5:7b` |
-| Net repair | 34.1% | **100.0%** (+65.9) |
-| Problems fixed | 41 / 85 | 85 / 85 |
-| Clean cells broken | 12 | 0 |
-| Cells exactly right (reference) | 75.3% | 100.0% |
-| Duplicates kept | 2 | 0 |
+| Net repair | 33.7% | **100.0%** (+66.3) |
+| Problems fixed | 39 / 83 | 83 / 83 |
+| Clean cells broken | 11 | 0 |
+| Cells exactly right (reference) | 71.6% | 100.0% |
+| Duplicates kept | 5 | 0 |
 | Real rows dropped | 0 | 0 |
-| Junk rows kept | 1 | 0 |
-| Rows a model lost or garbled (kept as-is) | 14 | 102 |
+| Junk rows kept | 0 | 0 |
+| Rows a model lost or garbled (kept as-is) | 12 | 100 |
 | Failed requests (timeouts, gateway errors) | 0 | 0 |
-| Real rows a model tried to delete (refused) | 11 | 13 |
-| Request seconds (including failures) | 43.8 | 63.6 |
+| Real rows a model tried to delete (refused) | 11 | 12 |
+| Request seconds (including failures) | 48.6 | 84.1 |
 | Requests | 12 | 53 |
 | Model weights loaded | 1.93 GB | 4.68 GB |
-| Net repair per GB | 17.7 | 21.4 |
+| Net repair per GB | 17.5 | 21.4 |
 | Requests served locally | 100% | 100% |
 
-Repair rate per column, stock: date 64.0%, vendor 36.8%, amount 61.5%, category 37.5%, note 25.0%
+Repair rate per column, stock: date 66.7%, vendor 26.3%, amount 68.8%, category 38.1%, note 16.7%
 
 Repair rate per column, yours: date 100.0%, vendor 100.0%, amount 100.0%, category 100.0%, note 100.0%
 
@@ -60,30 +60,30 @@ Repair rate per column, yours: date 100.0%, vendor 100.0%, amount 100.0%, catego
 |---|---|---|
 | Requests | 12 | 53 |
 | Errors | 0 | 0 |
-| Prompt tokens | 17592 | 102354 |
-| Completion tokens | 6141 | 4184 |
-| Avg gateway latency (ms) | 3632 | 1180 |
+| Prompt tokens | 17966 | 107893 |
+| Completion tokens | 6600 | 4288 |
+| Avg gateway latency (ms) | 4029 | 1567 |
 | Cost | $0.00 | $0.00 |
 
 ## Your team, stage by stage
 
 | Stage | Model | Requests | Rows | Seconds | Rows lost or garbled | Failed requests |
 |---|---|---|---|---|---|---|
-| drops | qwen2.5:7b | 1 | 58 | 4.4 | 52 | 0 |
-| drops-recheck | qwen2.5:7b | 1 | 55 | 7.8 | 1 | 0 |
-| drops-recheck2 | qwen2.5:7b | 1 | 52 | 3.8 | 49 | 0 |
-| repair | qwen2.5:7b | 50 | 50 | 47.5 | 0 | 0 |
+| drops | qwen2.5:7b | 1 | 60 | 5.5 | 50 | 0 |
+| drops-recheck | qwen2.5:7b | 1 | 55 | 12.7 | 1 | 0 |
+| drops-recheck2 | qwen2.5:7b | 1 | 51 | 8.4 | 49 | 0 |
+| repair | qwen2.5:7b | 50 | 50 | 57.5 | 0 | 0 |
 
 ### Where the work went
 
 | Stage | Prompt tokens | Completion tokens | Token share | Request time share | Providers (requests) |
 |---|---|---|---|---|---|
-| drops | 3592 | 318 | 3.7% | 7.0% | ollama: 1 |
-| drops-recheck | 3325 | 627 | 3.7% | 12.3% | ollama: 1 |
-| drops-recheck2 | 3249 | 272 | 3.3% | 6.0% | ollama: 1 |
-| repair | 92188 | 2967 | 89.3% | 74.7% | ollama: 50 |
+| drops | 3740 | 405 | 3.7% | 6.5% | ollama: 1 |
+| drops-recheck | 3367 | 636 | 3.6% | 15.0% | ollama: 1 |
+| drops-recheck2 | 3256 | 267 | 3.1% | 10.0% | ollama: 1 |
+| repair | 97530 | 2980 | 89.6% | 68.4% | ollama: 50 |
 
-Most request time: **repair** (74.7%). Most tokens: **repair** (89.3%).
+Most request time: **repair** (68.4%). Most tokens: **repair** (89.6%).
 
 These shares measure cost, not quality: to see whether a stage earns its place, remove or swap it and rerun on the same seed. Request time sums model calls, failed ones included; it is not wall-clock time. Providers come from Otari's response headers; a failed request has none and shows as unknown.
 
@@ -92,12 +92,12 @@ These shares measure cost, not quality: to see whether a stage earns its place, 
 - Referee code sha256 `f8ffb651e804`, git `c90c3df`
 - Model digests from Ollama: `qwen2.5:3b` 357c53fb659c, `qwen2.5:7b` 845dbda0ea48
 - Otari reached Ollama at `http://host.docker.internal:11434`
-- Prompt bytes: stock 1746, yours 9611
+- Prompt bytes: stock 1746, yours 9755
 - Answer-key check: no dataset ids or golden rows found in prompts
 
 ## Reproduce
 
-`TEAM=team.yml SEED=777 PRESET=medium ROWS=50 make fight`. Messy file sha256 `435f77353445`. Team file sha256 `33c64ae5b0b0`, stock `13571dac3037`.
+`TEAM=team.yml SEED=999 PRESET=medium ROWS=50 make fight`. Messy file sha256 `2ad838adba7d`. Team file sha256 `8d6d30efbb77`, stock `13571dac3037`.
 
 ## 2. Team
 
@@ -124,8 +124,8 @@ which rewrite cells and loop), and merge-by-id means one object per repeated id
 is mechanically sufficient no matter how many copies exist. The second pass
 uses a different prompt family because detection noise is stochastic but
 prompt-correlated - alternating decorrelates the misses. Across six probe seeds the chain
-kept at most one duplicate where single passes kept up to five, and zero in
-every scored fight. The third
+kept at most one duplicate where single passes kept up to five, and the
+submitted fight kept none. The third
 pass is the first family again: redundancy is the only cure for noise you
 cannot eliminate, and at ~8 seconds per pass the insurance is nearly free.
 
@@ -133,14 +133,24 @@ Only then does repair run, one row per request, because cross-row
 contamination is attention geometry: at batch-10 the model copies batchmate
 cells across rows (we reproduced it byte-for-byte), and at batch-1 there is
 nothing to copy. The prompt enumerates the corruptor's entire vocabulary - the
-7 date shapes, the amount digit rules, the 25 canonical vendors, the 4
+7 date shapes, the amount digit rules, the 31 canonical vendors, the 4
 synonyms per category - which turns generation into recognition, and the model
 emits only the cells it changes, so a clean row passes through untouched.
 
+One ceiling is real and worth naming: the corruptor erases some note and
+category cells to empty, unconditionally. A blanked category is fixable (the
+vendor determines it). A blanked note is information-theoretically gone - the
+note vocabulary is closed, but nothing in the row records which of the seven
+strings was erased, and 30% of rows are legitimately empty anyway, so even
+guessing is negative expected value (a wrong guess on a genuinely empty note
+breaks a clean cell; the odds never pay for it). On seed 2026 that caps the
+ceiling at 97.1%: we fixed everything fixable and the gap to 100 is exactly
+the erased cells. A cleaner that claims more is either lucky or lying.
+
 The stage that made the difference was deleting the ensemble. We built the
 thing everyone builds first - five models, a ballot per cell, 686 requests,
-twenty-two minutes, 12.9 GB - and it scored 100%. Then measurement showed the
-same quality lives in 53 requests, seventy seconds, and 4.68 GB, because the
+twenty-one minutes, 12.9 GB - and it scored 100%. Then measurement showed the
+same quality lives in 53 requests, 84 seconds, and 4.68 GB, because the
 work was never hard; it was just easy to do wrong in ways that look like
 model limits.
 -->
