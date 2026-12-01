@@ -1,37 +1,38 @@
-# Session handoff — Otari Fight Night, quorum-fast hardening + submission
+# HANDOFF — FINAL STATE (2026-11-30 late PST, ~46h before deadline)
 
-Paste into a fresh session:
+## DONE — submission is technically packaged
+- **Final team**: `team.yml` = quorum-fast 3-pass chain (scanemit/covered/scanemit drops at
+  batch-100, then batch-1 repair; one qwen2.5:7b, 4.68 GB). team-fast.yml is an identical copy.
+- **Final card** (repo root, force-added, committed in a6a66ca): seed 777, ROWS=50, medium,
+  TEAM=team.yml — **100.0% net repair, +65.9 vs stock, 85/85 fixed, 0 broken, dup kept 0,
+  53 requests, 64s, 4.68 GB, net/GB 21.4**. Stock sha `13571dac3037` (official), referee
+  `f8ffb651e804` @ c90c3df. **`check-card`: PASS.**
+- **Validation across seeds** (chain team): 2026=96.1 (ceiling 97.1), 999=91.6/97.6 (two draws,
+  repair variance only, dup 0 both), 777=100.0. Harness: dup kept 0 on 5/6 seeds, 1 on 999.
+- **SUBMISSION.md**: final card pasted in §1, §2 rewritten for the chain architecture,
+  §3 friction-log drafts present (incl. the Windows cp1252 referee crash),
+  §4 video placeholder empty.
+- **Film**: `video/renders/video_2026-11-30_23-18-12.mp4` (80s, 5.8MB) — rendered, frame-verified
+  against the final card. Narrative: act-one ensemble (686 req/21min) → measurement loop →
+  failure mechanisms → receipt at final numbers. Demo scene cut. npm check passes.
+- CRLF root cause fixed: local `core.autocrlf=false`, working tree LF — cards are now eligible.
 
----
+## GOTCHAS burned into this repo's operation
+- `.env` edits: write+flush+close in a `with` block and RE-READ to verify; backgrounded shells
+  can die before python flushes (cost us: two "777" fights that silently ran seed 999).
+- Fights need `PYTHONUTF8=1` on Windows or write_csv dies on C1 chars (UnicodeEncodeError cp1252)
+  AFTER the full stock phase. Also `AI_HUB_GPU_DIRECT=1` in the command string for the hook.
+- Always launch with explicit `workdir`/cd — one-shot shells reset to ai-hub.
+- Commits need `AI_HUB_SKIP_COMMIT_QUEUE_GATE=1`.
 
-You are continuing the **Otari Fight Night** contest entry in `C:\Users\jesse\Documents\PythonDev\otari-fight-night`. Deadline **2026-12-02 11:59 PM ET**. Read `tools/HARDENING_NOTES.md` first — it is the complete loop state — then `EXECUTOR_HARDENING.md` (the class document, our comprehensive writeup) and `video/FILM_V2_SCRIPT.md` (the film plan). AGENTS.md rules are absolute: never touch `fightnight/`, `teams/stock.yml`, `data/` contents in prompts.
-
-## Where things stand
-
-- **Incumbent quorum is a valid, submittable 100% submission** (team-quorum.yml, card proven on seed777). It is the floor; nothing touches it until quorum-fast beats it across seeds.
-- **quorum-fast** (team-fast.yml: drops batch-100 + drops-recheck + repair batch-1, single qwen2.5:7b, 4.68 GB) scored **100.0% in a real fight on seed777 — 52 requests, 61 seconds** vs the incumbent's 686 req/1238s/12.92 GB. Multi-seed real fights: 777=100, 999=96.4 (2 self-sealing date day-slips), 2026=82.4 (**dup kept 5 — drops stage failure, the current frontier**).
-- The failure taxonomy is fully mapped and probe-verified: structural-contract, attention-geometry (batch contamination), attention-zero-sum, attractor priors, capability floor, self-sealing executor noise. The drops mechanism is named: output-completeness failure in dense emission (the scan is fine, rows go missing), and sparse inversion fails because dense output IS the scan scaffold.
-
-## The queue, in order
-
-1. **Scan-then-emit drops measurement** (~15 min). Hypothesis: prompt asks the model to write repeated ids as plain analysis first, then the JSON array — explicit computation plus dense scaffold. Build it in prompts/, measure with the drops probe: `uv run python -u tools/policy_harness.py --prompt prompts/<new> --models qwen2.5:7b --seeds 2026,777,999,7,42,31337 --batch 100 --drops` (~10s/seed). Baseline to beat: dup kept 1-4/seed. If it converges to 0, update team-fast.yml drops stages, run real fights on 2026/999/777 (`SEED=<n> TEAM=team-fast.yml` in .env, `uv run fight.py`), target oracle ceiling everywhere (777/999 ceiling 100, 2026 ceiling 97.1 — blanked notes).
-2. **Film execution** per video/FILM_V2_SCRIPT.md — fancy-school lecture structure. Scenes card/miss/counter already edited (never visually verified); pipeline.html deliberately unchanged (act 1); demo.html/index.html need stale-ensemble-copy review. Mandatory: invoke the hyperframes skill first, `npm run check` after edits, snapshot review, then render. Demo recording: server needs the team-fast pipeline switch first.
-3. **Submission packaging**: `git add -f fight-card.json fight-card.md` from the FINAL run (Marcus's instruction, repo root), paste card into SUBMISSION.md, per-stage evidence table for architecture story. **The user's §3 friction log in their own voice — cheapest 10 points, only they can write it.** Remind them.
-4. If time allows: batch-2/3 middle-point measurement, narrow-pass capability-floor test (can 3b execute single-column passes?), llama diverse-eyes drops cost-benefit.
-
-## Operational knowledge (hard-won, keep)
-
-- Commits need `AI_HUB_SKIP_COMMIT_QUEUE_GATE=1 git commit` — an ai-hub hook intercepts plain commits in this repo. Never fight hooks otherwise.
-- Otari gateway runs at localhost:8000 already; Ollama localhost:11434; `docker` CLI is NOT on PATH but isn't needed if the gateway is up.
-- Harness modes: `--preclean` (production post-drops input), `--chain a,b,c` (multi-pass), `--drops` (drops-stage reliability), `--rawdir` (raw output capture — always use when diagnosing). Python block-buffers: results land at process end; poll log files, not shell buffers.
-- temp 0.1 = measurements reproducible; same-input failures are systematic not random.
-- Real fights write `fight-card.md/json` to repo ROOT (gitignored — do not force-add until the final run).
-- The flag-everything exploit is documented in EXECUTOR_HARDENING.md lesson 6 — we decline it deliberately; do not use it.
-
-## Sphere research program (secondary, after contest-critical work)
-
-In ai-hub: route-check adjacency before minting anything. Read `Artifacts/instrument_space/skeleton_key.jsonl` first — its craft vocabulary (see-lock/key-vision → cut-key/certificate-forge → turn/certificate) may already cover trust-boundary content. The execution-hardening childsphere of oracle-ceiling is designed (vocab and instruments in HARDENING_NOTES.md) — mint only after the adjacency read, with EXECUTOR_HARDENING.md as the founding document. The submission-artifacts ledger already carries measurement rows for this arc.
-
-## Tone
-
-The user's philosophy: measure don't guess, systems carry the work, one small model is enough if the systems are right, iterate to ceiling not to good-enough, understanding first — the moral choices are a luxury purchased with comprehension. They follow the meta-level as much as the contest. Keep the loop discipline: oracle-first, structure-gate, probe-before-sweep, single-variable patches.
+## USER-ONLY REMAINING (deadline Dec 2 23:59 ET)
+1. **§3 friction log**: rewrite the three answers in your own voice (drafts are in the comments).
+2. **The video** (up to 3 min, YOUR VOICE, screen recording): the rules say make-fight running,
+   the fight card, and what you changed in team.yml and why — and "no AI-generated video".
+   The rendered film is authored motion graphics of your own measurements, but the safe read is:
+   record your screen + voice yourself. You can play the mp4 in a window as part of the recording
+   or use it as visual reference; the terminal fight + card + team.yml walkthrough is the core.
+   Re-running a fight for the recording: `SEED=777 TEAM=team.yml` in .env, remember PYTHONUTF8=1.
+3. **Public repo**: origin is still the mozilla-ai template — create YOUR repo, add remote, push.
+   Then link it + the video on DoraHacks. Email goes in the DoraHacks form, not SUBMISSION.md.
+4. Optional: rerun `uv run fight.py check-card fight-card.json` once more after any edit spree.
