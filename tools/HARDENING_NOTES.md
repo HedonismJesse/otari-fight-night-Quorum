@@ -36,3 +36,40 @@
 - oracle: 15/50 seeds perfect ceiling, mean 98.8% — all sub-ceiling = blanked notes (class-B hidden, not destroyed)
 - seed inversion PoC: 950305 recovered in 462s — entropy is computational, not real
 - matrix seed999 batch-10: qwen7b 39.8->56.6 (post-fix), llama8b -4.8, qwen3b 27.7
+
+
+## 2026-11-30 evening — split architecture era
+
+### Monolith arc (closed): attention is zero-sum
+mega-pass oscillated 56.6 -> 92.7 -> 75.6 -> 95.1 -> 87.8 across prompt edits.
+Every strengthened rule starved another. Diagnosis: monolithic multi-rule
+execution at batch-10 is attention-saturated; patching shuffles errors rather
+than removing them. Best monolith: v3 (nothing-to-drop + no-code + exact-match-first)
+= 95.1% qwen7b seed999 preclean. Structural fixes that DID work permanently:
+- preclean (dedupe/junk strip before mega-pass) kills the drop-attractor target
+- 'nothing to drop, never write a drop key' neutralizes the referee-suffix phantom drops
+- 'never write code' fixed llama structural collapse 28% -> 81.7% in one shot
+
+### Split architecture: pass-a (date+amount+swap) -> pass-b (vendor+category) -> pass-c (note)
+chain mode added to policy_harness.py (--chain a,b,c). First split measurement (split1):
+qwen7b seed999 preclean batch-10: net 85.4% [15 req, 139s, 1 unparsed]
+- category 100%, note 100% — attention isolation WORKS for closed small lookups
+- NEW failure class: cross-row contamination — clean amounts rewritten with OTHER ROWS' digits
+  (67.93 -> 79.30, 127.35 -> 85.60); pass-a lacked amount exact-match-first
+- VENDOR COLLAPSE MECHANISM FOUND: every collapsed canonical vendor becomes the FIRST ENTRY
+  of its category group (Sunrise Diner->Blue Fork Bistro, Oak Street->Maple Court x2).
+  Hypothesis: grouped-list presentation is the attractor — while mapping category synonym,
+  attention sits in the group line and pattern-completes to its first vendor.
+- phantom 'drop' as a date VALUE once (suffix attractor residue)
+
+### split v2 patches (measuring in split2.log at session end):
+- pass-b: vendor list flattened alphabetical one-per-line (no groups); grouped presentation
+  moved to a separate mapping table used ONLY for empty-category derivation
+- pass-a: amount exact-match-first added
+
+### next iteration queue
+1. read split2.log — did vendor collapse die? did amount contamination stop?
+2. if collapse persists: test row-order contamination (T0016 batchmates) or batch-5 descent
+3. if split converges: multi-seed sweep (999,31345,42,7,888) then team-fast.yml assembly:
+   drops(batch100) -> pass-a -> pass-b -> pass-c chained as 3 map stages, or single mega verify
+4. incumbent quorum stays the fallback; submission packaging items in SUBMISSION.md

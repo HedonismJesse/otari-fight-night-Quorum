@@ -1,0 +1,143 @@
+```python
+import json
+
+# Define the vendor table
+vendor_table = {
+    "groceries": ["Whole Harvest Market", "Corner Grocer", "Fresh Fields", "Daily Pantry"],
+    "dining": ["Blue Fork Bistro", "Taco Lane", "Noodle House", "Sunrise Diner"],
+    "transport": ["Metro Transit", "City Cab Co", "Rapid Rail", "Blue Line Scooters"],
+    "utilities": ["Northside Power", "Clearwater Utility", "Fiber Net", "Metro Gas"],
+    "rent": ["Maple Court Apartments", "Riverside Lofts", "Oak Street Property"],
+    "entertainment": ["Starlight Cinema", "Vinyl Vault", "Game Den", "Riverside Theater"],
+    "health": ["Greenleaf Pharmacy", "Summit Dental", "Wellness Clinic", "Clear Vision Optics"],
+    "office": ["Paper Trail Supply", "Desk Depot", "Print Hub", "Cable Depot"]
+}
+
+# Define the note table
+note_table = {
+    "monthly",
+    "reimbursable",
+    "shared with roommate",
+    "receipt attached",
+    "paid by card",
+    "auto-pay",
+    "gift"
+}
+
+def repair_date(date):
+    if "/" in date:
+        parts = date.split("/")
+        if len(parts[0]) == 4 and len(parts[1]) == 2:
+            return f"2026-{parts[1].zfill(2)}-{parts[0]}"
+        else:
+            return f"{parts[0]}/{parts[1]}/2026"
+    elif "." in date:
+        parts = date.split(".")
+        return f"2026-{parts[1].zfill(2)}-{parts[2]}"
+    elif " " in date:
+        month_name = date.split(" ")[0]
+        if month_name == "Jan":
+            return f"2026-01-{date.split(' ')[1]}"
+        elif month_name == "Feb":
+            return f"2026-02-{date.split(' ')[1]}"
+        elif month_name == "Mar":
+            return f"2026-03-{date.split(' ')[1]}"
+        elif month_name == "Apr":
+            return f"2026-04-{date.split(' ')[1]}"
+        elif month_name == "May":
+            return f"2026-05-{date.split(' ')[1]}"
+        elif month_name == "Jun":
+            return f"2026-06-{date.split(' ')[1]}"
+        elif month_name == "Jul":
+            return f"2026-07-{date.split(' ')[1]}"
+        elif month_name == "Aug":
+            return f"2026-08-{date.split(' ')[1]}"
+        elif month_name == "Sep":
+            return f"2026-09-{date.split(' ')[1]}"
+        elif month_name == "Oct":
+            return f"2026-10-{date.split(' ')[1]}"
+        elif month_name == "Nov":
+            return f"2026-11-{date.split(' ')[1]}"
+        elif month_name == "Dec":
+            return f"2026-12-{date.split(' ')[1]}"
+    else:
+        return date
+
+def repair_amount(amount):
+    if isinstance(amount, str) and amount.replace('.', '', 1).isdigit():
+        parts = amount.split(".")
+        if len(parts[0]) > 2 or (len(parts[0]) == 2 and len(parts[1]) < 2):
+            return f"{parts[0]}.{parts[1].zfill(2)}"
+        else:
+            return amount
+    else:
+        return amount
+
+def repair_vendor(vendor):
+    vendor = vendor.strip().replace("\t", " ").replace("  ", " ")
+    for category, vendors in vendor_table.items():
+        for v in vendors:
+            if v.lower() == vendor.lower():
+                return v
+    return None
+
+def repair_category(category):
+    if isinstance(category, str) and category.replace('.', '', 1).isdigit():
+        return "drop": True
+    elif category in ["groceries", "dining", "transport", "utilities", "rent", "entertainment", "health", "office"]:
+        return category
+    else:
+        vendor = repair_vendor(category)
+        if vendor is not None:
+            for cat, vendors in vendor_table.items():
+                if vendor in vendors:
+                    return cat
+        return "drop": True
+
+def repair_note(note):
+    note = note.strip().replace("\t", " ").replace("  ", " ")
+    if note.startswith('"') and note.endswith('"'):
+        note = note[1:-1]
+    for n in note_table:
+        if n == note:
+            return n
+    return None
+
+# Process the input rows
+output_rows = []
+for row in input_rows:
+    # Repair date
+    row["date"] = repair_date(row["date"])
+    
+    # Repair amount
+    row["amount"] = repair_amount(row["amount"])
+    
+    # Check for swap
+    if isinstance(row["category"], str) and row["category"].replace('.', '', 1).isdigit():
+        temp = row["category"]
+        row["category"] = row["amount"]
+        row["amount"] = temp
+    
+    # Repair vendor
+    row["vendor"] = repair_vendor(row["vendor"])
+    
+    # Repair category
+    row["category"] = repair_category(row["category"])
+    
+    # Repair note
+    row["note"] = repair_note(row["note"])
+    
+    # Check for junk rows and duplicates
+    if "drop" in row:
+        output_rows.append(json.dumps(row))
+    else:
+        output_rows.append(json.dumps(row))
+
+# Print the corrected rows as a JSON array of objects
+print("[")
+for i, row in enumerate(output_rows):
+    print(f'  {row}')
+    if i < len(output_rows) - 1:
+        print(", ")
+print("]")
+```

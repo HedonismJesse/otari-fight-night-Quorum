@@ -1,0 +1,82 @@
+[
+ {
+  "id": "T0017",
+  "date": "2026-03-15",
+  "vendor": "Greenleaf Pharmacy",
+  "amount": "205.87",
+  "category": "health",
+  "note": "reimbursable"
+ },
+ {
+  "id": "T0048",
+  "date": "20260423",
+  "vendor": "Whole Harvest Market",
+  "amount": "$44.26",
+  "category": "groceries",
+  "note": "reimbursable"
+ },
+ {
+  "id": "T0021",
+  "date": "2026-12-20",
+  "vendor": "\tVinyl Vault",
+  "amount": "$55.65",
+  "category": "Entertainment",
+  "note": "monthly"
+ },
+ {
+  "id": "T0004",
+  "date": "20260209",
+  "vendor": "Greenleaf Pharmacy",
+  "amount": "USD 385.00",
+  "category": "health",
+  "note": "auto-pay"
+ },
+ {
+  "id": "T0046",
+  "date": "20 Jun 2026",
+  "vendor": "City Cab Co",
+  "amount": "USD 40.27",
+  "category": "transportation",
+  "note": ""
+ },
+ {
+  "id": "T0013",
+  "date": "2026-10-04",
+  "vendor": "Greenleaf Pharmacy",
+  "amount": "118.40",
+  "category": "medical",
+  "note": "auto-pay"
+ },
+ {
+  "id": "T0034",
+  "date": "2026.01.07",
+  "vendor": "Oak Street Property",
+  "amount": "2192.65",
+  "category": "rent",
+  "note": ""
+ },
+ {
+  "id": "T0006",
+  "date": "24 Dec 2026",
+  "vendor": "Print Hub",
+  "amount": "31.150",
+  "category": "office",
+  "note": "  paid by card"
+ },
+ {
+  "id": "T0002",
+  "date": "2026-11-27",
+  "vendor": "tACO lANE",
+  "amount": "23.0",
+  "category": "eating out",
+  "note": "gift"
+ },
+ {
+  "id": "T0018",
+  "date": "2026-05-15",
+  "vendor": "Blue Fork Bistro   ",
+  "amount": "119.16",
+  "category": "Food & Dining",
+  "note": "paid by card"
+ }
+]

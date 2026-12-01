@@ -1,0 +1,82 @@
+[
+ {
+  "id": "T0037",
+  "date": "05/17/2026",
+  "vendor": "Wellness  Clinic",
+  "amount": "312.06",
+  "category": "health",
+  "note": "paid by card"
+ },
+ {
+  "id": "T0008",
+  "date": "26/7/2026",
+  "vendor": "fiber net",
+  "amount": "$225.52",
+  "category": "bills",
+  "note": "shared with roommate"
+ },
+ {
+  "id": "T0036",
+  "date": "2026-04-17",
+  "vendor": "mETRO tRANSIT",
+  "amount": "52.65",
+  "category": "transport",
+  "note": ""
+ },
+ {
+  "id": "T0047",
+  "date": "2026-04-03",
+  "vendor": "Cable Depot",
+  "amount": "56.65",
+  "category": "office",
+  "note": ""
+ },
+ {
+  "id": "T0023",
+  "date": "2026-01-24",
+  "vendor": "Print Hub",
+  "amount": "63.69",
+  "category": "Office",
+  "note": "receipt attached"
+ },
+ {
+  "id": "T0040",
+  "date": "03/25/2026",
+  "vendor": "Paper Trail Supply",
+  "amount": "26.46",
+  "category": "work",
+  "note": "receipt attached"
+ },
+ {
+  "id": "T0042",
+  "date": "18 May 2026",
+  "vendor": "Sunrise Diner",
+  "amount": "$6.46",
+  "category": "Food & Dining",
+  "note": "gift"
+ },
+ {
+  "id": "T0039",
+  "date": "15 Dec 2026",
+  "vendor": "riverside lofts",
+  "amount": "USD 2269.43",
+  "category": "Rent",
+  "note": ""
+ },
+ {
+  "id": "T0019",
+  "date": "20261025",
+  "vendor": "Maple Court Apartments   ",
+  "amount": "1428.85",
+  "category": "rent",
+  "note": "gift"
+ },
+ {
+  "id": "T0038",
+  "date": "2026-04-25",
+  "vendor": "Taco Lane",
+  "amount": "35.24",
+  "category": "Dining",
+  "note": "“auto-pay”"
+ }
+]

@@ -1,0 +1,12 @@
+seed 999: 50 golden, 60 messy rows
+  precleaned: 60 -> 50 rows
+  qwen2.5:7b: net 95.1%  fixed 79/82  broken 1  dups 0  junk 0  dropped 0  [5 req, 46s, 1 unparsed]
+    date: 90% (19/21)
+      missed T0025: '20260725' -> '20260725' (golden '2026-07-25')
+      missed T0049: '4/4/26' -> '2026-04-14' (golden '2026-04-04')
+    vendor: 100% (18/18)
+      broke  T0014: 'Oak Street Property' -> 'Maple Court Apartments' (golden 'Oak Street Property')
+    amount: 100% (16/16)
+    category: 95% (20/21)
+      missed T0044: '  office supplies' -> 'office supplies' (golden 'office')
+    note: 100% (6/6)

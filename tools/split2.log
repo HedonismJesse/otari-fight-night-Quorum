@@ -1,0 +1,19 @@
+seed 999: 50 golden, 60 messy rows
+  precleaned: 60 -> 50 rows
+  qwen2.5:7b: net 86.6%  fixed 73/82  broken 2  dups 0  junk 0  dropped 0  [15 req, 140s, 2 unparsed]
+    date: 95% (20/21)
+      missed T0008: '26/7/2026' -> '2026-07-06' (golden '2026-07-26')
+    vendor: 83% (15/18)
+      missed T0008: 'fiber net' -> 'fiber net' (golden 'Fiber Net')
+      missed T0036: 'mETRO tRANSIT' -> 'mETRO tRANSIT' (golden 'Metro Transit')
+      missed T0039: 'riverside lofts' -> 'riverside lofts' (golden 'Riverside Lofts')
+    amount: 94% (15/16)
+      missed T0012: '64.410' -> '90.61' (golden '64.41')
+      broke  T0015: '127.35' -> '85.60' (golden '127.35')
+    category: 81% (17/21)
+      missed T0023: 'Office' -> 'Office' (golden 'office')
+      missed T0040: 'work' -> 'work' (golden 'office')
+      missed T0043: 'housing' -> 'housing' (golden 'rent')
+      missed T0044: '  office supplies' -> 'office supplies' (golden 'office')
+    note: 100% (6/6)
+      broke  T0015: 'reimbursable' -> 'gift' (golden 'reimbursable')

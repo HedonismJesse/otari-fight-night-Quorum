@@ -1,0 +1,112 @@
+```python
+import json
+
+def repair_row(row):
+    # date
+    if '/' in row['date']:
+        parts = row['date'].split('/')
+        if len(parts[0]) == 4:
+            year, month, day = int(parts[0]), int(parts[1]), int(parts[2])
+        else:
+            month, day = int(parts[0]), int(parts[1])
+            year = 2026
+        row['date'] = f"{year:04}-{month:02}-{day:02}"
+    elif '.' in row['date']:
+        year, month, day = map(int, row['date'].split('.'))
+        row['date'] = f"{year:04}-{month:02}-{day:02}"
+    elif ' ' in row['date']:
+        date_parts = row['date'].split()
+        if len(date_parts) == 3:
+            month_name = date_parts[0]
+            day, year = int(date_parts[1]), int(date_parts[2])
+            month = {'Jan': 1, 'Feb': 2, 'Mar': 3, 'Apr': 4, 'May': 5,
+                     'Jun': 6, 'Jul': 7, 'Aug': 8, 'Sep': 9, 'Oct': 10,
+                     'Nov': 11, 'Dec': 12}[month_name]
+            row['date'] = f"{year:04}-{month:02}-{day:02}"
+        else:
+            raise ValueError("Invalid date format")
+    elif len(row['date']) == 8:
+        year, month, day = map(int, row['date'])
+        row['date'] = f"{year:04}-{month:02}-{day:02}"
+
+    # amount
+    if not isinstance(row['amount'], str):
+        raise ValueError("Invalid amount format")
+    parts = row['amount'].replace(',', '').split('.')
+    if len(parts) > 2:
+        raise ValueError("Invalid amount format")
+    if len(parts[0]) == 1 and len(parts) == 2:
+        parts[0] += '0'
+    if len(parts) == 1:
+        parts.append('00')
+    row['amount'] = '.'.join(parts)
+
+    # swap
+    if row['category'].isdigit():
+        row['category'], row['amount'] = row['amount'], row['category']
+
+    # vendor
+    row['vendor'] = row['vendor'].strip().replace('\t', ' ').replace('  ', ' ')
+    vendors = {
+        "groceries": ["Whole Harvest Market", "Corner Grocer", "Fresh Fields",
+                      "Daily Pantry"],
+        "dining": ["Blue Fork Bistro", "Taco Lane", "Noodle House", "Sunrise Diner"],
+        "transport": ["Metro Transit", "City Cab Co", "Rapid Rail", "Blue Line Scooters"],
+        "utilities": ["Northside Power", "Clearwater Utility", "Fiber Net",
+                      "Metro Gas"],
+        "rent": ["Maple Court Apartments", "Riverside Lofts", "Oak Street Property"],
+        "entertainment": ["Starlight Cinema", "Vinyl Vault", "Game Den",
+                          "Riverside Theater"],
+        "health": ["Greenleaf Pharmacy", "Summit Dental", "Wellness Clinic",
+                   "Clear Vision Optics"],
+        "office": ["Paper Trail Supply", "Desk Depot", "Print Hub", "Cable Depot"]
+    }
+    for category, vendor_list in vendors.items():
+        for vendor in vendor_list:
+            if row['vendor'].casefold() == vendor.casefold():
+                row['vendor'] = vendor
+                break
+
+    # category
+    if not isinstance(row['category'], str):
+        raise ValueError("Invalid category format")
+    row['category'] = row['category'].strip().lower()
+    if row['category'] in ['groceries', 'dining', 'transport',
+                           'utilities', 'rent', 'entertainment', 'health',
+                           'office']:
+        pass
+    elif row['vendor']:
+        for category, vendor_list in vendors.items():
+            for vendor in vendor_list:
+                if row['vendor'].casefold() == vendor.casefold():
+                    row['category'] = category
+                    break
+
+    # note
+    if not isinstance(row['note'], str):
+        raise ValueError("Invalid note format")
+    row['note'] = row['note'].strip().replace('\u2018', '').replace('\u2019', '')
+
+    return row
+
+
+rows = [
+    {"id": "T0012", "date": "08/04/2026", "vendor": "Starlight Cinema",
+     "amount": "64.410", "category": "\tentertainment", "note": ""},
+    {"id": "T0005", "date": "2026.03.28", "vendor": "FIBER NET",
+     "amount": "67.93", "category": "utilities", "note": ""},
+    {"id": "T0007", "date": "1/24/26", "vendor": "pAPER tRAIL sUPPLY",
+     "amount": "55.72", "category": "office", "note": ""},
+    {"id": "T0011", "date": "2026-09-21", "vendor": "Fresh Fields",
+     "amount": "34.86", "category": "supermarket", "note": "paid by card"},
+    {"id": "T0003", "date": "2026-12-25", "vendor": "Fresh Fields",
+     "amount": "80.45", "category": "groceries", "note": "  monthly"},
+    {"id": "T0043", "date": "2026-06-04", "vendor": "Oak Street Property",
+     "amount": "$ 1326.37", "category": "housing", "note": "reimbursable"},
+    {"id": "T0020", "date": "2026.09.28", "vendor": "Paper Trail Supply",
+     "amount": "87.71", "category": "office", "note": "paid by card"},
+    {"id": "T0025", "date": "20260725", "vendor": "Oak Street Property",
+     "amount": "1383.80", "category": "rent", "note": ""},
+    {"id": "T0032", "date": "2026-01-13", "vendor": "Rapid Rail",
+     "amount": "35.78", "category": "transportation   ",
+     "note": "gift"},

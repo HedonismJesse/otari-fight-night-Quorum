@@ -1,0 +1,82 @@
+[
+ {
+  "id": "T0015",
+  "date": "2026-01-15",
+  "vendor": "Whole Harvest Market",
+  "amount": "127.35",
+  "category": "groceries",
+  "note": "reimbursable"
+ },
+ {
+  "id": "T0024",
+  "date": "2026-06-14",
+  "vendor": "Blue Fork Bistro",
+  "amount": "94.61",
+  "category": "dining",
+  "note": "receipt attached"
+ },
+ {
+  "id": "T0026",
+  "date": "2026-11-22",
+  "vendor": "Northside Power",
+  "amount": "231.01",
+  "category": "utilities",
+  "note": "gift"
+ },
+ {
+  "id": "T0044",
+  "date": "2026-04-21",
+  "vendor": "Cable Depot",
+  "amount": "USD 175.76",
+  "category": "office supplies",
+  "note": "reimbursable"
+ },
+ {
+  "id": "T0041",
+  "date": "2026-09-18",
+  "vendor": "Corner Grocer",
+  "amount": "98.88",
+  "category": "groceries",
+  "note": "reimbursable"
+ },
+ {
+  "id": "T0049",
+  "date": "2026-04-22",
+  "vendor": "Maple Court Apartments",
+  "amount": "1551.00",
+  "category": "rent",
+  "note": "gift"
+ },
+ {
+  "id": "T0028",
+  "date": "2026-04-25",
+  "vendor": "Starlight Cinema",
+  "amount": "83.65",
+  "category": "entertainment",
+  "note": ""
+ },
+ {
+  "id": "T0031",
+  "date": "2026-03-02",
+  "vendor": "Greenleaf Pharmacy",
+  "amount": "272.97",
+  "category": "health",
+  "note": "receipt attached"
+ },
+ {
+  "id": "T0035",
+  "date": "2026-08-05",
+  "vendor": "Riverside Theater",
+  "amount": "135.85",
+  "category": "entertainment",
+  "note": ""
+ },
+ {
+  "id": "T0009",
+  "date": "2026-03-15",
+  "vendor": "Daily Pantry",
+  "amount": "85.60",
+  "category": "supermarket",
+  "note": "gift"
+ }
+]

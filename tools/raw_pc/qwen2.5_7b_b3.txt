@@ -1,0 +1,12 @@
+[
+    {"id": "T0016", "date": "2026-02-18", "vendor": "Sunrise Diner", "amount": "41.71", "category": "dining", "note": "receipt attached"},
+    {"id": "T0022", "date": "2026-05-12", "vendor": "Desk Depot", "amount": "4.70", "category": "office", "note": "shared with roommate"},
+    {"drop": true},
+    {"id": "T0033", "date": "2026-02-23", "vendor": "Taco Lane", "amount": "90.83", "category": "dining", "note": "receipt attached"},
+    {"id": "T0001", "date": "2026-10-19", "vendor": "Sunrise Diner", "amount": "61.11", "category": "dining", "note": "shared with roommate"},
+    {"id": "T0030", "date": "2026-10-25", "vendor": "Desk Depot", "amount": "76.14", "category": "office", "note": "reimbursable"},
+    {"id": "T0014", "date": "2026-08-02", "vendor": "Oak Street Property", "amount": "2060.39", "category": "rent", "note": "paid by card"},
+    {"id": "T0010", "date": "2026-04-08", "vendor": "Metro Transit", "amount": "64.06", "category": "transport", "note": "monthly"},
+    {"id": "T0029", "date": "2026-01-13", "vendor": "Vinyl Vault", "amount": "24.35", "category": "entertainment", "note": "reimbursable"},
+    {"drop": true}
+]

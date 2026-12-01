@@ -153,15 +153,44 @@ def main() -> None:
     ap.add_argument("--preset", default="medium")
     ap.add_argument("--fails", type=int, default=6, help="max failing cells to print per column")
     ap.add_argument("--rawdir", default=None, help="capture raw model outputs per batch here")
+    ap.add_argument("--preclean", action="store_true", help="strip junk+dedupe first (production post-drops flow)")
+    ap.add_argument("--chain", default=None, help="comma-separated prompts to run in sequence")
     args = ap.parse_args()
 
     prompt = Path(args.prompt).read_text(encoding="utf-8")
     for seed in [int(s) for s in args.seeds.split(",")]:
         golden, messy = generate(seed, args.rows, args.preset)
         print(f"seed {seed}: {len(golden)} golden, {len(messy)} messy rows")
+        if args.preclean:
+            from policy_oracle import squash, VENDOR_LOOKUP
+            rows = [dict(r) for r in messy if str(r.get("id", "")).strip()]
+            by_id = {}
+            order = []
+            for r in rows:
+                rid = str(r["id"]).strip()
+                if rid not in by_id:
+                    order.append(rid)
+                by_id.setdefault(rid, []).append(r)
+            cleaned_rows = []
+            for rid in order:
+                copies = by_id[rid]
+                copies.sort(key=lambda row: 0 if squash(row.get("vendor", "")).lower() in VENDOR_LOOKUP else 1)
+                cleaned_rows.append(copies[0])
+            print(f"  precleaned: {len(messy)} -> {len(cleaned_rows)} rows")
+            messy = cleaned_rows
+        if args.chain:
+            prompts = [Path(x.strip()).read_text(encoding="utf-8") for x in args.chain.split(",")]
         for model in args.models.split(","):
             model = model.strip()
-            cleaned, stats = run_policy(prompt, model, messy, args.batch, args.rawdir)
+            if args.chain:
+                rows = [dict(r) for r in messy]
+                stats = {"requests": 0, "seconds": 0.0, "unparsed_rows": 0}
+                for cp in prompts:
+                    rows, st = run_policy(cp, model, rows, args.batch)
+                    stats["requests"] += st["requests"]; stats["seconds"] += st["seconds"]; stats["unparsed_rows"] += st["unparsed_rows"]
+                cleaned = rows
+            else:
+                cleaned, stats = run_policy(prompt, model, messy, args.batch, args.rawdir)
             g = grade(golden, messy, cleaned)
             print(
                 f"  {model}: net {g.repair_pct}%  fixed {g.fixed}/{g.problems}  broken {g.broken}  "

@@ -1,0 +1,86 @@
+```python
+import json
+from datetime import datetime
+
+# Define the canonical vendor list
+canonical_vendors = {
+    "groceries": ["Whole Harvest Market", "Corner Grocer", "Fresh Fields", "Daily Pantry"],
+    "dining": ["Blue Fork Bistro", "Taco Lane", "Noodle House", "Sunrise Diner"],
+    "transport": ["Metro Transit", "City Cab Co", "Rapid Rail", "Blue Line Scooters"],
+    "utilities": ["Northside Power", "Clearwater Utility", "Fiber Net", "Metro Gas"],
+    "rent": ["Maple Court Apartments", "Riverside Lofts", "Oak Street Property"],
+    "entertainment": ["Starlight Cinema", "Vinyl Vault", "Game Den", "Riverside Theater"],
+    "health": ["Greenleaf Pharmacy", "Summit Dental", "Wellness Clinic", "Clear Vision Optics"],
+    "office": ["Paper Trail Supply", "Desk Depot", "Print Hub", "Cable Depot"]
+}
+
+# Define the canonical note list
+canonical_notes = ["monthly", "reimbursable", "shared with roommate", "receipt attached", "paid by card", "auto-pay", "gift"]
+
+def repair_date(date):
+    # Parse date in various formats
+    for fmt in ["%m/%d/%Y", "%m/%d/%y", "%Y.%m.%d", "%B %d, %Y", "%B %d, %y"]:
+        try:
+            return datetime.strptime(date, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+    # If no format matches, return the original date
+    return date
+
+def repair_amount(amount):
+    # Remove non-digit characters and trailing zeros
+    amount = ''.join(c for c in amount if c.isdigit() or c == '.')
+    parts = amount.split('.')
+    if len(parts) > 1:
+        parts[1] = parts[1].ljust(2, '0')
+    return '.'.join(parts)
+
+def repair_vendor(vendor):
+    # Strip whitespace and match against canonical list
+    vendor = vendor.strip().replace('\t', ' ').replace('  ', ' ')
+    for category, vendors in canonical_vendors.items():
+        for v in vendors:
+            if vendor.lower() == v.lower():
+                return v
+
+def repair_category(category):
+    # If empty, derive from vendor
+    if not category:
+        vendor = repair_vendor(category)
+        if vendor:
+            for cat, vendors in canonical_vendors.items():
+                if vendor in vendors:
+                    return cat
+    # Strip whitespace and match against canonical list
+    category = category.strip().lower()
+    for c in ["groceries", "dining", "transport", "utilities", "rent", "entertainment", "health", "office"]:
+        if category == c or category in canonical_vendors[c]:
+            return c
+
+def repair_note(note):
+    # Remove curly quotes and strip whitespace
+    note = note.strip().replace('\u2018', '').replace('\u2019', '')
+    for n in canonical_notes:
+        if note.lower() == n:
+            return n
+
+# Process each row
+rows = []
+for row in input_rows:
+    id = row["id"]
+    date = repair_date(row["date"])
+    vendor = repair_vendor(row["vendor"])
+    amount = repair_amount(row["amount"])
+    category = repair_category(row["category"])
+    note = repair_note(row["note"])
+
+    # Check for junk rows and duplicates
+    if not id or (rows and rows[-1]["id"] == id):
+        rows.append({"drop": True, **row})
+    else:
+        rows.append({"id": id, "date": date, "vendor": vendor, "amount": amount, "category": category, "note": note})
+
+# Output the corrected rows as a JSON array
+output = json.dumps(rows, indent=0)
+print(output)
+```
