@@ -120,3 +120,52 @@ files captures (card/team/prompt) are GOOD and reusable; deadline 2026-12-02 20:
 - Devin browser preview tab (localhost:8000) is signed in now — but the CAPTURE browser (Edge kiosk) will need its own sign-in.
 - NOTE: dashboard sign-in session is cookie-based; capture profile must sign in BEFORE recording (key never on screen).
 - Next: explore dashboard pages for live-fight visual value, build mockup composite, user approval, then capture.
+
+## 2026-12-02 ~11:15 — RETAKE DESIGN PROPOSED, awaiting user answers (committed f2bc395)
+DESIGN (pending approval):
+1. Face cut to ~5s hook only (assemble_final.py --face-cut already supports arbitrary cut time)
+2. Fight block = Otari dashboard FULLSCREEN: Edge kiosk at http://localhost:8000/requests (signed in),
+   scripted clicks on refresh icon every ~8s during capture (page does NOT auto-poll — verified "Updated 2m ago";
+   refetchInterval exists in bundle but too slow/disabled for requests page)
+3. Terminal pip bottom-right ~35% width, LARGE FONT, whole fight; score output visible there at fight end
+   aligning with narration "53 requests for the whole fight" (~t=60-64s)
+4. card/team/prompt sections: REUSE existing files.mp4 captures (good) + zoom-punches on key numbers in post
+OPEN QUESTIONS TO USER: (1) pip yes/no (2) dashboard correct surface?
+KEY UNRESOLVED TECHNICAL WORK:
+- Edge kiosk capture profile must sign into dashboard BEFORE recording: paste OTARI_MASTER_KEY (from .env,
+  exact bytes via python regex) into sign-in field, submit, verify requests page renders, THEN capture.
+  Cookie persists in the kiosk profile dir (video/capture_edge_profile or wherever record_capture.ps1 points).
+- Terminal large font: conhost font size must be cranked BEFORE capture (or use Windows Terminal with zoom).
+- Refresh-clicker: pyautogui/powershell click at fixed coords of refresh icon in fullscreen kiosk — measure
+  coords during rehearsal; clicks every 8s for fight duration (~4min => ~30 clicks).
+- capture scripts: video/run_capture_session.py + record_capture.ps1 need layout adaptation (dashboard instead of terminal primary).
+- fight re-run overwrites fight card: backup/restore scripts exist and are proven (video/backup_frozen_card.ps1, restore_frozen_card.ps1).
+- .env must stay ROWS=50/SEED=999/PRESET=medium; fight needs PYTHONUTF8=1. uv run fight.py in repo root.
+TIMING: deadline 2026-12-02 20:59 PT. Now ~11:15 PT. Remaining chain ~2h incl user upload+form. Comfortable but no slack for second redesign.
+
+## 2026-12-02 ~11:35 — THE REAL TARGET SURFACE FOUND: demo/ app (user correction)
+User verdicts: terminal pip REJECTED unless showing something specific; "we are making an app/ui that
+I or a judge could use"; otari dashboard "barely" passes and "it's not the original we made".
+THE ORIGINAL WE MADE = demo/ in the fight-night repo:
+- demo/server.py — small web front for the real cleaning pipeline; NOTHING simulated.
+- LIVE mode: `uv run python demo/server.py` → localhost:8090 — drop a CSV, console streams every model
+  call live (stage, model, rows, seconds), result view diffs messy-vs-cleaned per-cell, marks dropped
+  dup/junk rows, attributes repairs to stages, download clean.csv. Needs stack (.env keys, Otari, Ollama).
+- REPLAY mode: `python demo/server.py --replay` — streams recorded seed-777 fight (686-call feed from
+  demo/replay/calls.jsonl), no stack needed. Health pills say "replay". NOTE: seed-777/686-call is the
+  OLD ensemble-era fight — mismatched with final narration (53 requests, seed 999).
+- demo/presentation.csv — 10-row cast drawn from real scored file, every corruption class, ~130 model
+  calls in 3-5 min live — "sized for a screen recording" per demo/README.md.
+- STALE CONTENT ALERT: demo/static/index.html hero says "Five small local models vote on every cell",
+  "+65.9 points", "12.9 GB" — ensemble-era numbers. Final truth: quorum-fast 3-stage, +66.3, 4.68 GB,
+  53 requests, seed 999. Demo runs team-quorum.yml per README — may need updating to final team.
+OPEN DESIGN QUESTION for user: what pairs with frozen narration "this is the full fight, ~4 minutes,
+sped up, stock team first then mine"? Options: (a) live presentation.csv drop (real work, not the scored
+fight), (b) capture a fresh replay feed of the real seed-999 fight and replay it, (c) demo UI for my-team
+portion + something else for stock. USER KNOWS their exact narration words — confirm pairing before capture.
+
+## STORAGE-LIMITATION META (user demand: stop the bleeding)
+Verified diagnosis: history_*.md keeps all message HEADERS but assistant/tool bodies are elided; only
+user messages survive. Design discussions are unrecoverable. USER RULE going forward: this CONTINUATION.md
+is the durable work log — append every significant work item AS DONE, commit frequently. Post-deadline
+systemic fix (session transcript archival infra) is parked, not forgotten.
