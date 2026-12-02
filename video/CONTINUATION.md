@@ -241,3 +241,15 @@ TIMING: now 12:05 PT, deadline 20:59 PT. Chain: capture prep 45m, capture 10m, a
 - regression doc written: ai-hub/Docs/agents/DEVIN_SESSION_CAPABILITY_REGRESSION_2026-12-02.md (uncommitted)
 - check round 1: fixed visibility-on-clip lint x78, repline word spans, type floor bumps, kick hold extended
 - NEXT: check round 2 -> snapshot visual review -> USER CHECKPOINT -> render (~4892 frames, budget 30-80min)
+
+## 2026-12-02 ~12:50 — RENDER v1 IN FLIGHT
+- visual verification passed on snapshots: decision cards commercial-grade over dimmed yaml,
+  verdict lines over dimmed diff table, kick readable, final card clean (dim lifts as payoff)
+- repline collision fixed (was exactly on hero stat-card row; moved to top 195)
+- CORRUPTION INCIDENT: python default cp1252 encoding mangled callouts.html (em-dashes) — full rewrite.
+  RULE: always encoding='utf-8' in python file ops on Windows; verify patches applied (silent replace failure bit twice)
+- captions: 68 groups (verdict zone suppressed 147.5+ — big type carries it)
+- render cmd: hyperframes render . --video-frame-format png --workers 4 --output renders/final_commercial_v1.mp4
+- remaining risks: audio mix unmeasured, motion feel unverified, caption crossfades in motion
+- user chain pending: SUBMISSION.md friction answers (their words), github publication (no gh cli — web ui),
+  youtube upload, dorahacks submit

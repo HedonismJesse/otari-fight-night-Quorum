@@ -7,38 +7,36 @@
     font-size: 80px; font-weight: 700; letter-spacing: -0.02em; color: #e8ecf3; line-height: 1.15;
     text-shadow: 0 2px 18px rgba(0,0,0,0.75); }
   .kw .w { display: inline-block; white-space: pre; }
-  .kw2 { top: 510px; font-size: 52px; font-weight: 400; }
+  .kw2 { top: 640px; font-size: 52px; font-weight: 400; }
 
-  .chip { position: absolute; left: 96px; top: 88px; background: rgba(8,11,16,0.78);
+  .chip { position: absolute; left: 96px; top: 88px; background: rgba(8,11,16,0.93);
     border: 1px solid #232a38; border-left: 3px solid #c8f04a; border-radius: 6px;
     padding: 14px 22px; max-width: 1060px; }
   .chip .t { font-size: 30px; color: #e8ecf3; font-weight: 700; letter-spacing: 0.01em; }
   .chip .s { font-size: 24px; color: #8a93a6; margin-top: 6px; line-height: 1.4; }
   .chip .s b { color: #c8f04a; font-weight: 700; }
-  .chip.small .t { font-size: 24px; font-weight: 400; color: #8a93a6; }
+  .chip.small .t { font-size: 24px; font-weight: 400; color: #c8cdd8; }
   .chip .w { display: inline-block; white-space: pre; }
 
-  #keystat { position: absolute; right: 130px; top: 210px; width: 760px; text-align: right;
+  #keystat { position: absolute; right: 110px; top: 620px; width: 760px; text-align: right;
     font-size: 40px; color: #e8ecf3; line-height: 1.3; text-shadow: 0 2px 16px rgba(0,0,0,0.7); }
   #keystat .n { color: #c8f04a; font-weight: 700; }
-  #keystat .w { display: inline-block; white-space: pre; }
 
-  #repline { position: absolute; left: 0; width: 1920px; top: 330px; text-align: center;
+  #repline { position: absolute; left: 0; width: 1920px; top: 195px; text-align: center;
     font-size: 42px; color: #e8ecf3; text-shadow: 0 2px 18px rgba(0,0,0,0.8); }
   #repline .hl { color: #c8f04a; font-weight: 700; }
-  #repline .w { display: inline-block; white-space: pre; }
 
-  #statpanel { position: absolute; right: 110px; top: 150px; width: 620px;
-    background: rgba(8,11,16,0.82); border: 1px solid #232a38; border-radius: 10px; padding: 26px 30px; }
+  #statpanel { position: absolute; right: 110px; top: 150px; width: 660px;
+    background: rgba(8,11,16,0.92); border: 1px solid #232a38; border-radius: 10px; padding: 24px 30px 28px; }
   #statpanel .head { font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; color: #8a93a6; margin-bottom: 14px; }
-  #statpanel .row { margin: 10px 0; opacity: 0; }
-  #statpanel .big { font-size: 62px; font-weight: 700; color: #c8f04a; letter-spacing: -0.02em; line-height: 1.05; }
+  #statpanel .row { margin: 16px 0 0 0; opacity: 0; line-height: 1.3; }
+  #statpanel .big { font-size: 56px; font-weight: 700; color: #c8f04a; letter-spacing: -0.02em; line-height: 1.05; }
   #statpanel .mid { font-size: 30px; color: #e8ecf3; }
   #statpanel .mid .n { color: #c8f04a; font-weight: 700; }
   #statpanel .sub { font-size: 22px; color: #8a93a6; line-height: 1.4; }
 
   .decision { position: absolute; left: 96px; top: 88px; width: 900px;
-    background: rgba(8,11,16,0.78); border: 1px solid #232a38; border-left: 3px solid #c8f04a;
+    background: rgba(8,11,16,0.93); border: 1px solid #232a38; border-left: 3px solid #c8f04a;
     border-radius: 6px; padding: 16px 24px; }
   .decision .num { font-size: 20px; color: #c8f04a; letter-spacing: 0.12em; }
   .decision .t { font-size: 32px; color: #e8ecf3; font-weight: 700; margin-top: 2px; }
@@ -46,15 +44,18 @@
   .decision .s b { color: #e8ecf3; font-weight: 700; }
 
   .vline { position: absolute; left: 0; width: 1920px; text-align: center; opacity: 0;
-    font-size: 44px; color: #e8ecf3; text-shadow: 0 2px 18px rgba(0,0,0,0.85); }
+    font-size: 46px; color: #e8ecf3; text-shadow: 0 2px 20px rgba(0,0,0,0.9); }
   .vline .n { color: #c8f04a; font-weight: 700; }
-  .vline .strike { color: #8a93a6; text-decoration: line-through; text-decoration-color: rgba(240,160,74,0.8); }
-  #kick { position: absolute; left: 0; width: 1920px; top: 420px; text-align: center; opacity: 0;
-    font-size: 36px; color: #8a93a6; line-height: 1.5; text-shadow: 0 2px 16px rgba(0,0,0,0.85); }
+  .vline .strike { color: #8a93a6; text-decoration: line-through; text-decoration-color: rgba(240,160,74,0.9); }
+  #kick { position: absolute; left: 0; width: 1920px; top: 430px; text-align: center; opacity: 0;
+    font-size: 36px; color: #b8bec9; line-height: 1.55; text-shadow: 0 2px 18px rgba(0,0,0,0.9); }
   #kick b { color: #e8ecf3; font-weight: 700; }
 </style>
 
 <div id="root" data-composition-id="callouts" data-width="1920" data-height="1080">
+
+  <div id="dim" class="clip" data-start="97.5" data-duration="60.6"
+    style="position:absolute; inset:0; background:#06080c; opacity:0"></div>
 
   <!-- B1 face zone: kinetic hook -->
   <div class="kw clip" id="k-hammer" data-start="2.55" data-duration="2.05"><span class="w">a </span><span class="w">bigger </span><span class="w">hammer.</span></div>
@@ -64,7 +65,7 @@
   <div class="chip small clip" id="c-ensemble" data-start="7.2" data-duration="5.8"><span class="t">five models — a committee vote on every cell</span></div>
   <div class="chip small clip" id="c-gb" data-start="13.0" data-duration="4.6"><span class="t">13 GB of weights — and it scored 100%</span></div>
   <div id="keystat" class="clip" data-start="17.8" data-duration="5.9">at <span class="n">686 requests</span> · <span class="n">21 minutes</span> a fight</div>
-  <div id="repline" class="clip" data-start="24.2" data-duration="4.9"><span class="w">what </span><span class="w">you\'re </span><span class="w">watching </span><span class="w">is </span><span class="hl"><span class="w">what </span><span class="w">replaced </span><span class="w">it</span></span></div>
+  <div id="repline" class="clip" data-start="24.2" data-duration="4.9">what you're watching is <span class="hl">what replaced it</span></div>
 
   <!-- B2 fight chips -->
   <div class="chip small clip" id="f-sped" data-start="29.4" data-duration="5.2"><span class="t">the full fight — sped up here · every call real</span></div>
@@ -78,8 +79,8 @@
   <div id="statpanel" class="clip" data-start="65.5" data-duration="29.2">
     <div class="head">fight card — seed 999</div>
     <div class="row big" id="sp-1">net repair 100%</div>
-    <div class="row sub" id="sp-2">every problem fixed · zero clean cells broken · zero duplicates kept</div>
-    <div class="row mid" id="sp-3"><span class="n">+66.3</span> vs stock</div>
+    <div class="row sub" id="sp-2">every problem fixed — zero clean cells broken</div>
+    <div class="row mid" id="sp-3"><span class="n">+66.3</span> vs stock · zero duplicates kept</div>
     <div class="row mid" id="sp-4"><span class="n">53 requests</span> · 84 seconds</div>
     <div class="row mid" id="sp-5"><span class="n">4.7 GB</span> of model weights</div>
     <div class="row mid" id="sp-6"><span class="n">100%</span> served locally</div>
@@ -104,9 +105,9 @@
 
   <!-- B5 verdict -->
   <div class="vline clip" id="v-1" data-start="148.1" data-duration="5.4" style="top:250px">same <span class="n">100%</span> as the ensemble</div>
-  <div class="vline clip" id="v-2" data-start="149.9" data-duration="5.4" style="top:330px"><span class="n">53 requests</span> instead of <span class="strike">686</span></div>
-  <div class="vline clip" id="v-3" data-start="151.7" data-duration="5.4" style="top:410px"><span class="n">84 seconds</span> instead of <span class="strike">21 minutes</span></div>
-  <div id="kick" class="clip" data-start="154.4" data-duration="7.6">the work was never hard —<br/><b>just easy to do wrong in ways that look like model limits</b></div>
+  <div class="vline clip" id="v-2" data-start="149.9" data-duration="5.4" style="top:340px"><span class="n">53 requests</span> instead of <span class="strike">686</span></div>
+  <div class="vline clip" id="v-3" data-start="151.7" data-duration="5.4" style="top:430px"><span class="n">84 seconds</span> instead of <span class="strike">21 minutes</span></div>
+  <div id="kick" class="clip" data-start="154.4" data-duration="7.0">the work was never hard —<br/><b>just easy to do wrong in ways that look like model limits</b></div>
 
 </div>
 
@@ -134,7 +135,7 @@
   chipIn("#c-ensemble", 7.25); out("#c-ensemble", 12.95);
   chipIn("#c-gb", 13.05); out("#c-gb", 17.55);
   chipIn("#keystat", 17.85); out("#keystat", 23.65);
-  wordsIn("#repline", 24.3, 0.05); out("#repline", 29.0);
+  chipIn("#repline", 24.35); out("#repline", 29.0);
 
   // B2 fight chips
   chipIn("#f-sped", 29.5); out("#f-sped", 34.5);
@@ -153,6 +154,11 @@
   }
   tl.to("#statpanel", { opacity: 0, filter: "blur(6px)", duration: 0.15, ease: "power2.in" }, 94.45);
 
+  // dim: rises for the decisions, holds through the verdict, lifts for the clean card payoff
+  tl.to("#dim", { opacity: 0.55, duration: 0.5, ease: "power2.inOut" }, 97.9);
+  tl.to("#dim", { opacity: 0.5, duration: 0.4, ease: "power2.inOut" }, 147.9);
+  tl.to("#dim", { opacity: 0, duration: 0.55, ease: "power2.inOut" }, 157.85);
+
   // B4 decisions — blur swaps
   chipIn("#d-label", 95.0); out("#d-label", 98.3);
   chipIn("#d-1", 98.6); out("#d-1", 111.4);
@@ -168,7 +174,7 @@
   tl.to(["#v-1", "#v-2", "#v-3"], { opacity: 0, filter: "blur(5px)", duration: 0.18, ease: "power2.in" }, 153.6);
   tl.fromTo("#kick", { opacity: 0, filter: "blur(6px)" },
     { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 154.5);
-  tl.to("#kick", { opacity: 0, duration: 0.25, ease: "power2.in" }, 161.55);
+  tl.to("#kick", { opacity: 0, duration: 0.25, ease: "power2.in" }, 161.15);
 
   window.__timelines = window.__timelines || {};
   window.__timelines["callouts"] = tl;

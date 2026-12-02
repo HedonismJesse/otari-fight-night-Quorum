@@ -22,7 +22,8 @@ if cur:
         groups.append(cur)
 
 clips, tweens = [], []
-for gi, g in enumerate(groups):
+shown = [g for g in groups if g[0]['start'] < 147.5]
+for gi, g in enumerate(shown):
     gs = max(0.1, g[0]['start'] - 0.06)
     ge = g[-1]['end'] + 0.12
     wid = f'cap{gi}'
@@ -58,4 +59,4 @@ comp = f'''<template>
 </template>
 '''
 open('compositions/captions.html', 'w', encoding='utf-8').write(comp)
-print(f'captions.html: {len(groups)} groups from {len(words)} words')
+print(f'captions.html: {len(shown)} groups from {len(words)} words')
