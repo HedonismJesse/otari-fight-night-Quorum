@@ -169,3 +169,32 @@ Verified diagnosis: history_*.md keeps all message HEADERS but assistant/tool bo
 user messages survive. Design discussions are unrecoverable. USER RULE going forward: this CONTINUATION.md
 is the durable work log — append every significant work item AS DONE, commit frequently. Post-deadline
 systemic fix (session transcript archival infra) is parked, not forgotten.
+
+## 2026-12-02 ~12:05 — DEMO-UI RETAKE PLAN (validated live, decision-grade)
+VERIFIED FACTS:
+- demo live mode runs team.yml (quorum-fast, the SUBMITTED team) — health: {"team":"team.yml","otari":"up","ollama":"0.30.8"}
+- smoke run aa76ba5f8e: presentation.csv 10 rows in → 8 out, 13 cells repaired correctly (date/vendor/category right),
+  1 dup copy + 1 junk dropped, 11 calls, 20.4s. quorum-fast is FAST — the efficiency is the point.
+- demo server: `uv run python demo/server.py` port 8090, NO AUTH — massive capture simplification vs dashboard.
+- stale hero FIXED in index.html: now "CSV repair, copied — never invented." / +66.3 / 4.68 GB / correct policy copy.
+- result view: per-cell diffs keyed by id, dropped rows, meta. stage attribution degrades to "clean" for non-vote stages (cosmetic).
+CAPTURE DESIGN (the plan):
+- 0-5s face hook (trim existing face.mp4)
+- 5-27s: demo hero/dropzone on screen under ensemble backstory; cut line "what you're watching is what replaced it" (26.8s) lands ON the app
+- ~27s: the drop happens, console streams live model calls (stage chips + per-call rows: stage/model/rows/seconds, polls 900ms)
+- 27-64s: streaming run timelapsed into fight block; brief (~5s) terminal cutaway from EXISTING captures for the stock-team beat
+  ("stock runs first" — terminal allowed since it shows something specific; everything else is the app)
+- 64-95s card + 95-128 team + 128-148 prompt: EXISTING files.mp4 captures (already verified good)
+- closer (148-163): result view of the demo run (per-cell diffs landing) — candidate; fallback existing card closer
+IMPLEMENTATION NEEDED:
+1. app.js patch: support ?run=<id> query param — page loads/polls an existing run (started via API POST).
+   Honest (real run, real rendering) + useful for judges (shareable run links). ~15 lines in the init code.
+2. Capture flow: Edge kiosk fullscreen localhost:8090 (no auth!); record full screen; script POSTs data/messy.csv
+   (the REAL scored 50-row file — use it, not presentation.csv, for maximum honesty; ~60-90s expected runtime)
+   off-screen; navigate browser to ?run=<id>; console streams; result lands; keep recording through result view.
+   Total capture ~2-3 min continuous, ONE take.
+3. Preflight first: messy.csv must exist in data/ (it does — frozen seed-999 fight data). COPY it aside before use;
+   demo must not write into data/ — demo writes to demo/data/ only (verified: DATA dir is demo-local).
+4. Rehearse once (POST + navigate + screenshots), then capture once.
+5. Assembly: new manifest block for demo capture; assemble_final.py exists; face-cut param exists.
+TIMING: now 12:05 PT, deadline 20:59 PT. Chain: capture prep 45m, capture 10m, assemble 30m, review+upload 40m, publish+submit 40m.
