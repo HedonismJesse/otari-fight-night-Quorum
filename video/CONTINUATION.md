@@ -1,3 +1,38 @@
+# CONTINUATION — state as of 2026-12-02 01:55 local (overnight capture DONE)
+
+## CAPTURES DONE (user asleep; ran unattended ~01:19-01:26)
+- video/captures/fight.mp4 — 360s, 2560x1440. Live seed-999 fight COMPLETE on
+  camera: team 100.0% (83/83, 0 broken, 53 req, 76s, 4.68GB) vs stock 18.1%
+  (+81.9 delta this run). Fight finished by ~175s; rest is idle terminal.
+- video/captures/files.mp4 — 100s continuous Edge-kiosk auto-scroll capture.
+  Section map (montage-verified): card 0-18s, team 20-38s, prompt 40-80s.
+  Clean: no chrome, no popups, no taskbar. KEY FIXES THAT MATTERED: kill
+  fightcap cmd window before files capture; edge kiosk needs pre-warmed
+  user-data-dir (edgeprof2) — fresh profile shows a sync toast LEAKING USER
+  EMAIL for ~15s on first launch; --guest BREAKS kiosk fullscreen.
+- face.mp4 27s as before. Frozen card restored, git-clean verified after.
+- voice-hybrid-v7.wav (2:43.1) is THE master — user approved ("ok, very
+  slightly off if even").
+
+## ASSEMBLY IN QUEUE (~01:54)
+- otari-final-face -> video/renders/final_face_v7.mp4 (face cold-open variant)
+- otari-final-screen -> video/renders/final_screen_v7.mp4 (screen-only)
+- capture_manifest.json = face variant; capture_manifest_noface.json without.
+- fit factors: card/team/closer slowed 1.5-1.8x (acceptable: legibility);
+  fight 4.7x speedup (narration says sped up); prompt ~2x speedup.
+
+## REMAINING (deadline today 8:59 PM PT)
+1. verify_final_video.py both outputs; inspect contact sheets; user watches once.
+2. YouTube unlisted upload — MANUAL user step (no OAuth path).
+3. SUBMISSION.md: fill S4 video link; S3 friction answers need USER VOICE
+   (drafts in HTML comments) — delete comments before publishing.
+4. Public repo: create user-owned repo (HedonismJesse, creds in GCM), add
+   remote (name undecided, user said decide later), push main. NEVER origin.
+5. DoraHacks submit: repo+video links, email only in form.
+6. Selective commit housekeeping — pipeline scripts already committed 01:xx
+   in commit "video: final-submission capture and conform pipeline".
+
+## Older state below (v1-v6 voice iterations, capture rehearsal details)
 # CONTINUATION — state as of 2026-12-02 00:20 local
 
 ## VOICE — effectively final pending user ears
@@ -21,7 +56,8 @@
 - preflight_capture.py PASS (otari source-install healthy at
   http://localhost:8000/api/v1/health — Docker NOT used; ollama digests verified
   qwen2.5:3b 357c53fb659c + qwen2.5:7b 845dbda0ea48; frozen card git-clean).
-- Fight capture: cd video && .ecord_capture.cmd fight -LaunchFight
+- Fight capture: cd video && .
+ecord_capture.cmd fight -LaunchFight
   (auto backup/restore frozen card, hidden ffmpeg gdigrab 2560x1440@30,
   visible fight terminal, 12s countdown, 330s fixed duration).
 - Then card/team/prompt/closer captures (~2.5min total). Targets vs v7 timing:
