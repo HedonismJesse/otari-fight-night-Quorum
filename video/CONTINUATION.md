@@ -210,3 +210,13 @@ TIMING: now 12:05 PT, deadline 20:59 PT. Chain: capture prep 45m, capture 10m, a
   is invisible in output but it is not literally a desktop recording).
 - Everything else ready: assembler patched (weighted shares + zoom punch), manifest skeleton written,
   demo UI validated end-to-end, zoom levels tuned (card 1.15/team 1.2/prompt 1.25).
+
+## 2026-12-02 ~10:50 — sessions.db truth + playwright capture path
+- STORAGE ANSWER (user question): nothing is elided. %APPDATA%/devin/cli/sessions.db = 25GB SQLite,
+  message_nodes 1.3M rows full bodies, tool_call_state 311k rows. summaries/history_*.md is a LOSSY DIGEST
+  (headers+user msgs only) — NOT the record. The "missing" design discussion is retrievable (verified:
+  full bodies recovered). Devin session data, not 3t. 3T has ingestion spec Docs/3T/3T_SESSION_HISTORY_INGESTION_SPEC.md.
+- CAPTURE PATH B implemented as parallel insurance: video/capture_demo_pw.py — playwright headless chromium,
+  real browser+app+pipeline, viewport exactly 1920x1080, records webm. Same choreography as physical.
+  User's A/B decision still pending; if A chosen, physical recapture replaces it.
+- capture_demo.py (physical) still exists for path A.
