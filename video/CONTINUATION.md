@@ -253,3 +253,11 @@ TIMING: now 12:05 PT, deadline 20:59 PT. Chain: capture prep 45m, capture 10m, a
 - remaining risks: audio mix unmeasured, motion feel unverified, caption crossfades in motion
 - user chain pending: SUBMISSION.md friction answers (their words), github publication (no gh cli — web ui),
   youtube upload, dorahacks submit
+
+## 2026-12-02 ~13:30 — RENDER v1 COMPLETE + machine-verified
+- video/renders/final_commercial_v1.mp4: 163.1s, 1920x1080p30 h264, mean -17.3dB max -1.1dB, ZERO black gaps
+- render time only ~6min (4 workers) — iteration is cheap, v2/v3 affordable
+- contact sheet renders/final_commercial_v1.contact.jpg — all sections read commercial-grade
+- Studio preview live: http://localhost:3002/#project/video
+- AWAITING user verdict. remaining known nits: bed unvalidated by ear, caption crossfade feel,
+  repline proximity to hero headline (borderline-accepted)
