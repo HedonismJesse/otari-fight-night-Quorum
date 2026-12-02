@@ -220,3 +220,24 @@ TIMING: now 12:05 PT, deadline 20:59 PT. Chain: capture prep 45m, capture 10m, a
   real browser+app+pipeline, viewport exactly 1920x1080, records webm. Same choreography as physical.
   User's A/B decision still pending; if A chosen, physical recapture replaces it.
 - capture_demo.py (physical) still exists for path A.
+
+## 2026-12-02 ~10:35 — final_demo_v7.mp4 RENDERED + machine-verified
+- video/renders/final_demo_v7.mp4: 163.068s, 1920x1080p30, mean -17.3dB max -1.5dB, ZERO black gaps
+- built from: playwright demo capture (demo_pw.webm) + files.mp4 card/team/prompt + face.mp4 5s open
+- contact sheet: video/renders/final_demo_v7.contact.jpg — visual read: face clean, demo hero crisp,
+  streaming visible, card/team/prompt legible with zoom, closer = diff table with highlighted cells
+- AWAITING: user verdict on the render + A/B capture-method ruling + submission chain
+
+## 2026-12-02 ~11:55 — COMMERCIAL REBUILD in progress (user: "want an actually impressive commercial/lesson style video")
+- USER RULINGS: capture method = B playwright (window-cropped, no leak surface — settled).
+  Face stays but gets kinetic type. Target: commercial/lesson style, more impact.
+- ARCHITECTURE: base = final_demo_v8.mp4 (reassembled: closer now ENDS ON CARD table per frozen req —
+  diff-table 8.4s then card numbers ~7s). HyperFrames overlay composition on top:
+  index.html = base video + bed163.wav (0.14) + compositions/callouts.html + compositions/captions.html.
+  v2 design language reused: #0a0d12/lime #c8f04a/JetBrains Mono per video/SPEC.md.
+- captions: whisper base.en transcript.json (348 words clean) -> 76 groups via build_captions.py
+- callouts: kinetic hook words, backstory chips, stat panel (accumulating receipt), numbered decisions,
+  verdict lines + kick line. All timed to v7 narration spans.
+- regression doc written: ai-hub/Docs/agents/DEVIN_SESSION_CAPABILITY_REGRESSION_2026-12-02.md (uncommitted)
+- check round 1: fixed visibility-on-clip lint x78, repline word spans, type floor bumps, kick hold extended
+- NEXT: check round 2 -> snapshot visual review -> USER CHECKPOINT -> render (~4892 frames, budget 30-80min)
