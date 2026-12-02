@@ -273,3 +273,20 @@ TIMING: now 12:05 PT, deadline 20:59 PT. Chain: capture prep 45m, capture 10m, a
   THESIS focal build: dim deepens 0.78, th-1/2/3 staged 157.6/159.0/160.6, punch "model limits." 108px
   lime lands 161.68 with the voice, OWNS the frame through the card reveal (dim snaps off 162.35).
 - check: 0 errors. render v2 in flight.
+
+## 2026-12-02 ~12:01 — v4 SCHOOLHOUSE/STICKER REDESIGN rendering
+- USER direction: fireship ref confirmed good; schoolhouse-rock teaching fun; face starts over
+  a BACKGROUND then zip/zazzles to corner, mirror-flips sides, fades as window transitions;
+  more emoji-style glyphs/action. Zoom-in was weird (killed). Added CC competed w/ provided —
+  RESOLVED: verbatim captions KILLED entirely, keyword stamps are the text system.
+- v4 architecture: face_crop.mp4 (760x1000 crop) as independent rounded-card layer over dot-grid
+  backdrop; choreography in root tl: large center-left 0-2.9 -> zazzle bottom-right (back.out)
+  -> mirror scaleX(-1) flip to bottom-left 4.55-5.1 -> shrink settle -> fade 5.95; basefilm
+  fades in 6.3 only AFTER baked face in base cuts away (double-face bug avoided).
+- callouts rewrite: rotated keyword STAMPS (lime/amber boxes, back.out slap) per narrated clause:
+  5-model ensemble/committee/13GB+barbell glyph/SCORED 100%/686req/21min, deadpan shrink-joke
+  "almost nothing", stock-vs-mine, exactly-one-job, wrench glyph, receipt stickers 53req/90sec/
+  4.7GB/100%local, numbered 01/02/03 badges for decisions, RECOGNITION NOT GENERATION big stamp.
+  verdict+thesis KEPT from v3 (user-endorsed focal point).
+- snapshot-verified: collisions fixed (deadpan repositioned, decision stamps dark->lime/amber
+  over dark yaml, ensemble stamp nudged). render v4 in flight ~12:16.

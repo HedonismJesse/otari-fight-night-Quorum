@@ -1,198 +1,181 @@
-<template>
-<style>
-  #root { position: absolute; inset: 0; font-family: "JetBrains Mono", monospace; overflow: hidden; pointer-events: none; }
-  .ink { color: #e8ecf3; } .dim { color: #8a93a6; } .lime { color: #c8f04a; } .amber { color: #f0a04a; }
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet" />
+    <style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: transparent;
+    font-family: "JetBrains Mono", monospace; }
+  #root { width: 100%; height: 100%; position: relative; }
 
-  .kw { position: absolute; right: 130px; top: 380px; width: 780px; text-align: right;
-    font-size: 104px; font-weight: 700; letter-spacing: -0.025em; color: #e8ecf3; line-height: 1.12;
-    text-shadow: 0 3px 22px rgba(0,0,0,0.8); }
-  .kw .w { display: inline-block; white-space: pre; }
-  .kw2 { top: 560px; font-size: 54px; font-weight: 400; }
-  #hammerglyph { position: absolute; right: 590px; top: 340px; width: 120px; height: 120px; opacity: 0;
-    filter: drop-shadow(0 3px 14px rgba(0,0,0,0.6)); }
-  .mini-hammers { display: inline-block; margin-left: 14px; vertical-align: -4px; }
-  .mini-hammers svg { width: 26px; height: 26px; margin-right: 4px; opacity: 0; display: inline-block; }
+  /* keyword stamps — white bold on rotated color rectangles, slap-in */
+  .stamp { position: absolute; opacity: 0; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.01em; padding: 10px 22px; line-height: 1.1; white-space: nowrap;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.45); }
+  .stamp.lime { background: #c8f04a; color: #0a0d12; }
+  .stamp.amber { background: #f0a04a; color: #0a0d12; }
+  .stamp.dark { background: #161b24; color: #e8ecf3; border: 2px solid #c8f04a; box-shadow: 0 4px 0 rgba(0,0,0,0.6); }
+  .stamp.big { font-size: 64px; }
+  .stamp.mid { font-size: 44px; }
+  .stamp.sm { font-size: 34px; }
 
-  .chip { position: absolute; left: 96px; top: 88px; background: rgba(8,11,16,0.93);
-    border: 1px solid #232a38; border-left: 3px solid #c8f04a; border-radius: 6px;
-    padding: 14px 22px; max-width: 1060px; }
-  .chip .t { font-size: 30px; color: #e8ecf3; font-weight: 700; letter-spacing: 0.01em; }
-  .chip .s { font-size: 24px; color: #8a93a6; margin-top: 6px; line-height: 1.4; }
-  .chip .s b { color: #c8f04a; font-weight: 700; }
-  .chip.small .t { font-size: 24px; font-weight: 400; color: #c8cdd8; }
-  .chip .w { display: inline-block; white-space: pre; }
+  /* flat glyph pictograms */
+  .glyph { position: absolute; opacity: 0; filter: drop-shadow(0 4px 0 rgba(0,0,0,0.4)); }
+  .glyph svg { display: block; }
 
-  #keystat { position: absolute; right: 110px; top: 620px; width: 760px; text-align: right;
-    font-size: 40px; color: #e8ecf3; line-height: 1.3; text-shadow: 0 2px 16px rgba(0,0,0,0.7); }
-  #keystat .n { color: #c8f04a; font-weight: 700; }
+  /* deadpan small line */
+  .deadpan { position: absolute; opacity: 0; font-size: 40px; color: #e8ecf3; font-weight: 400;
+    text-shadow: 0 2px 18px rgba(0,0,0,0.8); }
 
-  #repline { position: absolute; left: 0; width: 1920px; top: 195px; text-align: center;
-    font-size: 42px; color: #e8ecf3; text-shadow: 0 2px 18px rgba(0,0,0,0.8); }
-  #repline .hl { color: #c8f04a; font-weight: 700; }
+  /* decision badges */
+  .badge { position: absolute; opacity: 0; width: 96px; height: 96px; border-radius: 50%;
+    background: #c8f04a; color: #0a0d12; font-size: 52px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 0 rgba(0,0,0,0.5); }
 
-  #statpanel { position: absolute; right: 110px; top: 150px; width: 660px;
-    background: rgba(8,11,16,0.92); border: 1px solid #232a38; border-radius: 10px; padding: 24px 30px 28px; }
-  #statpanel .head { font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; color: #8a93a6; margin-bottom: 14px; }
-  #statpanel .row { margin: 16px 0 0 0; opacity: 0; line-height: 1.3; }
-  #statpanel .big { font-size: 56px; font-weight: 700; color: #c8f04a; letter-spacing: -0.02em; line-height: 1.05; }
-  #statpanel .mid { font-size: 30px; color: #e8ecf3; }
-  #statpanel .mid .n { color: #c8f04a; font-weight: 700; }
-  #statpanel .sub { font-size: 22px; color: #8a93a6; line-height: 1.4; }
-
-  .decision { position: absolute; left: 96px; top: 88px; width: 900px;
-    background: rgba(8,11,16,0.93); border: 1px solid #232a38; border-left: 3px solid #c8f04a;
-    border-radius: 6px; padding: 16px 24px; }
-  .decision .num { font-size: 20px; color: #c8f04a; letter-spacing: 0.12em; }
-  .decision .t { font-size: 32px; color: #e8ecf3; font-weight: 700; margin-top: 2px; }
-  .decision .s { font-size: 24px; color: #8a93a6; margin-top: 8px; line-height: 1.45; }
-  .decision .s b { color: #e8ecf3; font-weight: 700; }
-
-  .vline { position: absolute; left: 0; width: 1920px; text-align: center; opacity: 0;
-    font-size: 46px; color: #e8ecf3; text-shadow: 0 2px 20px rgba(0,0,0,0.9); }
-  .vline .n { color: #c8f04a; font-weight: 700; }
-  .vline .strike { color: #8a93a6; text-decoration: line-through; text-decoration-color: rgba(240,160,74,0.9); }
+  /* verdict + thesis (kept from approved v3) */
+  .vline { position: absolute; left: 120px; font-size: 58px; font-weight: 700; color: #e8ecf3; opacity: 0;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.95); }
+  .vline .n { color: #c8f04a; }
+  .vline .strike { text-decoration: line-through; color: #f0a04a; }
   .thline { position: absolute; left: 0; width: 1920px; text-align: center; opacity: 0;
     font-size: 48px; font-weight: 600; color: #eef1f6; line-height: 1.3; text-shadow: 0 2px 24px rgba(0,0,0,1), 0 0 44px rgba(0,0,0,0.9); }
   .thsmall { font-size: 36px; font-weight: 400; color: #aab2c2; }
   .thpunch { position: absolute; left: 0; width: 1920px; text-align: center; opacity: 0;
     font-size: 108px; font-weight: 700; letter-spacing: -0.02em; color: #c8f04a; line-height: 1.1;
     text-shadow: 0 4px 30px rgba(0,0,0,0.95); }
-</style>
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="callouts" data-start="0" data-duration="163.068" data-width="1920" data-height="1080">
 
-<div id="root" data-composition-id="callouts" data-width="1920" data-height="1080">
-
-  <div id="dim" class="clip" data-start="97.5" data-duration="65.1"
-    style="position:absolute; inset:0; background:#06080c; opacity:0"></div>
-
-  <!-- B1 face zone: kinetic hook -->
-  <div id="hammerglyph" class="clip" data-start="2.45" data-duration="2.1">
-    <svg viewBox="0 0 100 100" width="120" height="120">
-      <g transform="rotate(-24 50 50)">
-        <rect x="16" y="12" width="62" height="28" rx="7" fill="#c8f04a"/>
-        <rect x="42" y="36" width="15" height="56" rx="5" fill="#c8f04a"/>
-      </g>
-    </svg>
+  <!-- hammer gag (kept — user liked) -->
+  <div class="glyph clip" id="hammerglyph" data-start="2.45" data-duration="2.1" style="right:590px; top:340px">
+    <svg viewBox="0 0 100 100" width="130" height="130"><g transform="rotate(-24 50 50)"><rect x="16" y="12" width="62" height="28" rx="7" fill="#c8f04a"/><rect x="42" y="36" width="15" height="56" rx="5" fill="#c8f04a"/></g></svg>
   </div>
-  <div class="kw clip" id="k-hammer" data-start="2.55" data-duration="2.05"><span class="w">a </span><span class="w">bigger </span><span class="w">hammer.</span></div>
-  <div class="kw kw2 clip" id="k-mine" data-start="4.55" data-duration="1.75"><span class="w">mine </span><span class="w">was, </span><span class="w">too.</span></div>
+  <div class="stamp dark big clip" id="k-hammer" data-start="2.55" data-duration="2.05" style="right:120px; top:370px; transform:rotate(-3deg)">a bigger hammer.</div>
+  <div class="deadpan clip" id="k-mine" data-start="4.55" data-duration="1.75" style="right:150px; top:500px">mine was, too.</div>
 
-  <!-- B1 hero zone: backstory chips -->
-  <div class="chip small clip" id="c-ensemble" data-start="7.2" data-duration="5.8"><span class="t">five models — a committee vote on every cell</span><span class="mini-hammers" id="minihammers"><svg viewBox="0 0 100 100"><g transform="rotate(-24 50 50)"><rect x="16" y="12" width="62" height="28" rx="7" fill="#c8f04a"/><rect x="42" y="36" width="15" height="56" rx="5" fill="#c8f04a"/></g></svg><svg viewBox="0 0 100 100"><g transform="rotate(-24 50 50)"><rect x="16" y="12" width="62" height="28" rx="7" fill="#c8f04a"/><rect x="42" y="36" width="15" height="56" rx="5" fill="#c8f04a"/></g></svg><svg viewBox="0 0 100 100"><g transform="rotate(-24 50 50)"><rect x="16" y="12" width="62" height="28" rx="7" fill="#c8f04a"/><rect x="42" y="36" width="15" height="56" rx="5" fill="#c8f04a"/></g></svg><svg viewBox="0 0 100 100"><g transform="rotate(-24 50 50)"><rect x="16" y="12" width="62" height="28" rx="7" fill="#c8f04a"/><rect x="42" y="36" width="15" height="56" rx="5" fill="#c8f04a"/></g></svg><svg viewBox="0 0 100 100"><g transform="rotate(-24 50 50)"><rect x="16" y="12" width="62" height="28" rx="7" fill="#c8f04a"/><rect x="42" y="36" width="15" height="56" rx="5" fill="#c8f04a"/></g></svg></span></div>
-  <div class="chip small clip" id="c-gb" data-start="13.0" data-duration="4.6"><span class="t">13 GB of weights — and it scored 100%</span></div>
-  <div id="keystat" class="clip" data-start="17.8" data-duration="5.9">at <span class="n">686 requests</span> · <span class="n">21 minutes</span> a fight</div>
-  <div id="repline" class="clip" data-start="24.2" data-duration="4.9">what you're watching is <span class="hl">what replaced it</span></div>
+  <!-- ensemble backstory: stamps slap per clause -->
+  <div class="stamp lime mid clip" id="s-ensemble" data-start="6.4" data-duration="5.2" style="left:80px; top:260px; transform:rotate(-4deg)">5-model ensemble</div>
+  <div class="stamp dark sm clip" id="s-committee" data-start="9.4" data-duration="4.4" style="left:120px; top:210px; transform:rotate(3deg)">a vote on every cell</div>
+  <div class="glyph clip" id="g-weight" data-start="12.0" data-duration="3.4" style="left:110px; top:300px">
+    <svg viewBox="0 0 100 100" width="110" height="110"><g fill="#f0a04a"><rect x="46" y="18" width="8" height="64" rx="3"/><rect x="24" y="28" width="14" height="44" rx="4"/><rect x="62" y="28" width="14" height="44" rx="4"/><rect x="10" y="36" width="10" height="28" rx="3"/><rect x="80" y="36" width="10" height="28" rx="3"/></g></svg>
+  </div>
+  <div class="stamp amber mid clip" id="s-13gb" data-start="12.1" data-duration="3.3" style="left:240px; top:320px; transform:rotate(-3deg)">13 GB of weights</div>
+  <div class="stamp lime big clip" id="s-100-first" data-start="14.6" data-duration="2.4" style="left:130px; top:440px; transform:rotate(-5deg)">scored 100%</div>
+  <div class="stamp dark mid clip" id="s-686" data-start="16.9" data-duration="2.6" style="left:170px; top:560px; transform:rotate(2deg)">686 requests</div>
+  <div class="stamp amber mid clip" id="s-21min" data-start="18.6" data-duration="2.6" style="left:150px; top:670px; transform:rotate(-2deg)">21 minutes</div>
+  <!-- the measurement joke: the answer SHRINKS in, deadpan -->
+  <div class="deadpan clip" id="d-nothing" data-start="24.0" data-duration="2.7" style="left:640px; top:640px">the answer: almost nothing.</div>
 
-  <!-- B2 fight chips -->
-  <div class="chip small clip" id="f-sped" data-start="29.4" data-duration="5.2"><span class="t">the full fight — sped up here · every call real</span></div>
-  <div class="chip small clip" id="f-stock" data-start="35.2" data-duration="6.8"><span class="t">stock runs first — one 3B model · one generic prompt</span></div>
-  <div class="chip small clip" id="f-mine" data-start="42.6" data-duration="7.4"><span class="t">then mine — four stages · one 7B · no committees</span></div>
-  <div class="chip clip" id="f-drops" data-start="50.2" data-duration="3.6"><span class="t">stages 1–3 — drops</span><div class="s">duplicate &amp; junk rows flagged out</div></div>
-  <div class="chip clip" id="f-touch" data-start="54.0" data-duration="4.2"><span class="t">they never touch a cell</span></div>
-  <div class="chip clip" id="f-repair" data-start="58.6" data-duration="5.3"><span class="t">stage 4 — repair · <b>one row per request</b></span></div>
+  <!-- fight streaming: comparative labels + one-job stamp -->
+  <div class="stamp dark sm clip" id="s-stock" data-start="35.3" data-duration="3.8" style="left:80px; top:110px; transform:rotate(-3deg)">stock: one model, one generic prompt</div>
+  <div class="stamp lime sm clip" id="s-mine" data-start="41.0" data-duration="5.4" style="left:80px; top:180px; transform:rotate(2deg)">mine: 4 stages, no committees</div>
+  <div class="stamp amber mid clip" id="s-onejob" data-start="47.4" data-duration="4.8" style="left:110px; top:120px; transform:rotate(-4deg)">exactly one job</div>
+  <div class="glyph clip" id="g-wrench" data-start="56.0" data-duration="3.0" style="left:120px; top:230px">
+    <svg viewBox="0 0 100 100" width="100" height="100"><g transform="rotate(-30 50 50)" fill="#c8f04a"><path d="M64 14a20 20 0 0 0-24 24L14 64a9 9 0 0 0 13 13l26-26a20 20 0 0 0 24-24l-13 13-12-3-3-12z"/></g></svg>
+  </div>
+  <div class="stamp lime sm clip" id="s-1row" data-start="58.6" data-duration="4.4" style="left:240px; top:260px; transform:rotate(3deg)">1 row per request</div>
 
-  <!-- B3 stat panel -->
-  <div id="statpanel" class="clip" data-start="65.5" data-duration="29.2">
-    <div class="head">fight card — seed 999</div>
-    <div class="row big" id="sp-1">net repair 100%</div>
-    <div class="row sub" id="sp-2">every problem fixed — zero clean cells broken</div>
-    <div class="row mid" id="sp-3"><span class="n">+66.3</span> vs stock · zero duplicates kept</div>
-    <div class="row mid" id="sp-4"><span class="n">53 requests</span> · 84 seconds</div>
-    <div class="row mid" id="sp-5"><span class="n">4.7 GB</span> of model weights</div>
-    <div class="row mid" id="sp-6"><span class="n">100%</span> served locally</div>
-  </div>
+  <!-- the receipt: card glyph then sticker burst per cost row -->
+  <div class="stamp lime big clip" id="s-net100" data-start="68.6" data-duration="3.6" style="left:110px; top:120px; transform:rotate(-4deg)">net repair 100%</div>
+  <div class="stamp dark sm clip" id="s-fixed" data-start="71.2" data-duration="4.0" style="left:150px; top:240px; transform:rotate(2deg)">83/83 fixed · 0 broken</div>
+  <div class="stamp lime mid clip" id="s-53req" data-start="84.3" data-duration="3.4" style="left:100px; top:130px; transform:rotate(-3deg)">53 requests</div>
+  <div class="stamp lime mid clip" id="s-90sec" data-start="86.8" data-duration="3.6" style="left:140px; top:230px; transform:rotate(2deg)">a minute and a half</div>
+  <div class="stamp amber mid clip" id="s-47gb" data-start="89.0" data-duration="3.4" style="left:120px; top:330px; transform:rotate(-2deg)">4.7 GB</div>
+  <div class="stamp lime mid clip" id="s-local" data-start="92.0" data-duration="3.4" style="left:150px; top:430px; transform:rotate(-4deg)">100% local</div>
 
-  <!-- B4 decisions -->
-  <div class="decision clip" id="d-label" data-start="94.9" data-duration="3.4">
-    <div class="num">the why</div><div class="t">what actually changed — three decisions</div>
-  </div>
-  <div class="decision clip" id="d-1" data-start="98.5" data-duration="13.0">
-    <div class="num">01</div><div class="t">ordering — drops before repair</div>
-    <div class="s">the scoring is asymmetric: <b>one surviving duplicate zeroes its rows</b> — a false-positive drop costs nothing</div>
-  </div>
-  <div class="decision clip" id="d-2" data-start="111.7" data-duration="15.8">
-    <div class="num">02</div><div class="t">batch one — nothing to copy</div>
-    <div class="s">at batch 10 the model copies cells across rows — <b>reproduced byte for byte</b>; at batch one there's nothing to copy</div>
-  </div>
-  <div class="decision clip" id="d-3" data-start="127.7" data-duration="19.9">
-    <div class="num">03</div><div class="t">recognition, not generation</div>
-    <div class="s">the prompts enumerate the corruption vocabulary — <b>31 vendors · 7 date shapes · the category synonyms</b> — the model isn't improvising</div>
-  </div>
+  <!-- three decisions: numbered badges slap in -->
+  <div class="badge clip" id="b-1" data-start="99.4" data-duration="3.6" style="left:150px; top:120px">01</div>
+  <div class="stamp lime mid clip" id="s-d1" data-start="99.9" data-duration="3.2" style="left:280px; top:140px; transform:rotate(-2deg)">drops before repair</div>
+  <div class="stamp amber sm clip" id="s-d1b" data-start="104.8" data-duration="5.8" style="left:200px; top:240px; transform:rotate(2deg)">one surviving dup zeroes the row</div>
+  <div class="badge clip" id="b-2" data-start="114.9" data-duration="3.6" style="left:150px; top:120px">02</div>
+  <div class="stamp lime mid clip" id="s-d2" data-start="115.4" data-duration="3.2" style="left:280px; top:140px; transform:rotate(3deg)">batch size 1</div>
+  <div class="stamp amber sm clip" id="s-d2b" data-start="122.6" data-duration="5.2" style="left:200px; top:240px; transform:rotate(-2deg)">nothing to copy</div>
+  <div class="badge clip" id="b-3" data-start="128.0" data-duration="3.6" style="left:150px; top:120px">03</div>
+  <div class="stamp lime mid clip" id="s-d3" data-start="128.5" data-duration="3.6" style="left:280px; top:140px; transform:rotate(-3deg)">never ask it to figure out</div>
+  <div class="stamp lime sm clip" id="s-vocab" data-start="135.8" data-duration="5.0" style="left:180px; top:240px; transform:rotate(2deg)">31 vendors · 7 date shapes · synonyms</div>
+  <div class="stamp lime big clip" id="s-recog" data-start="141.3" data-duration="4.6" style="left:150px; top:380px; transform:rotate(-4deg)">recognition, not generation</div>
+  <div class="deadpan clip" id="d-policy" data-start="145.0" data-duration="2.8" style="left:200px; top:510px">it's executing a policy.</div>
 
-  <!-- B5 verdict — timed to the voice -->
+  <!-- verdict (kept) -->
   <div class="vline clip" id="v-1" data-start="148.4" data-duration="8.8" style="top:230px">same <span class="n">100%</span> as the ensemble</div>
   <div class="vline clip" id="v-2" data-start="151.0" data-duration="6.2" style="top:325px"><span class="n">53 requests</span> instead of <span class="strike">686</span></div>
   <div class="vline clip" id="v-3" data-start="154.5" data-duration="2.7" style="top:420px"><span class="n">84 seconds</span> instead of <span class="strike">21 minutes</span></div>
 
-  <!-- the thesis — the film's focal point, staged to the voice -->
+  <!-- thesis (kept) -->
   <div class="thline clip" id="th-1" data-start="157.5" data-duration="4.85" style="top:330px">the work was never hard</div>
   <div class="thline clip" id="th-2" data-start="158.9" data-duration="3.45" style="top:420px">it was just easy to do wrong</div>
   <div class="thline thsmall clip" id="th-3" data-start="160.5" data-duration="1.85" style="top:505px">in ways that look like</div>
   <div class="thpunch clip" id="th-4" data-start="161.55" data-duration="1.55" style="top:560px">model limits.</div>
 
-</div>
-
-<script>
-{
+  <div id="dim" class="clip" data-start="97.5" data-duration="65.1"
+    style="position:absolute; inset:0; background:#06080c; opacity:0"></div>
+    </div>
+    <script>
   const tl = gsap.timeline({ paused: true });
 
-  function wordsIn(id, start, stagger) {
-    tl.fromTo(id + " .w", { opacity: 0, filter: "blur(6px)" },
-      { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: stagger || 0.067 }, start);
+  // sticker slap-in: scale from big with rotation, back.out spring
+  function slap(sel, t) {
+    tl.fromTo(sel, { opacity: 0, scale: 1.8 },
+      { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.8)" }, t);
   }
-  function chipIn(id, start) {
-    tl.fromTo(id, { opacity: 0, filter: "blur(8px)" },
-      { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, start);
+  function out(sel, t) {
+    tl.to(sel, { opacity: 0, duration: 0.16, ease: "power2.in" }, t);
   }
-  function out(id, end) {
-    tl.to(id, { opacity: 0, filter: "blur(6px)", duration: 0.13, ease: "power2.in" }, end - 0.13);
+  function dead(sel, t) {
+    tl.fromTo(sel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, t);
   }
 
-  // B1 face kinetic — hammer slams first, words punch after
-  tl.fromTo("#hammerglyph", { opacity: 0, scale: 2.2, rotation: -32 },
-    { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.5)" }, 2.5);
-  tl.to("#hammerglyph", { opacity: 0, filter: "blur(5px)", duration: 0.13, ease: "power2.in" }, 4.42);
-  wordsIn("#k-hammer", 2.62); out("#k-hammer", 4.5);
-  wordsIn("#k-mine", 4.62); out("#k-mine", 6.25);
+  // face zone
+  slap("#hammerglyph", 2.5); out("#hammerglyph", 4.42);
+  slap("#k-hammer", 2.72); out("#k-hammer", 4.5);
+  dead("#k-mine", 4.65); out("#k-mine", 6.3);
 
-  // B1 hero chips — the five-hammer callback lands one vote at a time
-  chipIn("#c-ensemble", 7.25); out("#c-ensemble", 12.95);
-  tl.fromTo("#minihammers svg", { opacity: 0, scale: 1.9 },
-    { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)", stagger: 0.16 }, 8.2);
-  chipIn("#c-gb", 13.05); out("#c-gb", 17.55);
-  chipIn("#keystat", 17.85); out("#keystat", 23.65);
-  chipIn("#repline", 24.35); out("#repline", 29.0);
+  // ensemble stamps
+  slap("#s-ensemble", 6.5); out("#s-ensemble", 11.4);
+  slap("#s-committee", 9.5); out("#s-committee", 13.6);
+  slap("#g-weight", 12.1); out("#g-weight", 15.2);
+  slap("#s-13gb", 12.3); out("#s-13gb", 15.2);
+  slap("#s-100-first", 14.7); out("#s-100-first", 16.8);
+  slap("#s-686", 17.0); out("#s-686", 19.3);
+  slap("#s-21min", 18.8); out("#s-21min", 21.1);
+  // the deadpan shrink-joke: enters LARGE and deflates
+  tl.fromTo("#d-nothing", { opacity: 0, scale: 2.4 },
+    { opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" }, 24.1);
+  out("#d-nothing", 26.55);
 
-  // B2 fight chips
-  chipIn("#f-sped", 29.5); out("#f-sped", 34.5);
-  chipIn("#f-stock", 35.3); out("#f-stock", 41.9);
-  chipIn("#f-mine", 42.7); out("#f-mine", 49.9);
-  chipIn("#f-drops", 50.3); out("#f-drops", 53.7);
-  chipIn("#f-touch", 54.1); out("#f-touch", 58.1);
-  chipIn("#f-repair", 58.7); out("#f-repair", 63.9);
+  // fight stamps
+  slap("#s-stock", 35.4); out("#s-stock", 38.9);
+  slap("#s-mine", 41.1); out("#s-mine", 46.2);
+  slap("#s-onejob", 47.5); out("#s-onejob", 52.0);
+  slap("#g-wrench", 56.1); out("#g-wrench", 58.8);
+  slap("#s-1row", 58.7); out("#s-1row", 62.8);
 
-  // B3 stat panel: container in, rows land as named
-  chipIn("#statpanel", 65.6);
-  const rows = [["#sp-1", 65.9], ["#sp-2", 67.6], ["#sp-3", 71.6], ["#sp-4", 84.1], ["#sp-5", 88.0], ["#sp-6", 92.1]];
-  for (const [r, t] of rows) {
-    tl.fromTo(r, { opacity: 0, filter: "blur(5px)", y: 8 },
-      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.35, ease: "expo.out" }, t);
-  }
-  tl.to("#statpanel", { opacity: 0, filter: "blur(6px)", duration: 0.15, ease: "power2.in" }, 94.45);
+  // receipt stickers
+  slap("#s-net100", 68.7); out("#s-net100", 72.0);
+  slap("#s-fixed", 71.3); out("#s-fixed", 75.0);
+  slap("#s-53req", 84.4); out("#s-53req", 87.5);
+  slap("#s-90sec", 86.9); out("#s-90sec", 90.2);
+  slap("#s-47gb", 89.1); out("#s-47gb", 92.2);
+  slap("#s-local", 92.1); out("#s-local", 95.2);
 
-  // dim: rises for the decisions, holds the verdict, deepens for the thesis,
-  // then snaps off — the clean card is the punchline's proof
-  tl.to("#dim", { opacity: 0.55, duration: 0.5, ease: "power2.inOut" }, 97.9);
-  tl.to("#dim", { opacity: 0.5, duration: 0.4, ease: "power2.inOut" }, 147.9);
-  tl.to("#dim", { opacity: 0.88, duration: 0.45, ease: "power2.inOut" }, 157.35);
-  tl.to("#dim", { opacity: 0, duration: 0.3, ease: "power2.in" }, 162.35);
+  // decision badges
+  slap("#b-1", 99.5); out("#b-1", 102.8);
+  slap("#s-d1", 100.0); out("#s-d1", 102.9);
+  slap("#s-d1b", 104.9); out("#s-d1b", 110.4);
+  slap("#b-2", 115.0); out("#b-2", 118.3);
+  slap("#s-d2", 115.5); out("#s-d2", 118.4);
+  slap("#s-d2b", 122.7); out("#s-d2b", 127.6);
+  slap("#b-3", 128.1); out("#b-3", 131.4);
+  slap("#s-d3", 128.6); out("#s-d3", 131.9);
+  slap("#s-vocab", 135.9); out("#s-vocab", 140.6);
+  slap("#s-recog", 141.4); out("#s-recog", 145.7);
+  dead("#d-policy", 145.1); out("#d-policy", 147.6);
 
-  // B4 decisions — blur swaps
-  chipIn("#d-label", 95.0); out("#d-label", 98.3);
-  chipIn("#d-1", 98.6); out("#d-1", 111.4);
-  chipIn("#d-2", 111.8); out("#d-2", 127.4);
-  chipIn("#d-3", 127.8); out("#d-3", 147.55);
-
-  // B5 verdict — synced to the voice: each line lands as it's spoken
+  // verdict — synced to voice
   const vs = [["#v-1", 148.55], ["#v-2", 151.15], ["#v-3", 154.65]];
   for (const [v, t] of vs) {
     tl.fromTo(v, { opacity: 0, filter: "blur(7px)", scale: 1.04 },
@@ -200,22 +183,26 @@
   }
   tl.to(["#v-1", "#v-2", "#v-3"], { opacity: 0, filter: "blur(5px)", duration: 0.2, ease: "power2.in" }, 156.95);
 
-  // the thesis — staged to the voice, the film's focal point
+  // thesis focal build
   tl.fromTo("#th-1", { opacity: 0, filter: "blur(6px)" },
     { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 157.6);
   tl.fromTo("#th-2", { opacity: 0, filter: "blur(6px)" },
     { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 159.0);
   tl.fromTo("#th-3", { opacity: 0, filter: "blur(5px)" },
     { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, 160.6);
-  // the punch lands as the voice says it — then owns the frame through the card reveal
   tl.fromTo("#th-4", { opacity: 0, scale: 1.35, filter: "blur(10px)" },
     { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.38, ease: "expo.out" }, 161.68);
   tl.to(["#th-1", "#th-2", "#th-3"], { opacity: 0, filter: "blur(5px)", duration: 0.2, ease: "power2.in" }, 161.95);
-  // as the card reveals, the punch recedes upward — thesis stays visible, evidence takes the frame
   tl.to("#th-4", { scale: 0.52, y: -190, duration: 0.42, ease: "power2.inOut" }, 162.42);
+
+  // dim choreography
+  tl.to("#dim", { opacity: 0.55, duration: 0.5, ease: "power2.inOut" }, 97.9);
+  tl.to("#dim", { opacity: 0.5, duration: 0.4, ease: "power2.inOut" }, 147.9);
+  tl.to("#dim", { opacity: 0.88, duration: 0.45, ease: "power2.inOut" }, 157.35);
+  tl.to("#dim", { opacity: 0, duration: 0.3, ease: "power2.in" }, 162.35);
 
   window.__timelines = window.__timelines || {};
   window.__timelines["callouts"] = tl;
-}
-</script>
-</template>
+    </script>
+  </body>
+</html>
