@@ -83,3 +83,40 @@ ecord_capture.cmd fight -LaunchFight
 
 ## Earlier state (v1–v6, capture inventory, scratch conforms)
 
+
+## 2026-12-02 ~10:15 — RETAKE PIVOT (user verdict on v7 finals: 3/10)
+
+User rejected both variants: (1) 27s static face open is boring; (2) cmd-window fight capture
+"looks like garbage, definitely not the usable app we discussed". User direction:
+- retake the final for more impact — full redesign sanctioned
+- separate window overlays/picture-in-picture compositing is ALLOWED and suggested
+- voice stays v7 (no complaints about audio)
+- user wants regression meta-discussion: what went wrong + tightening
+
+NEW PLAN (visual-design-first):
+1. Mock composite fight-block layout from existing assets + live dashboard screenshot; get user approval BEFORE capturing
+2. Dashboard = primary fight surface (the usable app); terminal with large font as secondary/overlay for score output
+3. Face open: cut to ~5s or drop entirely (pending user pick)
+4. One capture pass with arranged/composited layout; assemble; user judges final only
+
+Regression root causes identified (for the meta-discussion):
+- trusted broken handoff map too long (phantom footage inventory)
+- sequenced voice polish before locking visual plan
+- never validated capture visual design with user before overnight run
+- over-delegated operation to user instead of driving
+Tightening: mockup-approved design before capture; single-pass capture; fixed voice frozen.
+
+Still true/frozen: voice-hybrid-v7.wav + timing json final; frozen card seed 999 git-clean;
+files captures (card/team/prompt) are GOOD and reusable; deadline 2026-12-02 20:59 PT (~10h left).
+
+## 2026-12-02 ~11:00 — DASHBOARD BREAKTHROUGH (retake asset unlocked)
+- Full React dashboard now LIVE at localhost:8000 (was: only quickstart fallback page).
+- Recipe: otari is an EDITABLE install (.venv pth -> src/), so `pnpm --dir web install && pnpm --dir web run build`
+  outputs to src/gateway/static/dashboard/ and the production otari.exe serve picks it up after restart. NO copying needed.
+- Sign-in: master key = OTARI_MASTER_KEY from fight-night .env (sk-otari- format, 47 chars; API-validated 200).
+  First paste attempt failed (corrupted clipboard extraction) — re-copy exact bytes via python regex, ctrl+a then ctrl+v.
+- Gateway runs via bash C:/Users/jesse/Documents/PythonDev/otari/start-otari.sh (sources fight-night .env,
+  overrides OLLAMA_URL_FROM_DOCKER). Boot ~25s. Dashboard pages: overview.requests/sessions/traces/playground/routing/keys/budgets.
+- Devin browser preview tab (localhost:8000) is signed in now — but the CAPTURE browser (Edge kiosk) will need its own sign-in.
+- NOTE: dashboard sign-in session is cookie-based; capture profile must sign in BEFORE recording (key never on screen).
+- Next: explore dashboard pages for live-fight visual value, build mockup composite, user approval, then capture.
