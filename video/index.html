@@ -8,6 +8,7 @@
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0a0d12; }
       #root { width: 100%; height: 100%; position: relative; }
+      #camerawrap { position: absolute; inset: 0; overflow: hidden; }
       #basefilm { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
     </style>
   </head>
@@ -20,16 +21,18 @@
       data-width="1920"
       data-height="1080"
     >
-      <video
-        id="basefilm"
-        src="assets/base_film.mp4"
-        class="clip"
-        data-start="0"
-        data-duration="163.068"
-        data-has-audio="true"
-        playsinline
-        data-track-index="0"
-      ></video>
+      <div id="camerawrap">
+        <video
+          id="basefilm"
+          src="assets/base_film.mp4"
+          class="clip"
+          data-start="0"
+          data-duration="163.068"
+          data-has-audio="true"
+          playsinline
+          data-track-index="0"
+        ></video>
+      </div>
       <div
         id="callouts"
         data-composition-id="callouts"
@@ -63,7 +66,17 @@
       ></audio>
     </div>
     <script>
-      window.__timelines["main"] = gsap.timeline({ paused: true });
+      {
+        const tl = gsap.timeline({ paused: true });
+        // face open: slow push-in, then punch-zoom accelerating into the cut;
+        // the app arrives slightly large and settles (cut mid-motion).
+        tl.set("#camerawrap", { scale: 1, transformOrigin: "37% 42%" }, 0);
+        tl.to("#camerawrap", { scale: 1.1, duration: 5.0, ease: "power1.inOut" }, 0);
+        tl.to("#camerawrap", { scale: 1.52, duration: 1.15, ease: "power2.in" }, 5.05);
+        tl.set("#camerawrap", { scale: 1.12, transformOrigin: "50% 50%" }, 6.3);
+        tl.to("#camerawrap", { scale: 1.0, duration: 0.75, ease: "expo.out" }, 6.3);
+        window.__timelines["main"] = tl;
+      }
     </script>
   </body>
 </html>

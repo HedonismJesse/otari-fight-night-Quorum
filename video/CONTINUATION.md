@@ -261,3 +261,15 @@ TIMING: now 12:05 PT, deadline 20:59 PT. Chain: capture prep 45m, capture 10m, a
 - Studio preview live: http://localhost:3002/#project/video
 - AWAITING user verdict. remaining known nits: bed unvalidated by ear, caption crossfade feel,
   repline proximity to hero headline (borderline-accepted)
+
+## 2026-12-02 ~11:20 — v2 REDESIGN rendered (user: v1 "sophomoric")
+- USER VERDICT v1: little better but sophomoric; face needs fun line+movement not just CC;
+  last line ("ways that look like model limits") must be the focal point.
+  References given: fireship measured teardown (13cuts/min, visual per phrase, deadpan) +
+  refs.video launch archive (vercel/linear kinetic type canon).
+- v2 changes: face extended 6.3s (base v9); camera choreography in root timeline (slow push 0-5,
+  punch-zoom 1.52x into cut at 6.3, app settles from 1.12); hammer glyph slam + 5-mini-hammer callback
+  in ensemble chip; verdict lines re-synced exact voice times (148.55/151.15/154.65);
+  THESIS focal build: dim deepens 0.78, th-1/2/3 staged 157.6/159.0/160.6, punch "model limits." 108px
+  lime lands 161.68 with the voice, OWNS the frame through the card reveal (dim snaps off 162.35).
+- check: 0 errors. render v2 in flight.

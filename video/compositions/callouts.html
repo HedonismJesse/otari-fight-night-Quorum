@@ -3,11 +3,15 @@
   #root { position: absolute; inset: 0; font-family: "JetBrains Mono", monospace; overflow: hidden; pointer-events: none; }
   .ink { color: #e8ecf3; } .dim { color: #8a93a6; } .lime { color: #c8f04a; } .amber { color: #f0a04a; }
 
-  .kw { position: absolute; right: 150px; top: 400px; width: 700px; text-align: right;
-    font-size: 80px; font-weight: 700; letter-spacing: -0.02em; color: #e8ecf3; line-height: 1.15;
-    text-shadow: 0 2px 18px rgba(0,0,0,0.75); }
+  .kw { position: absolute; right: 130px; top: 380px; width: 780px; text-align: right;
+    font-size: 104px; font-weight: 700; letter-spacing: -0.025em; color: #e8ecf3; line-height: 1.12;
+    text-shadow: 0 3px 22px rgba(0,0,0,0.8); }
   .kw .w { display: inline-block; white-space: pre; }
-  .kw2 { top: 640px; font-size: 52px; font-weight: 400; }
+  .kw2 { top: 560px; font-size: 54px; font-weight: 400; }
+  #hammerglyph { position: absolute; right: 590px; top: 340px; width: 120px; height: 120px; opacity: 0;
+    filter: drop-shadow(0 3px 14px rgba(0,0,0,0.6)); }
+  .mini-hammers { display: inline-block; margin-left: 14px; vertical-align: -4px; }
+  .mini-hammers svg { width: 26px; height: 26px; margin-right: 4px; opacity: 0; display: inline-block; }
 
   .chip { position: absolute; left: 96px; top: 88px; background: rgba(8,11,16,0.93);
     border: 1px solid #232a38; border-left: 3px solid #c8f04a; border-radius: 6px;
@@ -47,22 +51,33 @@
     font-size: 46px; color: #e8ecf3; text-shadow: 0 2px 20px rgba(0,0,0,0.9); }
   .vline .n { color: #c8f04a; font-weight: 700; }
   .vline .strike { color: #8a93a6; text-decoration: line-through; text-decoration-color: rgba(240,160,74,0.9); }
-  #kick { position: absolute; left: 0; width: 1920px; top: 430px; text-align: center; opacity: 0;
-    font-size: 36px; color: #b8bec9; line-height: 1.55; text-shadow: 0 2px 18px rgba(0,0,0,0.9); }
-  #kick b { color: #e8ecf3; font-weight: 700; }
+  .thline { position: absolute; left: 0; width: 1920px; text-align: center; opacity: 0;
+    font-size: 46px; color: #c8cdd8; line-height: 1.3; text-shadow: 0 2px 20px rgba(0,0,0,0.9); }
+  .thsmall { font-size: 36px; color: #8a93a6; }
+  .thpunch { position: absolute; left: 0; width: 1920px; text-align: center; opacity: 0;
+    font-size: 108px; font-weight: 700; letter-spacing: -0.02em; color: #c8f04a; line-height: 1.1;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.95); }
 </style>
 
 <div id="root" data-composition-id="callouts" data-width="1920" data-height="1080">
 
-  <div id="dim" class="clip" data-start="97.5" data-duration="60.6"
+  <div id="dim" class="clip" data-start="97.5" data-duration="65.1"
     style="position:absolute; inset:0; background:#06080c; opacity:0"></div>
 
   <!-- B1 face zone: kinetic hook -->
+  <div id="hammerglyph" class="clip" data-start="2.45" data-duration="2.1">
+    <svg viewBox="0 0 100 100" width="120" height="120">
+      <g transform="rotate(-24 50 50)">
+        <rect x="16" y="12" width="62" height="28" rx="7" fill="#c8f04a"/>
+        <rect x="42" y="36" width="15" height="56" rx="5" fill="#c8f04a"/>
+      </g>
+    </svg>
+  </div>
   <div class="kw clip" id="k-hammer" data-start="2.55" data-duration="2.05"><span class="w">a </span><span class="w">bigger </span><span class="w">hammer.</span></div>
   <div class="kw kw2 clip" id="k-mine" data-start="4.55" data-duration="1.75"><span class="w">mine </span><span class="w">was, </span><span class="w">too.</span></div>
 
   <!-- B1 hero zone: backstory chips -->
-  <div class="chip small clip" id="c-ensemble" data-start="7.2" data-duration="5.8"><span class="t">five models — a committee vote on every cell</span></div>
+  <div class="chip small clip" id="c-ensemble" data-start="7.2" data-duration="5.8"><span class="t">five models — a committee vote on every cell</span><span class="mini-hammers" id="minihammers"><svg viewBox="0 0 100 100"><g transform="rotate(-24 50 50)"><rect x="16" y="12" width="62" height="28" rx="7" fill="#c8f04a"/><rect x="42" y="36" width="15" height="56" rx="5" fill="#c8f04a"/></g></svg><svg viewBox="0 0 100 100"><g transform="rotate(-24 50 50)"><rect x="16" y="12" width="62" height="28" rx="7" fill="#c8f04a"/><rect x="42" y="36" width="15" height="56" rx="5" fill="#c8f04a"/></g></svg><svg viewBox="0 0 100 100"><g transform="rotate(-24 50 50)"><rect x="16" y="12" width="62" height="28" rx="7" fill="#c8f04a"/><rect x="42" y="36" width="15" height="56" rx="5" fill="#c8f04a"/></g></svg><svg viewBox="0 0 100 100"><g transform="rotate(-24 50 50)"><rect x="16" y="12" width="62" height="28" rx="7" fill="#c8f04a"/><rect x="42" y="36" width="15" height="56" rx="5" fill="#c8f04a"/></g></svg><svg viewBox="0 0 100 100"><g transform="rotate(-24 50 50)"><rect x="16" y="12" width="62" height="28" rx="7" fill="#c8f04a"/><rect x="42" y="36" width="15" height="56" rx="5" fill="#c8f04a"/></g></svg></span></div>
   <div class="chip small clip" id="c-gb" data-start="13.0" data-duration="4.6"><span class="t">13 GB of weights — and it scored 100%</span></div>
   <div id="keystat" class="clip" data-start="17.8" data-duration="5.9">at <span class="n">686 requests</span> · <span class="n">21 minutes</span> a fight</div>
   <div id="repline" class="clip" data-start="24.2" data-duration="4.9">what you're watching is <span class="hl">what replaced it</span></div>
@@ -103,11 +118,16 @@
     <div class="s">the prompts enumerate the corruption vocabulary — <b>31 vendors · 7 date shapes · the category synonyms</b> — the model isn't improvising</div>
   </div>
 
-  <!-- B5 verdict -->
-  <div class="vline clip" id="v-1" data-start="148.1" data-duration="5.4" style="top:250px">same <span class="n">100%</span> as the ensemble</div>
-  <div class="vline clip" id="v-2" data-start="149.9" data-duration="5.4" style="top:340px"><span class="n">53 requests</span> instead of <span class="strike">686</span></div>
-  <div class="vline clip" id="v-3" data-start="151.7" data-duration="5.4" style="top:430px"><span class="n">84 seconds</span> instead of <span class="strike">21 minutes</span></div>
-  <div id="kick" class="clip" data-start="154.4" data-duration="7.0">the work was never hard —<br/><b>just easy to do wrong in ways that look like model limits</b></div>
+  <!-- B5 verdict — timed to the voice -->
+  <div class="vline clip" id="v-1" data-start="148.4" data-duration="8.8" style="top:230px">same <span class="n">100%</span> as the ensemble</div>
+  <div class="vline clip" id="v-2" data-start="151.0" data-duration="6.2" style="top:325px"><span class="n">53 requests</span> instead of <span class="strike">686</span></div>
+  <div class="vline clip" id="v-3" data-start="154.5" data-duration="2.7" style="top:420px"><span class="n">84 seconds</span> instead of <span class="strike">21 minutes</span></div>
+
+  <!-- the thesis — the film's focal point, staged to the voice -->
+  <div class="thline clip" id="th-1" data-start="157.5" data-duration="4.85" style="top:330px">the work was never hard</div>
+  <div class="thline clip" id="th-2" data-start="158.9" data-duration="3.45" style="top:420px">it was just easy to do wrong</div>
+  <div class="thline thsmall clip" id="th-3" data-start="160.5" data-duration="1.85" style="top:505px">in ways that look like</div>
+  <div class="thpunch clip" id="th-4" data-start="161.55" data-duration="1.55" style="top:560px">model limits.</div>
 
 </div>
 
@@ -127,12 +147,17 @@
     tl.to(id, { opacity: 0, filter: "blur(6px)", duration: 0.13, ease: "power2.in" }, end - 0.13);
   }
 
-  // B1 face kinetic
-  wordsIn("#k-hammer", 2.6); out("#k-hammer", 4.5);
+  // B1 face kinetic — hammer slams first, words punch after
+  tl.fromTo("#hammerglyph", { opacity: 0, scale: 2.2, rotation: -32 },
+    { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.5)" }, 2.5);
+  tl.to("#hammerglyph", { opacity: 0, filter: "blur(5px)", duration: 0.13, ease: "power2.in" }, 4.42);
+  wordsIn("#k-hammer", 2.62); out("#k-hammer", 4.5);
   wordsIn("#k-mine", 4.62); out("#k-mine", 6.25);
 
-  // B1 hero chips
+  // B1 hero chips — the five-hammer callback lands one vote at a time
   chipIn("#c-ensemble", 7.25); out("#c-ensemble", 12.95);
+  tl.fromTo("#minihammers svg", { opacity: 0, scale: 1.9 },
+    { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)", stagger: 0.16 }, 8.2);
   chipIn("#c-gb", 13.05); out("#c-gb", 17.55);
   chipIn("#keystat", 17.85); out("#keystat", 23.65);
   chipIn("#repline", 24.35); out("#repline", 29.0);
@@ -154,10 +179,12 @@
   }
   tl.to("#statpanel", { opacity: 0, filter: "blur(6px)", duration: 0.15, ease: "power2.in" }, 94.45);
 
-  // dim: rises for the decisions, holds through the verdict, lifts for the clean card payoff
+  // dim: rises for the decisions, holds the verdict, deepens for the thesis,
+  // then snaps off — the clean card is the punchline's proof
   tl.to("#dim", { opacity: 0.55, duration: 0.5, ease: "power2.inOut" }, 97.9);
   tl.to("#dim", { opacity: 0.5, duration: 0.4, ease: "power2.inOut" }, 147.9);
-  tl.to("#dim", { opacity: 0, duration: 0.55, ease: "power2.inOut" }, 157.85);
+  tl.to("#dim", { opacity: 0.78, duration: 0.45, ease: "power2.inOut" }, 157.35);
+  tl.to("#dim", { opacity: 0, duration: 0.3, ease: "power2.in" }, 162.35);
 
   // B4 decisions — blur swaps
   chipIn("#d-label", 95.0); out("#d-label", 98.3);
@@ -165,16 +192,25 @@
   chipIn("#d-2", 111.8); out("#d-2", 127.4);
   chipIn("#d-3", 127.8); out("#d-3", 147.55);
 
-  // B5 verdict
-  const vs = [["#v-1", 148.2], ["#v-2", 150.0], ["#v-3", 151.8]];
+  // B5 verdict — synced to the voice: each line lands as it's spoken
+  const vs = [["#v-1", 148.55], ["#v-2", 151.15], ["#v-3", 154.65]];
   for (const [v, t] of vs) {
     tl.fromTo(v, { opacity: 0, filter: "blur(7px)", scale: 1.04 },
       { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.3, ease: "expo.out" }, t);
   }
-  tl.to(["#v-1", "#v-2", "#v-3"], { opacity: 0, filter: "blur(5px)", duration: 0.18, ease: "power2.in" }, 153.6);
-  tl.fromTo("#kick", { opacity: 0, filter: "blur(6px)" },
-    { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 154.5);
-  tl.to("#kick", { opacity: 0, duration: 0.25, ease: "power2.in" }, 161.15);
+  tl.to(["#v-1", "#v-2", "#v-3"], { opacity: 0, filter: "blur(5px)", duration: 0.2, ease: "power2.in" }, 156.95);
+
+  // the thesis — staged to the voice, the film's focal point
+  tl.fromTo("#th-1", { opacity: 0, filter: "blur(6px)" },
+    { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 157.6);
+  tl.fromTo("#th-2", { opacity: 0, filter: "blur(6px)" },
+    { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 159.0);
+  tl.fromTo("#th-3", { opacity: 0, filter: "blur(5px)" },
+    { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, 160.6);
+  // the punch lands as the voice says it — then owns the frame through the card reveal
+  tl.fromTo("#th-4", { opacity: 0, scale: 1.35, filter: "blur(10px)" },
+    { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.38, ease: "expo.out" }, 161.68);
+  tl.to(["#th-1", "#th-2", "#th-3"], { opacity: 0, filter: "blur(5px)", duration: 0.2, ease: "power2.in" }, 161.95);
 
   window.__timelines = window.__timelines || {};
   window.__timelines["callouts"] = tl;
