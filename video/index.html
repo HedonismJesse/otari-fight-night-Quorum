@@ -45,10 +45,10 @@
       <div id="facewrap">
         <video
           id="facecam"
-          src="assets/face_crop.mp4"
+          src="assets/face_long.mp4"
           class="clip"
           data-start="0"
-          data-duration="6.45"
+          data-duration="19.0"
           muted
           playsinline
           data-track-index="1"
@@ -79,19 +79,21 @@
       {
         const tl = gsap.timeline({ paused: true });
 
-        // face choreography: zip to corner, mirror-flip sides, fade into the app
-        // 0-2.8 large center-left over the dot-grid backdrop
+        // face choreography — he looks RIGHT in the footage, so: right corner = mirrored
+        // (looks left, into frame), left corner = natural (looks right, into frame)
         tl.set("#facewrap", { x: 420, y: 60 }, 0);
         tl.to("#facewrap", { width: 420, x: 1330, y: 560, rotation: -4,
           duration: 0.62, ease: "back.out(1.35)" }, 2.9);                    // zazzle down to bottom-right
-        tl.to("#facewrap video", { scaleX: -1, duration: 0.4, ease: "power2.inOut" }, 4.55);  // mirror flip
+        tl.to("#facewrap video", { scaleX: -1, duration: 0.35, ease: "power2.inOut" }, 2.95); // mirrored: looking left, into frame
         tl.to("#facewrap", { x: 60, rotation: 3, duration: 0.5, ease: "back.out(1.5)" }, 4.62); // swap to bottom-left
-        tl.to("#facewrap", { width: 300, y: 700, rotation: 0, duration: 0.4, ease: "power2.inOut" }, 5.55); // settle smaller
-        tl.to("#facewrap", { opacity: 0, duration: 0.5, ease: "power2.in" }, 5.95);           // fade as the window transitions
-        // the app takes over only once the base's own baked face has cut away (6.3s)
+        tl.to("#facewrap video", { scaleX: 1, duration: 0.35, ease: "power2.inOut" }, 4.67);  // natural again: looking right, into frame
+        tl.to("#facewrap", { width: 300, y: 700, rotation: 0, duration: 0.4, ease: "power2.inOut" }, 5.55); // settle small, bottom-left
+        // face stays through the backstory scenes; the app fades in around it
         tl.to("#basefilm", { opacity: 1, duration: 0.35, ease: "power2.inOut" }, 6.3);
-        // backdrop exits with the face
         tl.to("#backdrop", { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 6.15);
+        // exit zazzle as the measurement beat starts
+        tl.to("#facewrap", { width: 200, y: 830, rotation: -8, opacity: 0,
+          duration: 0.55, ease: "power2.in" }, 18.55);
 
         window.__timelines["main"] = tl;
       }

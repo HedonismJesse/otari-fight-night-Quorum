@@ -108,8 +108,8 @@
   <!-- thesis (kept) -->
   <div class="thline clip" id="th-1" data-start="157.5" data-duration="4.85" style="top:330px">the work was never hard</div>
   <div class="thline clip" id="th-2" data-start="158.9" data-duration="3.45" style="top:420px">it was just easy to do wrong</div>
-  <div class="thline thsmall clip" id="th-3" data-start="160.5" data-duration="1.85" style="top:505px">in ways that look like</div>
-  <div class="thpunch clip" id="th-4" data-start="161.55" data-duration="1.55" style="top:560px">model limits.</div>
+  <div class="thline thsmall clip" id="th-3" data-start="160.5" data-duration="1.85" style="top:505px">in ways that <span style="color:#f0a04a">look like</span></div>
+  <div class="thpunch clip" id="th-4" data-start="161.55" data-duration="1.55" style="top:560px">model limits.<div id="thstrike" style="position:absolute; left:50%; top:52%; width:0%; height:10px; background:#f0a04a; transform:translateX(-50%) rotate(-2deg)"></div></div>
 
   <div id="dim" class="clip" data-start="97.5" data-duration="65.1"
     style="position:absolute; inset:0; background:#06080c; opacity:0"></div>
@@ -193,12 +193,13 @@
   tl.fromTo("#th-4", { opacity: 0, scale: 1.35, filter: "blur(10px)" },
     { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.38, ease: "expo.out" }, 161.68);
   tl.to(["#th-1", "#th-2", "#th-3"], { opacity: 0, filter: "blur(5px)", duration: 0.2, ease: "power2.in" }, 161.95);
+  tl.to("#thstrike", { width: "720px", duration: 0.3, ease: "power3.inOut" }, 162.28);
   tl.to("#th-4", { scale: 0.52, y: -190, duration: 0.42, ease: "power2.inOut" }, 162.42);
 
   // dim choreography
   tl.to("#dim", { opacity: 0.55, duration: 0.5, ease: "power2.inOut" }, 97.9);
   tl.to("#dim", { opacity: 0.5, duration: 0.4, ease: "power2.inOut" }, 147.9);
-  tl.to("#dim", { opacity: 0.88, duration: 0.45, ease: "power2.inOut" }, 157.35);
+  tl.to("#dim", { opacity: 1.0, duration: 0.45, ease: "power2.inOut" }, 157.35);
   tl.to("#dim", { opacity: 0, duration: 0.3, ease: "power2.in" }, 162.35);
 
   window.__timelines = window.__timelines || {};
