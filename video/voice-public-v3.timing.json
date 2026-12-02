@@ -1,0 +1,172 @@
+{
+  "voice": "video/voice-public-v3.wav",
+  "duration": 174.033991,
+  "tempo": 1.02,
+  "blocks": [
+    {
+      "block": 1,
+      "start": 0.0,
+      "end": 31.28204705882353,
+      "duration": 31.28204705882353
+    },
+    {
+      "block": 2,
+      "start": 31.478125490196074,
+      "end": 65.61186764705879,
+      "duration": 34.13374215686271
+    },
+    {
+      "block": 3,
+      "start": 65.80794607843134,
+      "end": 107.71769950980388,
+      "duration": 41.909753431372536
+    },
+    {
+      "block": 4,
+      "start": 107.91377794117643,
+      "end": 159.04717549019597,
+      "duration": 51.133397549019534
+    },
+    {
+      "block": 5,
+      "start": 159.24325392156848,
+      "end": 174.14392549019595,
+      "duration": 14.900671568627473
+    }
+  ],
+  "spans": [
+    {
+      "i": 0,
+      "block": 1,
+      "start": 0.0,
+      "end": 8.903672549019607,
+      "text": "I  think  everyone's  first  instinct  in  this  fight  is  "
+    },
+    {
+      "i": 1,
+      "block": 1,
+      "start": 8.884064705882352,
+      "end": 31.28204705882353,
+      "text": "I  started  with  a  five -model  ensemble,  a  committee  v"
+    },
+    {
+      "i": 2,
+      "block": 2,
+      "start": 31.478125490196074,
+      "end": 52.086168627450974,
+      "text": "This  is  the  full  fight,  about  four  minutes  in  real "
+    },
+    {
+      "i": 3,
+      "block": 2,
+      "start": 52.066560784313715,
+      "end": 55.347984313725476,
+      "text": "Find  duplicates  and  junk  rows.  Flag  them  out."
+    },
+    {
+      "i": 4,
+      "block": 2,
+      "start": 55.32837647058822,
+      "end": 65.61186764705879,
+      "text": "They  never  touch  a  cell.  The  fourth  stage  repairs  w"
+    },
+    {
+      "i": 5,
+      "block": 3,
+      "start": 65.80794607843134,
+      "end": 88.12856274509801,
+      "text": "When  it  finishes,  the  referee  writes  this  card.  Net "
+    },
+    {
+      "i": 6,
+      "block": 3,
+      "start": 88.17578137254898,
+      "end": 91.88031911764702,
+      "text": "And  the  cost  row  are  the  appoint.  50  some  requests,"
+    },
+    {
+      "i": 7,
+      "block": 3,
+      "start": 91.86071127450977,
+      "end": 96.12157107843134,
+      "text": "About  a  minute  and  a  half,  4 .7  gigabytes  of  model "
+    },
+    {
+      "i": 8,
+      "block": 3,
+      "start": 96.1019632352941,
+      "end": 103.898837745098,
+      "text": "Down  here  in  integrity.  100 %  of  requests  served  loc"
+    },
+    {
+      "i": 9,
+      "block": 3,
+      "start": 103.87922990196076,
+      "end": 107.71769950980388,
+      "text": "Judges  rerun  this  themselves.  The  card  is  just  the  "
+    },
+    {
+      "i": 10,
+      "block": 4,
+      "start": 107.91377794117643,
+      "end": 111.25493676470585,
+      "text": "So  what  actually  changed?  Three  decisions."
+    },
+    {
+      "i": 11,
+      "block": 4,
+      "start": 111.2353289215686,
+      "end": 121.56730637254898,
+      "text": "First  ordering.  Drops  before  repair,  because  the  scor"
+    },
+    {
+      "i": 12,
+      "block": 4,
+      "start": 121.54769852941173,
+      "end": 124.11392499999995,
+      "text": "But  a  false  positive  drop  costs  nothing."
+    },
+    {
+      "i": 13,
+      "block": 4,
+      "start": 124.0943171568627,
+      "end": 131.32636617647054,
+      "text": "The  referee  just  refuses  it.  Second,  batch  size.  Rep"
+    },
+    {
+      "i": 14,
+      "block": 4,
+      "start": 131.39030294117643,
+      "end": 134.5842916666666,
+      "text": "At  batch  10,  the  model  copy  sells  across  rows."
+    },
+    {
+      "i": 15,
+      "block": 4,
+      "start": 134.56468382352932,
+      "end": 136.96167549019603,
+      "text": "I  reproduce  that  byte  for  byte."
+    },
+    {
+      "i": 16,
+      "block": 4,
+      "start": 136.94206764705876,
+      "end": 139.30252254901953,
+      "text": "At  batch  one,  there's  nothing  to  copy."
+    },
+    {
+      "i": 17,
+      "block": 4,
+      "start": 139.28291470588226,
+      "end": 159.04717549019597,
+      "text": "Third,  the  prompts  never  asked  the  model  to  figure  "
+    },
+    {
+      "i": 18,
+      "block": 5,
+      "start": 159.24325392156848,
+      "end": 174.14392549019595,
+      "text": "Same  100 %  as  the  ensemble,  53  requests  instead  of  "
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "voice": "video/voice-hybrid-v3.wav",
+  "duration": 164.842971,
+  "tempo": 1.0,
+  "blocks": [
+    {
+      "block": 1,
+      "start": 0.0,
+      "end": 28.923153,
+      "duration": 28.923153
+    },
+    {
+      "block": 2,
+      "start": 29.023153,
+      "end": 64.07957000000002,
+      "duration": 35.05641700000002
+    },
+    {
+      "block": 3,
+      "start": 64.17957,
+      "end": 95.36873100000001,
+      "duration": 31.189161000000013
+    },
+    {
+      "block": 4,
+      "start": 95.54334550000003,
+      "end": 149.46413800000005,
+      "duration": 53.92079250000002
+    },
+    {
+      "block": 5,
+      "start": 149.56413800000004,
+      "end": 164.84282300000007,
+      "duration": 15.278685000000024
+    }
+  ],
+  "spans": [
+    {
+      "i": 0,
+      "block": 1,
+      "start": 0.0,
+      "end": 2.4172559999999996,
+      "text": "I  think  everyone's  first  instinct"
+    },
+    {
+      "i": 1,
+      "block": 1,
+      "start": 2.5172559999999997,
+      "end": 6.017211,
+      "text": "this  fight  is  a  bigger  hammer.  Mine  was,  t"
+    },
+    {
+      "i": 2,
+      "block": 1,
+      "start": 5.997211,
+      "end": 28.923153,
+      "text": "I  started  with  a  five -model  ensemble,  a  co"
+    },
+    {
+      "i": 3,
+      "block": 2,
+      "start": 29.023153,
+      "end": 50.123357,
+      "text": "This  is  the  full  fight,  about  four  minutes "
+    },
+    {
+      "i": 4,
+      "block": 2,
+      "start": 50.103357,
+      "end": 53.530409000000006,
+      "text": "Find  duplicates  and  junk  rows.  Flag  them  ou"
+    },
+    {
+      "i": 5,
+      "block": 2,
+      "start": 53.510409,
+      "end": 64.07957000000002,
+      "text": "They  never  touch  a  cell.  The  fourth  stage  "
+    },
+    {
+      "i": 6,
+      "block": 3,
+      "start": 64.17957,
+      "end": 65.6469165,
+      "text": "When  it  finishes,"
+    },
+    {
+      "i": 7,
+      "block": 3,
+      "start": 65.62691650000001,
+      "end": 83.68915050000001,
+      "text": "the  referee  writes  this  card.  Net  repair,  1"
+    },
+    {
+      "i": 8,
+      "block": 3,
+      "start": 83.7891505,
+      "end": 88.129582,
+      "text": "the  cost  rows  are  the  point.  Fifty -some  re"
+    },
+    {
+      "i": 9,
+      "block": 3,
+      "start": 88.2906025,
+      "end": 92.63667950000001,
+      "text": "About  a  minute  and  a  half,  4 .7  gigabytes  "
+    },
+    {
+      "i": 10,
+      "block": 3,
+      "start": 92.71098750000003,
+      "end": 95.36873100000001,
+      "text": "100 %  of  requests  served  locally."
+    },
+    {
+      "i": 11,
+      "block": 4,
+      "start": 95.54334550000003,
+      "end": 99.03132750000005,
+      "text": "So  what  actually  changed?  Three  decisions."
+    },
+    {
+      "i": 12,
+      "block": 4,
+      "start": 99.16132750000004,
+      "end": 105.35139550000004,
+      "text": "First  ordering.  Drops  before  repair,  because "
+    },
+    {
+      "i": 13,
+      "block": 4,
+      "start": 105.33139550000004,
+      "end": 109.66933150000006,
+      "text": "One  surviving  duplicate  zeroes  out  the  repai"
+    },
+    {
+      "i": 14,
+      "block": 4,
+      "start": 109.67036350000005,
+      "end": 112.36791450000005,
+      "text": "But  a  false  positive  drop  costs  nothing."
+    },
+    {
+      "i": 15,
+      "block": 4,
+      "start": 112.34791450000006,
+      "end": 116.97773350000006,
+      "text": "The  referee  just  refuses  it.  Second,  batch  "
+    },
+    {
+      "i": 16,
+      "block": 4,
+      "start": 117.02773350000005,
+      "end": 119.63188300000006,
+      "text": "Repair  runs  one  row  per  request."
+    },
+    {
+      "i": 17,
+      "block": 4,
+      "start": 119.64231400000007,
+      "end": 121.23673550000005,
+      "text": "At  batch  10,  the  model"
+    },
+    {
+      "i": 18,
+      "block": 4,
+      "start": 121.21673550000006,
+      "end": 124.27566950000005,
+      "text": "copies  cells  across  rows."
+    },
+    {
+      "i": 19,
+      "block": 4,
+      "start": 124.25566950000005,
+      "end": 126.78060100000009,
+      "text": "I  reproduce  that  byte  for  byte."
+    },
+    {
+      "i": 20,
+      "block": 4,
+      "start": 126.7606010000001,
+      "end": 129.2482650000001,
+      "text": "At  batch  one,  there's  nothing  to  copy."
+    },
+    {
+      "i": 21,
+      "block": 4,
+      "start": 129.34826500000008,
+      "end": 142.4661560000001,
+      "text": "Third,  the  prompts  never  asked  the  model  to"
+    },
+    {
+      "i": 22,
+      "block": 4,
+      "start": 142.46615600000007,
+      "end": 149.46413800000005,
+      "text": "So  generation  became  recognition.  The  model  "
+    },
+    {
+      "i": 23,
+      "block": 5,
+      "start": 149.56413800000004,
+      "end": 164.84282300000007,
+      "text": "Same  100 %  as  the  ensemble,  53  requests  ins"
+    }
+  ]
+}

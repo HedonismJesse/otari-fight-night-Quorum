@@ -1,0 +1,161 @@
+[
+  {
+    "block": 1,
+    "start": "i think everyones first instinct",
+    "end": "instinct",
+    "take": "public"
+  },
+  {
+    "block": 1,
+    "start": "this fight is a bigger hammer",
+    "end": "mine was too",
+    "take": "public"
+  },
+  {
+    "block": 1,
+    "start": "i started with a five",
+    "end": "what replaced it",
+    "take": "public"
+  },
+  {
+    "block": 2,
+    "start": "this is the full fight",
+    "end": "exactly one job",
+    "take": "public"
+  },
+  {
+    "block": 2,
+    "start": "find duplicates and junk rows",
+    "end": "flag them out",
+    "take": "public"
+  },
+  {
+    "block": 2,
+    "start": "they never touch a cell",
+    "end": "requests for the whole fight",
+    "take": "public"
+  },
+  {
+    "block": 3,
+    "start": "when it finishes",
+    "end": "when it finishes",
+    "take": "public"
+  },
+  {
+    "block": 3,
+    "start": "the referee writes this card",
+    "end": "my submitted card",
+    "take": "public"
+  },
+  {
+    "take": "pickup",
+    "block": 3,
+    "start": "the cost rows are the point",
+    "end": "requests",
+    "start_occurrence": 5
+  },
+  {
+    "block": 3,
+    "start": "about a minute and a half",
+    "start_occurrence": 2,
+    "end": "gigabytes of model weights",
+    "take": "public"
+  },
+  {
+    "block": 3,
+    "start": "100",
+    "start_occurrence": 3,
+    "end": "locally",
+    "take": "public"
+  },
+  {
+    "block": 4,
+    "start": "so what actually changed",
+    "end": "three decisions",
+    "take": "public",
+    "join_after": 0.58
+  },
+  {
+    "take": "public",
+    "block": 4,
+    "start": "first ordering",
+    "start_occurrence": 2,
+    "end": "asymmetric",
+    "join_after": 0.28
+  },
+  {
+    "take": "pickup",
+    "block": 4,
+    "start": "one surviving duplicate",
+    "end": "rows",
+    "join_after": 0.38,
+    "start_occurrence": 2
+  },
+  {
+    "block": 4,
+    "start": "but a false positive drop costs nothing",
+    "end": "nothing",
+    "take": "public"
+  },
+  {
+    "take": "public",
+    "block": 4,
+    "start": "the referee just refuses it",
+    "end": "batch size",
+    "join_after": 0.5
+  },
+  {
+    "take": "public",
+    "block": 4,
+    "start": "repair runs one row per request",
+    "end": "one row per request"
+  },
+  {
+    "take": "public",
+    "block": 4,
+    "start": "at batch 10",
+    "end": "batch 10",
+    "join_after": 0.1
+  },
+  {
+    "take": "pickup",
+    "block": 4,
+    "start": "the model copies",
+    "end": "across rows",
+    "join_after": 0.32,
+    "start_occurrence": 3
+  },
+  {
+    "block": 4,
+    "start": "i reproduce that byte for byte",
+    "end": "byte for byte",
+    "take": "public"
+  },
+  {
+    "block": 4,
+    "start": "at batch one theres nothing to copy",
+    "end": "nothing to copy",
+    "take": "public",
+    "join_after": 0.55,
+    "min_end_air": 0.5
+  },
+  {
+    "take": "public",
+    "block": 4,
+    "start": "third the prompts never",
+    "end": "the category synonyms",
+    "join_after": 0.45
+  },
+  {
+    "take": "public",
+    "block": 4,
+    "start": "so generation became recognition",
+    "end": "executing a policy"
+  },
+  {
+    "block": 5,
+    "start": "same 100",
+    "end": "model limits",
+    "take": "public"
+  }
+]

@@ -1,0 +1,100 @@
+[
+ {
+  "block": 1,
+  "start": "i think everyones first instinct",
+  "end": "mine was too"
+ },
+ {
+  "block": 1,
+  "start": "i started with a five",
+  "end": "what replaced it"
+ },
+ {
+  "block": 2,
+  "start": "this is the full fight",
+  "end": "exactly one job"
+ },
+ {
+  "block": 2,
+  "start": "find duplicates and junk rows",
+  "end": "flag them out"
+ },
+ {
+  "block": 2,
+  "start": "they never touch a cell",
+  "end": "requests for the whole fight"
+ },
+ {
+  "block": 3,
+  "start": "when it finishes",
+  "end": "never close though"
+ },
+ {
+  "block": 3,
+  "start": "and the cost row",
+  "end": "50 some requests"
+ },
+ {
+  "block": 3,
+  "start": "about a minute and a half",
+  "start_occurrence": 2,
+  "end": "gigabytes of model weights"
+ },
+ {
+  "block": 3,
+  "start": "down here in integrity 100",
+  "start_occurrence": 2,
+  "end": "clean answer key check"
+ },
+ {
+  "block": 3,
+  "start": "judges rerun this themselves",
+  "end": "receipt"
+ },
+ {
+  "block": 4,
+  "start": "so what actually changed",
+  "end": "three decisions"
+ },
+ {
+  "block": 4,
+  "start": "first ordering",
+  "start_occurrence": 2,
+  "end": "repair on its own rows"
+ },
+ {
+  "block": 4,
+  "start": "but a false positive drop costs nothing",
+  "end": "nothing"
+ },
+ {
+  "block": 4,
+  "start": "the referee just refuses it",
+  "end": "one row per request"
+ },
+ {
+  "block": 4,
+  "start": "at batch 10",
+  "end": "across rows"
+ },
+ {
+  "block": 4,
+  "start": "i reproduce that byte for byte",
+  "end": "byte for byte"
+ },
+ {
+  "block": 4,
+  "start": "at batch one theres nothing to copy",
+  "end": "nothing to copy"
+ },
+ {
+  "block": 4,
+  "start": "third the prompts never",
+  "end": "executing a policy"
+ },
+ {
+  "block": 5,
+  "start": "same 100",
+  "end": "model limits"
+ }
+]

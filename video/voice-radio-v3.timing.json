@@ -1,0 +1,165 @@
+{
+  "voice": "video/voice-radio-v3.wav",
+  "duration": 178.899478,
+  "tempo": 1.05,
+  "blocks": [
+    {
+      "block": 1,
+      "start": 0.0,
+      "end": 31.406478571428575,
+      "duration": 31.406478571428575
+    },
+    {
+      "block": 2,
+      "start": 31.60535571428571,
+      "end": 67.02583952380951,
+      "duration": 35.4204838095238
+    },
+    {
+      "block": 3,
+      "start": 67.23152999999999,
+      "end": 106.10568999999997,
+      "duration": 38.874159999999975
+    },
+    {
+      "block": 4,
+      "start": 106.29616619047616,
+      "end": 162.6135080952381,
+      "duration": 56.317341904761946
+    },
+    {
+      "block": 5,
+      "start": 162.87401999999997,
+      "end": 178.97543476190475,
+      "duration": 16.101414761904778
+    }
+  ],
+  "spans": [
+    {
+      "i": 0,
+      "block": 1,
+      "start": 0.0,
+      "end": 14.504718095238093,
+      "text": "I  think  everyone's  first  instinct  in  this  fight  is  "
+    },
+    {
+      "i": 1,
+      "block": 1,
+      "start": 14.485670476190476,
+      "end": 21.55605238095238,
+      "text": "It  scored  a  hundred  percent  at  686  requests  and  21 "
+    },
+    {
+      "i": 2,
+      "block": 1,
+      "start": 21.53700476190476,
+      "end": 31.406478571428575,
+      "text": "So  I  measured  what  all  that  voting  was  actually  buy"
+    },
+    {
+      "i": 3,
+      "block": 2,
+      "start": 31.60535571428571,
+      "end": 35.71212619047619,
+      "text": "This  is  the  full  fight.  About  four  minutes  in  real "
+    },
+    {
+      "i": 4,
+      "block": 2,
+      "start": 35.69307857142857,
+      "end": 49.832480476190476,
+      "text": "So  I've  sped  this  part  up.  The  stock  team  runs  fir"
+    },
+    {
+      "i": 5,
+      "block": 2,
+      "start": 49.81343285714286,
+      "end": 57.06640714285714,
+      "text": "The  first  three  stages  do  exactly  one  job.  Find  dup"
+    },
+    {
+      "i": 6,
+      "block": 2,
+      "start": 57.04735952380952,
+      "end": 67.02583952380951,
+      "text": "They  never  touch  a  cell.  The  fourth  stage  repairs  w"
+    },
+    {
+      "i": 7,
+      "block": 3,
+      "start": 67.23152999999999,
+      "end": 80.66001476190475,
+      "text": "When  it  finishes,  the  referee  writes  this  card.  Net "
+    },
+    {
+      "i": 8,
+      "block": 3,
+      "start": 80.64096714285714,
+      "end": 85.99747285714282,
+      "text": "So  it's  plus  fifty  some  today.  Sixty -six  on  my  sub"
+    },
+    {
+      "i": 9,
+      "block": 3,
+      "start": 86.18794904761903,
+      "end": 106.10568999999997,
+      "text": "Never  close  though.  And  the  cost  rows  are  the  point"
+    },
+    {
+      "i": 10,
+      "block": 4,
+      "start": 106.29616619047616,
+      "end": 120.39660904761901,
+      "text": "So  what  actually  changed?  Three  decisions.  First,  ord"
+    },
+    {
+      "i": 11,
+      "block": 4,
+      "start": 120.3775614285714,
+      "end": 126.92633666666666,
+      "text": "But  a  false  positive  drop  costs  nothing.  The  referee"
+    },
+    {
+      "i": 12,
+      "block": 4,
+      "start": 126.90728904761902,
+      "end": 129.48644904761903,
+      "text": "Second,  batch  size."
+    },
+    {
+      "i": 13,
+      "block": 4,
+      "start": 129.4674014285714,
+      "end": 136.70748333333333,
+      "text": "Repair  runs  one  row  per  request.  At  batch  ten,  the "
+    },
+    {
+      "i": 14,
+      "block": 4,
+      "start": 136.6884357142857,
+      "end": 139.22614238095235,
+      "text": "I  reproduced  that  byte  for  byte."
+    },
+    {
+      "i": 15,
+      "block": 4,
+      "start": 139.20709476190473,
+      "end": 158.38195666666664,
+      "text": "At  batch  one,  there's  nothing  to  copy.  Third,  the  p"
+    },
+    {
+      "i": 16,
+      "block": 4,
+      "start": 158.362909047619,
+      "end": 162.6135080952381,
+      "text": "The  model  isn't  improvising.  It's  executing  a  policy."
+    },
+    {
+      "i": 17,
+      "block": 5,
+      "start": 162.87401999999997,
+      "end": 178.97543476190475,
+      "text": "same  hundred  percent  as  the  ensemble.  Fifty -three  re"
+    }
+  ]
+}
