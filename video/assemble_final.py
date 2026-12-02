@@ -49,11 +49,19 @@ def fit_filter(inp, idx, target_dur):
     selected = end - start
     factor = target_dur / selected
     # scale+pad preserves terminal/editor pixels without cropping content away.
+    zoom = float(inp.get("zoom", 1.0))
+    chain = (
+        f"scale={W}:{H}:force_original_aspect_ratio=decrease,"
+        f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1"
+    )
+    if zoom > 1.0:
+        # punch in: scale past the frame and crop the center back out
+        chain = (f"scale={int(W*zoom)}:{int(H*zoom)}:force_original_aspect_ratio=decrease,"
+                 f"crop={W}:{H},setsar=1")
     return (
         f"[{idx}:v]trim=start={start:.3f}:end={end:.3f},"
         f"setpts=(PTS-STARTPTS)*{factor:.8f},fps={FPS},"
-        f"scale={W}:{H}:force_original_aspect_ratio=decrease,"
-        f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1,format=yuv420p"
+        f"{chain},format=yuv420p"
     )
 
 
@@ -61,9 +69,11 @@ def concat_entries(entries, logical_name, target_dur, input_indices, filters, vl
     entries = entry_list(entries)
     if not entries:
         raise ValueError(f"missing footage for {logical_name}")
-    slice_dur = target_dur / len(entries)
+    shares = [float(ent.get("share", 1.0)) for ent in entries]
+    total_share = sum(shares)
     made = []
     for n, ent in enumerate(entries):
+        slice_dur = target_dur * shares[n] / total_share
         path = ent["path"]
         idx = input_indices[path]
         vf = fit_filter(ent, idx, slice_dur)

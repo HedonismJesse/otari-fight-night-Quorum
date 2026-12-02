@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const STAGES = ["drops", "vendors", "amounts", "categories", "notes", "dates", "clean", "drops-recheck"];
+const STAGES = ["drops", "drops-recheck", "drops-recheck2", "repair"];
 
 async function health() {
   try {
@@ -31,6 +31,7 @@ async function upload(file) {
   $("console-title").textContent = `cleaning ${file.name}`;
   $("feed").innerHTML = `<div class="line"><span class="pulse">▸ uploaded, starting pipeline…</span></div>`;
   renderStageBar([]);
+  $("console").scrollIntoView({ behavior: "smooth" });
   const res = await fetch(`/api/clean?name=${encodeURIComponent(file.name)}`, { method: "POST", body: file });
   const { run_id, error } = await res.json();
   if (error) { $("console-title").textContent = error; return; }
@@ -122,6 +123,20 @@ async function showResult() {
 
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+// open a run started elsewhere (shareable link): /?run=<id>
+const qrun = new URLSearchParams(location.search).get("run");
+if (qrun) {
+  runId = qrun;
+  $("console").classList.remove("hidden");
+  $("result").classList.add("hidden");
+  $("console-title").textContent = "cleaning…";
+  $("feed").innerHTML = `<div class="line"><span class="pulse">▸ attached to run ${qrun}…</span></div>`;
+  renderStageBar([]);
+  $("console").scrollIntoView({ behavior: "smooth" });
+  poller = setInterval(poll, 900);
+  poll();
 }
 
 health();

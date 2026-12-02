@@ -83,6 +83,10 @@ def _stage_owners(team) -> dict[str, str]:
     for st in team.stages:
         if st.type == "vote" and st.column:
             owners[st.column] = st.name
+    # quorum-fast: no per-column vote seats — the repair stage is the only
+    # cell-modifying stage, so every cell diff belongs to it.
+    if not owners and any(st.name == "repair" for st in team.stages):
+        owners["*"] = "repair"
     return owners
 
 
@@ -181,7 +185,7 @@ def _diff_result(rows: list[dict], cleaned: list[dict], columns: list[str],
             b, a = str(before.get(col, "")), str(r.get(col, ""))
             if a != b:
                 diffs.append({"id": rid, "column": col, "before": b, "after": a,
-                              "stage": owners.get(col, "clean")})
+                              "stage": owners.get(col, owners.get("*", "clean"))})
     return diffs, dropped
 
 

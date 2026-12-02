@@ -1,0 +1,22 @@
+{
+  "face": [
+    { "path": "video/captures/face.mp4", "start": 8, "end": 14 }
+  ],
+  "fight": [
+    { "path": "video/captures/demo.mp4", "start": 2, "end": 25, "share": 1.0, "comment": "hero" },
+    { "path": "video/captures/demo.mp4", "start": 26, "end": 66, "share": 1.2, "comment": "run-early: drops+rechecks streaming" },
+    { "path": "video/captures/demo.mp4", "start": 175, "end": 240, "share": 1.2, "comment": "run-late: repair tail + result landing (spans TBD after inspection)" }
+  ],
+  "card": [
+    { "path": "video/captures/files.mp4", "start": 0.5, "end": 18.5, "zoom": 1.15 }
+  ],
+  "team": [
+    { "path": "video/captures/files.mp4", "start": 20, "end": 38, "zoom": 1.2 }
+  ],
+  "prompt": [
+    { "path": "video/captures/files.mp4", "start": 41, "end": 79, "zoom": 1.25 }
+  ],
+  "closer": [
+    { "path": "video/captures/demo.mp4", "start": 240, "end": 265, "zoom": 1.15, "comment": "diff table scroll (spans TBD)" }
+  ]
+}

@@ -198,3 +198,15 @@ IMPLEMENTATION NEEDED:
 4. Rehearse once (POST + navigate + screenshots), then capture once.
 5. Assembly: new manifest block for demo capture; assemble_final.py exists; face-cut param exists.
 TIMING: now 12:05 PT, deadline 20:59 PT. Chain: capture prep 45m, capture 10m, assemble 30m, review+upload 40m, publish+submit 40m.
+
+## 2026-12-02 ~10:20 — CAPTURE FAILURE + PRIVACY INCIDENT (both demo.mp4 deleted)
+- Physical-screen capture of the demo run FAILED: kiosk never came forward AND the user is actively
+  using the machine — gdigrab recorded the IDE with OTHER SESSIONS' private content (records/VA reply drafts etc).
+- BOTH capture files DELETED (they were this-session artifacts containing leaked other-session content). Disclosed to user.
+- LESSON: overnight captures worked because machine was idle. Daytime physical-screen capture is impossible
+  while user works — any window they touch enters the frame.
+- OPTIONS PRESENTED TO USER: (1) 5-min hands-off window for physical recapture (zero ambiguity),
+  (2) playwright/headless real-browser capture of the real running app (no interruption; capture method
+  is invisible in output but it is not literally a desktop recording).
+- Everything else ready: assembler patched (weighted shares + zoom punch), manifest skeleton written,
+  demo UI validated end-to-end, zoom levels tuned (card 1.15/team 1.2/prompt 1.25).
