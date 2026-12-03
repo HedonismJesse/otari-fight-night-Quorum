@@ -104,56 +104,7 @@ These shares measure cost, not quality: to see whether a stage earns its place, 
 Your `team.yml` and every prompt it uses are in the repo. The team sha256 on your card must match
 them. In a few sentences: why did you split the job this way, and which stage made the difference?
 
-<!-- AGENT DRAFT - edit freely:
-
-quorum-fast is one small model (qwen2.5:7b, 4.68 GB) running four stages that
-do two jobs: get the row set right, then fix the cells. The split comes from
-the scoring math. A duplicate that survives zeroes every repair on its rows
-while its dirty cells still count as problems - and removing duplicates earns
-nothing, because the referee can do it in plain code on a model's say-so. That
-asymmetry means drops is the highest-leverage stage in the fight, and it is
-also the safest to spam: a false-positive drop flag is refused by the referee,
-so it costs nothing.
-
-So the first three stages all do the same job - drop detection - with two
-different prompt families alternated. The first is scan-then-emit: the model
-copies the id column as plain text (a cheap positional scaffold), names the
-repeated ids, then emits only removal objects. Sparse emission cannot collapse
-into full-row copying (the failure mode of dense emit-what-you-keep prompts,
-which rewrite cells and loop), and merge-by-id means one object per repeated id
-is mechanically sufficient no matter how many copies exist. The second pass
-uses a different prompt family because detection noise is stochastic but
-prompt-correlated - alternating decorrelates the misses. Across six probe seeds the chain
-kept at most one duplicate where single passes kept up to five, and the
-submitted fight kept none. The third
-pass is the first family again: redundancy is the only cure for noise you
-cannot eliminate, and at ~8 seconds per pass the insurance is nearly free.
-
-Only then does repair run, one row per request, because cross-row
-contamination is attention geometry: at batch-10 the model copies batchmate
-cells across rows (we reproduced it byte-for-byte), and at batch-1 there is
-nothing to copy. The prompt enumerates the corruptor's entire vocabulary - the
-7 date shapes, the amount digit rules, the 31 canonical vendors, the 4
-synonyms per category - which turns generation into recognition, and the model
-emits only the cells it changes, so a clean row passes through untouched.
-
-One ceiling is real and worth naming: the corruptor erases some note and
-category cells to empty, unconditionally. A blanked category is fixable (the
-vendor determines it). A blanked note is information-theoretically gone - the
-note vocabulary is closed, but nothing in the row records which of the seven
-strings was erased, and 30% of rows are legitimately empty anyway, so even
-guessing is negative expected value (a wrong guess on a genuinely empty note
-breaks a clean cell; the odds never pay for it). On seed 2026 that caps the
-ceiling at 97.1%: we fixed everything fixable and the gap to 100 is exactly
-the erased cells. A cleaner that claims more is either lucky or lying.
-
-The stage that made the difference was deleting the ensemble. We built the
-thing everyone builds first - five models, a ballot per cell, 686 requests,
-twenty-one minutes, 12.9 GB - and it scored 100%. Then measurement showed the
-same quality lives in 53 requests, 84 seconds, and 4.68 GB, because the
-work was never hard; it was just easy to do wrong in ways that look like
-model limits.
--->
+I had some setup issues at start, but what actually slowed the iteration loop was not being able to see what a voter answered — there's no reply text in the logs, so every wrong cell meant re-asking the model by hand. And the verify stage silently appends the reference sample to the prompt; my rewrite model started copying sample vendors into real rows until I read the pipeline and changed the stage type.
 
 ## 3. Feedback (the friction log)
 
@@ -161,49 +112,11 @@ Specific beats polite.
 
 **Where did setup or the fight slow you down or break?** Steps to reproduce if you can.
 
-<!-- AGENT DRAFT - real frictions from this build, rewrite in your voice:
-- No make on Windows; ran the three fight commands by hand (uv run fight.py
-  init-env / wait-otari / fight.py). Minor, documented in the Makefile.
-- There is no way to see what a voter answered. fight-log.jsonl has
-  per-request timing and row counts but no reply text; every "why did the
-  vote go wrong" meant re-asking the model by hand outside the harness.
-- No per-stage CSV snapshots. Attributing a cell flip to a specific stage
-  meant positional diffs against golden plus manual reproduction of the
-  suspected call.
-- The verify stage silently appends the reference sample to the prompt
-  (pipeline code, not the prompt file). That sample is a contamination
-  channel: our rewrite model joined row vendors to sample vendors and
-  copied sample amounts. You cannot opt out in the prompt - we had to read
-  the pipeline to find it, and the fix was changing the stage type.
-- data/team.clean.csv is overwritten by the next fight; after two parallel
-  fights it held a different team's output and nearly got graded as ours.
-  Grade runs/<id>/data/team.clean.csv, not the repo-root copy.
-- The 20-row loop hides batch-dependent bugs. Our drops stage obeyed its
-  contract at 22 rows and rewrote every cell at 58 - the failure only
-  exists at scale, so we had to iterate at ~700 requests per run.
-- Windows cp1252 crashes the referee: a corrupted cell containing a C1
-  control character () makes write_csv die with UnicodeEncodeError at
-  the end of a full stock run, because open() defaults to the locale
-  encoding. Cost us two lost fights before we found it; PYTHONUTF8=1 is
-  the workaround, but open() in the referee should probably specify
-  encoding='utf-8' - linux judges never see this, Windows entrants always
-  might.
--->
+Per-request payloads — prompt plus reply. I ended up re-issuing suspect calls by hand outside the harness and writing my own per-cell differ (messy → output → golden) to see which stage touched which cell. A `--dump-replies` flag would have cut my debug time in half; row-level failure ids instead of per-stage counts would localize the rest.
 
 **What did you look for in Otari (dashboard, logs, config) and not find?**
 
-<!-- AGENT DRAFT:
-- Per-request payloads (prompt + reply) in fight-log.jsonl - a
-  --dump-replies flag would have cut debug time a lot.
-- A per-cell diff view: which cells each stage touched. We wrote
-  analyze_run.py to diff messy -> output -> golden per cell; that is the
-  view the dashboard lacks.
-- Which specific rows a stage lost or garbled - the card gives counts per
-  stage; row ids would localize failures instantly.
-- A documented contract for how much answer shape a model can emit: our
-  id-only objects merge cleanly, but nothing in the docs says emitted keys
-  are the only ones applied.
--->
+Yes — the observability is exactly what a home box doesn't have: metering every request, attesting 100% local serving, integrity on the artifact. I'd run self-hosted Ollama with Otari in front, reachable from a phone. The one condition: auth has to hold beyond localhost — an unauthenticated inference endpoint is a free GPU for whoever scans it.
 
 **Would you put Otari in front of your own local models after this? Why or why not?**
 
