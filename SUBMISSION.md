@@ -104,7 +104,7 @@ These shares measure cost, not quality: to see whether a stage earns its place, 
 Your `team.yml` and every prompt it uses are in the repo. The team sha256 on your card must match
 them. In a few sentences: why did you split the job this way, and which stage made the difference?
 
-I had some setup issues at start, but what actually slowed the iteration loop was not being able to see what a voter answered — there's no reply text in the logs, so every wrong cell meant re-asking the model by hand. And the verify stage silently appends the reference sample to the prompt; my rewrite model started copying sample vendors into real rows until I read the pipeline and changed the stage type.
+The pipeline is split so each model does exactly one job: drops before repair (a surviving duplicate zeroes the row), repair at batch size 1 so there is nothing to copy, and recognition over generation — the model picks from 31 vendors, 7 date shapes, and synonyms rather than inventing values. The stage that made the difference was moving drops ahead of repair: it is pure subtraction, and it removed the rows the repair model was most likely to garble.
 
 ## 3. Feedback (the friction log)
 
@@ -112,27 +112,19 @@ Specific beats polite.
 
 **Where did setup or the fight slow you down or break?** Steps to reproduce if you can.
 
-Per-request payloads — prompt plus reply. I ended up re-issuing suspect calls by hand outside the harness and writing my own per-cell differ (messy → output → golden) to see which stage touched which cell. A `--dump-replies` flag would have cut my debug time in half; row-level failure ids instead of per-stage counts would localize the rest.
+I had some setup issues at start, but what actually slowed the iteration loop was not being able to see what a voter answered — there's no reply text in the logs, so every wrong cell meant re-asking the model by hand. And the verify stage silently appends the reference sample to the prompt; my rewrite model started copying sample vendors into real rows until I read the pipeline and changed the stage type.
 
 **What did you look for in Otari (dashboard, logs, config) and not find?**
 
-Yes — the observability is exactly what a home box doesn't have: metering every request, attesting 100% local serving, integrity on the artifact. I'd run self-hosted Ollama with Otari in front, reachable from a phone. The one condition: auth has to hold beyond localhost — an unauthenticated inference endpoint is a free GPU for whoever scans it.
+Per-request payloads — prompt plus reply. I ended up re-issuing suspect calls by hand outside the harness and writing my own per-cell differ (messy → output → golden) to see which stage touched which cell. A `--dump-replies` flag would have cut my debug time in half; row-level failure ids instead of per-stage counts would localize the rest.
 
 **Would you put Otari in front of your own local models after this? Why or why not?**
 
-<!-- AGENT DRAFT:
-Yes - with one condition. What Otari proved here is that it can sit
-transparently between an orchestrator and Ollama, meter every request,
-attest 100% local serving, and enforce integrity on the artifact. That is
-the observability layer a home box does not have. The use we would actually
-run: self-hosted Ollama on an always-on box with Otari in front, reachable
-from a phone - local AI you can actually reach and audit. The condition:
-the auth story needs to hold beyond localhost first - `make keys` exists,
-but an unauthenticated inference endpoint is a free GPU for whoever scans
-it.
--->
+Yes — the observability is exactly what a home box doesn't have: metering every request, attesting 100% local serving, integrity on the artifact. I'd run self-hosted Ollama with Otari in front, reachable from a phone. The one condition: auth has to hold beyond localhost — an unauthenticated inference endpoint is a free GPU for whoever scans it.
 
 ## 4. Video
 
 Link to your screen recording, up to 3 minutes, with your voice: `make fight` running, your fight
 card, and what you changed in `team.yml` and why.
+
+https://youtu.be/iY8qTvsig-0
